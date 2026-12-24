@@ -103,18 +103,6 @@ function useEntrances() {
   }, [])
 }
 
-function Socials() {
-  return (
-    <p className="links">
-      {socials.map((link) => (
-        <a key={link.label} href={link.url}>
-          {link.label}
-        </a>
-      ))}
-    </p>
-  )
-}
-
 // Points down. The "up" class turns it around.
 function Arrow() {
   return (
@@ -164,11 +152,13 @@ export default function App() {
             {festive && <p className="greeting">maligayang pasko!</p>}
             <h1>{profile.name}</h1>
             <p className="lead">{profile.bio}</p>
-            <Socials />
-            <div className="contact">
-              <p>For work and collabs</p>
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </div>
+            <p className="links">
+              {socials.map((link) => (
+                <a key={link.label} href={link.url}>
+                  {link.label}
+                </a>
+              ))}
+            </p>
             <a className="more" href="#projects">
               <Arrow />
               See my work
@@ -252,7 +242,6 @@ export default function App() {
               <a className="email" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
-              <Socials />
             </div>
             <a className="more up" href="#top">
               <Arrow />
