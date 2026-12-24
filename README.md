@@ -11,7 +11,7 @@ My personal portfolio. A single page with a pixel art portrait, project cards an
 ## Features
 
 - **Portrait that follows the cursor.** Nine pixel art poses, one for each direction, in a dark and a light version.
-- **Dark and light mode.** A wave of square pixels sweeps over the page when the mode changes. The choice is remembered for the next visit.
+- **Dark and light mode.** A pixel moon or sun stays in the bottom left corner. Press it and a wave of square pixels sweeps over the page when the mode changes. The choice is remembered for the next visit.
 - **Project cards.** Four cards in a fan. Browse them with the arrows, by clicking a card at the side, or by swiping on a phone.
 - **Works on phones.** The layout adapts to small screens.
 
@@ -78,6 +78,8 @@ src/
   Projects.tsx        The fan of project cards
   Christmas.tsx       Lights, parol and snow
   season.ts           Checks if the Christmas theme is on
+  ThemeButton.tsx     The pixel sun and moon button
+  sky.ts              The sun and moon artwork
   pixelWave.ts        The effect that plays when the theme changes
   sound.ts            The 8-bit button sounds
   languages.ts        Language icons

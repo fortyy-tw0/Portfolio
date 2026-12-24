@@ -7,6 +7,7 @@ import Portrait from './Portrait'
 import Projects from './Projects'
 import { isChristmas } from './season'
 import { listenForPresses, playTheme } from './sound'
+import ThemeButton from './ThemeButton'
 import { experience, facts, hackathons, profile, socials, stack } from './content'
 
 type Theme = 'light' | 'dark'
@@ -122,17 +123,6 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <button
-          type="button"
-          className="theme"
-          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          onClick={toggle}
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
-          </svg>
-        </button>
         {festive && <Lights />}
         {festive && <Parol />}
       </header>
@@ -224,6 +214,7 @@ export default function App() {
         </section>
       </main>
       <div className="ground" aria-hidden="true" />
+      <ThemeButton theme={theme} onToggle={toggle} />
     </div>
   )
 }
