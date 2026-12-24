@@ -99,11 +99,22 @@ header {
 }
 
 /* Pixel fades. The masks in assets/fade match the pixels in the portrait. */
+header::before,
 header::after,
 .ground,
 .card::before {
   content: '';
   pointer-events: none;
+}
+
+/* Covers the full width, so nothing shows beside the menu while scrolling. */
+header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  translate: -50%;
+  background: var(--bg);
 }
 
 /* The page breaks into pixels as it slides under the menu. */
@@ -354,8 +365,16 @@ h1 {
 .about {
   display: grid;
   gap: 14px;
-  max-width: 40em;
   margin-bottom: 32px;
+}
+
+/* On wide screens the lines end where the table below ends. */
+@media (min-width: 761px) {
+  .about {
+    font-size: var(--title);
+    line-height: 1.55;
+    text-align: justify;
+  }
 }
 
 .facts {
@@ -911,5 +930,12 @@ h2 {
     display: flex;
     width: fit-content;
     margin-inline: auto;
+  }
+}
+
+/* Leaves room for the parol beside the first line. */
+@media (min-width: 761px) {
+  [data-season='christmas'] #about {
+    scroll-margin-top: 48px;
   }
 }
