@@ -1,6 +1,6 @@
 # Website Portfolio
 
-The personal portfolio of Sofia Agatha Atienza, a computer science student at PLM. It's a single page with a pixel art portrait, project cards and a few playful details.
+My personal portfolio. A single page with a pixel art portrait, project cards and a few playful details.
 
 **Live site: [agathaatienza.com](https://agathaatienza.com)**
 
@@ -12,11 +12,8 @@ The personal portfolio of Sofia Agatha Atienza, a computer science student at PL
 
 - **Portrait that follows the cursor.** Nine pixel art poses, one for each direction, in a dark and a light version.
 - **Dark and light mode.** A wave of square pixels sweeps over the page when the mode changes. The choice is remembered for the next visit.
-- **8-bit sounds.** Buttons play short notes made with the Web Audio API, so there are no audio files to download.
 - **Project cards.** Four cards in a fan. Browse them with the arrows, by clicking a card at the side, or by swiping on a phone.
-- **Christmas theme.** A Santa hat, string lights, a parol and pixel snow appear from December 1 to 30, then turn off by themselves.
 - **Works on phones.** The layout adapts to small screens.
-- **Respects reduced motion.** The entrance, snow, light and mode-change animations are off for visitors who ask their device for less motion.
 
 ## Built with
 
