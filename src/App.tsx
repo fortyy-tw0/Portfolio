@@ -103,6 +103,36 @@ function useEntrances() {
   }, [])
 }
 
+function Socials() {
+  return (
+    <p className="links">
+      {socials.map((link) => (
+        <a key={link.label} href={link.url}>
+          {link.label}
+        </a>
+      ))}
+    </p>
+  )
+}
+
+// Points down. The "up" class turns it around.
+function Arrow() {
+  return (
+    <span>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path
+          d="M12 5v14m-6-6 6 6 6-6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  )
+}
+
 export default function App() {
   const { theme, toggle } = useTheme()
   const here = useHere()
@@ -124,7 +154,6 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <ThemeButton theme={theme} onToggle={toggle} />
         {festive && <Lights />}
         {festive && <Parol />}
       </header>
@@ -135,30 +164,13 @@ export default function App() {
             {festive && <p className="greeting">maligayang pasko!</p>}
             <h1>{profile.name}</h1>
             <p className="lead">{profile.bio}</p>
-            <p className="links">
-              {socials.map((link) => (
-                <a key={link.label} href={link.url}>
-                  {link.label}
-                </a>
-              ))}
-            </p>
+            <Socials />
             <div className="contact">
               <p>For work and collabs</p>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </div>
             <a className="more" href="#projects">
-              <span>
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                  <path
-                    d="M12 5v14m-6-6 6 6 6-6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+              <Arrow />
               See my work
             </a>
           </div>
@@ -231,8 +243,26 @@ export default function App() {
         </section>
 
         <Contributions />
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <div className="reach">
+            <div>
+              <p className="soft">{profile.contact}</p>
+              <a className="email" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+              <Socials />
+            </div>
+            <a className="more up" href="#top">
+              <Arrow />
+              Back to top
+            </a>
+          </div>
+        </section>
       </main>
       <div className="ground" aria-hidden="true" />
+      <ThemeButton theme={theme} onToggle={toggle} />
     </div>
   )
 }

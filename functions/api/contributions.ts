@@ -1,8 +1,8 @@
 // Runs on Cloudflare at /api/contributions.
 // Reads the public contribution calendar from GitHub and returns it as JSON,
-// so the site needs no GitHub token. Answers are kept for five minutes.
+// so the site needs no GitHub token. Answers are kept for one minute.
 const USER = 'fortyy-tw0'
-const KEEP = 300
+const KEEP = 60
 
 type Day = [date: string, level: number, count: number]
 

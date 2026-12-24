@@ -178,19 +178,28 @@ nav a:hover {
   color: var(--ink);
 }
 
+/* Stays in the bottom right corner while the page scrolls. */
 .theme {
-  position: absolute;
-  right: 0;
-  width: 44px;
-  height: 44px;
+  position: fixed;
+  z-index: 5;
+  right: 16px;
+  bottom: 16px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  display: grid;
+  place-items: center;
   border: 0;
-  background: none;
+  background: var(--bg);
   color: var(--soft);
   cursor: pointer;
+}
+
+/* Makes the small button easier to tap. */
+.theme::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
 }
 
 .theme:hover {
@@ -324,6 +333,34 @@ h1 {
   display: inline-block;
   padding: 6px 0;
   overflow-wrap: anywhere;
+}
+
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.email {
+  display: inline-block;
+  margin: 10px 0 8px;
+  font-size: min(var(--title), 5.4vw);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.more.up {
+  margin-top: 0;
+}
+
+.up svg {
+  rotate: 180deg;
+}
+
+.more.up:hover span {
+  translate: 0 -4px;
 }
 
 .portrait {
@@ -845,12 +882,6 @@ h2 {
   }
 }
 
-@media (max-width: 380px) {
-  header {
-    justify-content: flex-start;
-  }
-}
-
 /* Section entrances. App.tsx sets data-shown while a section is in view. */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -866,6 +897,7 @@ h2 {
   .facts li,
   .rows li,
   .stack li,
+  .reach > *,
   .circle {
     transition:
       opacity 0.7s calc(var(--step, 0) * 80ms),
@@ -899,7 +931,7 @@ h2 {
     --step: 4;
   }
 
-  section:not([data-shown]) :is(h2, .about p, .calendar-box, .calendar-note, .facts li, .rows li, .stack li),
+  section:not([data-shown]) :is(h2, .about p, .calendar-box, .calendar-note, .facts li, .rows li, .stack li, .reach > *),
   section:not([data-shown]) .intro > * {
     opacity: 0;
     translate: 0 36px;

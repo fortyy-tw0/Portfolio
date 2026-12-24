@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 type Day = [date: string, level: number, count: number]
 type Calendar = { user: string; total: number; days: Day[] }
 
-const REFRESH = 5 * 60 * 1000
+const REFRESH = 2 * 60 * 1000
 
 const label = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en', { timeZone: 'UTC', ...options })
