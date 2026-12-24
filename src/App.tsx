@@ -49,6 +49,7 @@ const menu = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'stack', label: 'Stack' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 // The menu item whose section is in view, for the dot under it.
