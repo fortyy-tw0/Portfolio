@@ -123,6 +123,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <ThemeButton theme={theme} onToggle={toggle} />
         {festive && <Lights />}
         {festive && <Parol />}
       </header>
@@ -214,7 +215,6 @@ export default function App() {
         </section>
       </main>
       <div className="ground" aria-hidden="true" />
-      <ThemeButton theme={theme} onToggle={toggle} />
     </div>
   )
 }
