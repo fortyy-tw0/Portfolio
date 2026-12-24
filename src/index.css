@@ -334,16 +334,14 @@ h1 {
   gap: 32px;
 }
 
-.email {
-  display: inline-block;
+/* A way to reach me: the email or a profile. */
+.way {
+  display: block;
+  width: fit-content;
   margin-top: 10px;
   font-size: min(var(--title), 5.4vw);
   font-weight: 500;
   overflow-wrap: anywhere;
-}
-
-.reach .links {
-  margin-top: 8px;
 }
 
 .more.up {

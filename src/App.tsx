@@ -240,12 +240,12 @@ export default function App() {
           <div className="reach">
             <div>
               <p className="soft">{profile.contact}</p>
-              <a className="email" href={`mailto:${profile.email}`}>
+              <a className="way" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
-              <p className="links">
-                <a href={profile.facebook}>Facebook</a>
-              </p>
+              <a className="way" href={profile.facebook}>
+                Facebook
+              </a>
             </div>
             <a className="more up" href="#top">
               <Arrow />
