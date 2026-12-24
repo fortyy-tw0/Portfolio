@@ -25,6 +25,10 @@ export const profile = {
   name: 'Sofia Agatha Atienza',
   bio: 'i build web apps and games for fun.',
   email: 'atienzasofiaagatha@gmail.com',
+  about: [
+    'hi! 👋 i am sofia agatha atienza, a full stack developer based in Manila. i mainly develop websites & games, and will pursue machine learning in the future.',
+    'i also excel in arts and music. i basically love anything whimsical.',
+  ],
 }
 
 export const socials = [

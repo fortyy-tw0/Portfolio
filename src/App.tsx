@@ -166,6 +166,11 @@ export default function App() {
 
         <section id="about">
           <h2>About</h2>
+          <div className="about">
+            {profile.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <ul className="facts">
             {facts.map((fact) => (
               <li key={fact.title}>

@@ -351,6 +351,13 @@ h1 {
   margin-top: 16px;
 }
 
+.about {
+  display: grid;
+  gap: 14px;
+  max-width: 40em;
+  margin-bottom: 32px;
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -718,6 +725,7 @@ h2 {
   .intro > *,
   .portrait,
   main h2,
+  .about p,
   .facts li,
   .rows li,
   .stack li,
@@ -731,6 +739,7 @@ h2 {
   }
 
   .intro > :nth-child(2),
+  .about p,
   .facts li:nth-child(1),
   .rows li:nth-child(1) {
     --step: 1;
@@ -753,7 +762,7 @@ h2 {
     --step: 4;
   }
 
-  section:not([data-shown]) :is(h2, .facts li, .rows li, .stack li),
+  section:not([data-shown]) :is(h2, .about p, .facts li, .rows li, .stack li),
   section:not([data-shown]) .intro > * {
     opacity: 0;
     translate: 0 36px;
