@@ -845,7 +845,16 @@ h2 {
   top: calc(100% + 10px);
   right: -8px;
   width: 82px;
-  pointer-events: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.parol svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
   transform-origin: 50% 0;
   animation: swing 4s ease-in-out infinite alternate;
 }
@@ -879,7 +888,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .blink,
-  .parol {
+  .parol svg {
     animation: none;
   }
 }

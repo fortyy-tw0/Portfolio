@@ -40,7 +40,33 @@ const steps = [262, 330, 392, 523, 659, 784, 1047]
 export const playTheme = (next: 'light' | 'dark') =>
   play((next === 'light' ? steps : steps.toReversed()).map((pitch, i) => [pitch, i * 0.075, 0.1]))
 
-const BUTTONS = 'button:not(.theme), nav a, .more, .action, .card:not([data-place="front"])'
+// The chorus of "Jingle Bells" (James Lord Pierpont, 1857), one half per press.
+const [C, D, E, F, G] = [523, 587, 659, 698, 784]
+const jingles: [pitch: number, beats: number][][] = [
+  [[E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [D, 0.5], [E, 3]],
+  [
+    [F, 1], [F, 1], [F, 1.5], [F, 0.5], [F, 1], [E, 1], [E, 1], [E, 0.5], [E, 0.5],
+    [E, 1], [D, 1], [D, 1], [E, 1], [D, 2], [G, 2],
+  ],
+]
+const BEAT = 0.17
+let nextJingle = 0
+let busyUntil = 0
+
+export function playJingle() {
+  if (performance.now() < busyUntil) return
+  let beat = 0
+  const notes = jingles[nextJingle].map(([pitch, beats]): Note => {
+    const note: Note = [pitch * 2, beat * BEAT, Math.min(beats, 2) * BEAT * 0.95]
+    beat += beats
+    return note
+  })
+  play(notes)
+  nextJingle = (nextJingle + 1) % jingles.length
+  busyUntil = performance.now() + beat * BEAT * 1000
+}
+
+const BUTTONS = 'button:not(.theme, .parol), nav a, .more, .action, .card:not([data-place="front"])'
 
 export function listenForPresses() {
   function onClick(event: MouseEvent) {

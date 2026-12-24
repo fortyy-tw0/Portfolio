@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import type { MouseEvent } from 'react'
 import { parol } from './parol'
+import { playJingle } from './sound'
 
 const BULBS = ['red', 'green', 'gold'] as const
 
@@ -45,19 +47,33 @@ export function Lights() {
   )
 }
 
+// Swings by itself. A press gives it a push and plays a jingle.
 export function Parol() {
+  const star = useRef<SVGSVGElement>(null)
+
+  function push(event: MouseEvent<HTMLButtonElement>) {
+    playJingle()
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // It swings away from the side that was pressed.
+    const box = event.currentTarget.getBoundingClientRect()
+    const side = event.clientX && event.clientX < box.left + box.width / 2 ? -1 : 1
+    star.current!.animate(
+      [0, 34, -28, 22, -16, 11, -7, 3, 0].map((angle) => ({
+        transform: `rotate(${angle * side}deg)`,
+        easing: 'ease-in-out',
+      })),
+      2600,
+    )
+  }
+
   return (
-    <svg
-      className="parol"
-      viewBox="0 0 33 46"
-      role="img"
-      aria-label="Christmas parol"
-      shapeRendering="crispEdges"
-    >
-      {Object.entries(parol).map(([color, d]) => (
-        <path key={color} className={color} d={d} />
-      ))}
-    </svg>
+    <button type="button" className="parol" aria-label="Swing the parol" onClick={push}>
+      <svg ref={star} viewBox="0 0 33 46" aria-hidden="true" shapeRendering="crispEdges">
+        {Object.entries(parol).map(([color, d]) => (
+          <path key={color} className={color} d={d} />
+        ))}
+      </svg>
+    </button>
   )
 }
 
