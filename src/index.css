@@ -656,6 +656,74 @@ h2 {
   border-radius: 4px;
 }
 
+/* The GitHub calendar: one square per day, one column per week. */
+.calendar-box {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.calendar-box::-webkit-scrollbar {
+  display: none;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: 38px repeat(53, minmax(12px, 1fr));
+  grid-template-rows: 22px;
+  gap: 3px;
+  color: var(--soft);
+  font-size: var(--small);
+  line-height: 1;
+}
+
+.calendar i {
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--ink) var(--fill, 9%), var(--bg));
+}
+
+.calendar i:hover {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+}
+
+.calendar [data-level='1'] {
+  --fill: 32%;
+}
+
+.calendar [data-level='2'] {
+  --fill: 54%;
+}
+
+.calendar [data-level='3'] {
+  --fill: 76%;
+}
+
+.calendar [data-level='4'] {
+  --fill: 100%;
+}
+
+.month {
+  grid-row: 1;
+  width: 0;
+  white-space: nowrap;
+}
+
+.weekday {
+  grid-column: 1;
+  align-self: center;
+  line-height: 0;
+}
+
+.calendar-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: var(--small);
+}
+
 @media (max-width: 760px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -785,6 +853,8 @@ h2 {
   .portrait,
   main h2,
   .about p,
+  .calendar-box,
+  .calendar-note,
   .facts li,
   .rows li,
   .stack li,
@@ -821,7 +891,7 @@ h2 {
     --step: 4;
   }
 
-  section:not([data-shown]) :is(h2, .about p, .facts li, .rows li, .stack li),
+  section:not([data-shown]) :is(h2, .about p, .calendar-box, .calendar-note, .facts li, .rows li, .stack li),
   section:not([data-shown]) .intro > * {
     opacity: 0;
     translate: 0 36px;

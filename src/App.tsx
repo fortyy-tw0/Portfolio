@@ -3,6 +3,7 @@ import type { CSSProperties, MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Lights, Parol, Snow } from './Christmas'
 import { pixelWave } from './pixelWave'
+import Contributions from './Contributions'
 import Portrait from './Portrait'
 import Projects from './Projects'
 import { isChristmas } from './season'
@@ -228,6 +229,8 @@ export default function App() {
             ))}
           </ul>
         </section>
+
+        <Contributions />
       </main>
       <div className="ground" aria-hidden="true" />
     </div>
