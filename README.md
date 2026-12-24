@@ -11,7 +11,7 @@ My personal portfolio. A single page with a pixel art portrait, project cards an
 ## Features
 
 - **Portrait that follows the cursor.** Nine pixel art poses, one for each direction, in a dark and a light version.
-- **Dark and light mode.** A pixel moon or sun stays in the bottom left corner. Press it and a wave of square pixels sweeps over the page when the mode changes. The choice is remembered for the next visit.
+- **Dark and light mode.** A pixel moon or sun stays in the bottom right corner. Press it and a wave of square pixels sweeps over the page when the mode changes. The choice is remembered for the next visit.
 - **Project cards.** Four cards in a fan. Browse them with the arrows, by clicking a card at the side, or by swiping on a phone.
 - **Works on phones.** The layout adapts to small screens.
 

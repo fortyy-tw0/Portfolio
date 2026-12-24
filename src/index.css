@@ -171,7 +171,7 @@ nav a:hover {
 .theme {
   position: fixed;
   bottom: calc(24px + env(safe-area-inset-bottom));
-  left: calc(24px + env(safe-area-inset-left));
+  right: calc(24px + env(safe-area-inset-right));
   z-index: 5;
   width: 66px;
   height: 66px;
@@ -668,7 +668,7 @@ h2 {
 
   .theme {
     bottom: calc(12px + env(safe-area-inset-bottom));
-    left: calc(12px + env(safe-area-inset-left));
+    right: calc(12px + env(safe-area-inset-right));
     width: 44px;
     height: 44px;
   }
