@@ -1,0 +1,94 @@
+// Everything on the site comes from this file.
+
+import kahangkitaLogo from './assets/projects/kahangkita-logo.webp'
+import metromayaLogo from './assets/projects/metromaya-logo.webp'
+import lastShiftLogo from './assets/projects/last-shift-logo.svg'
+import sikloLogo from './assets/projects/siklo-logo.svg'
+
+import type { Language } from './languages'
+
+// The Christmas theme shows on these days, both included, every year (month, day).
+export const christmas = { from: [12, 1], until: [12, 30] }
+
+export type Item = { title: string; note: string }
+
+export type Project = {
+  name: string
+  summary: string
+  logo?: string
+  tag: string
+  languages: Language[]
+  site?: string
+}
+
+export const profile = {
+  name: 'Sofia Agatha Atienza',
+  bio: 'i build web apps and games for fun.',
+  email: 'atienzasofiaagatha@gmail.com',
+}
+
+export const socials = [
+  { label: 'GitHub', url: 'https://github.com/fortyy-tw0' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sofia-agatha-atienza-a4a1003a3/' },
+  { label: 'Instagram', url: 'https://www.instagram.com/_fortytw0/' },
+]
+
+export const facts: Item[] = [
+  { title: 'PLM', note: 'BSCS, since 2025' },
+  { title: 'Opulence', note: 'Part-time trader' },
+  { title: 'GDG on Campus', note: 'Member, PLM' },
+]
+
+export const projects: Project[] = [
+  {
+    name: 'MetroMaya',
+    summary: 'Business permit appointments for Metro Manila.',
+    logo: metromayaLogo,
+    tag: 'Course project',
+    languages: ['Java', 'JavaScript', 'HTML', 'CSS'],
+    site: 'https://metro-maya.vercel.app',
+  },
+  {
+    name: 'KahangKita',
+    summary: 'One stock count, synced to Shopee and TikTok Shop.',
+    logo: kahangkitaLogo,
+    tag: 'Course project',
+    languages: ['TypeScript', 'React', 'PostgreSQL'],
+  },
+  {
+    name: 'SikLo',
+    summary: 'A private menstrual cycle tracker that works offline.',
+    logo: sikloLogo,
+    tag: 'AppBuildersPH 2026',
+    languages: ['TypeScript', 'HTML', 'Python'],
+    site: 'https://siklo-ph.vercel.app',
+  },
+  {
+    name: 'The Last Shift',
+    summary: 'A Roblox game set in Manila.',
+    logo: lastShiftLogo,
+    tag: 'In development',
+    languages: ['Luau'],
+  },
+]
+
+export const hackathons: Item[] = [{ title: 'AppBuildersPH 2026', note: 'SikLo' }]
+
+export const experience = [
+  { year: '2025', role: 'Lead Software Engineer', place: 'Panyings and Girlies' },
+]
+
+export const stack = [
+  'HTML',
+  'CSS',
+  'JavaScript',
+  'React',
+  'TypeScript',
+  'Python',
+  'Java',
+  'C',
+  'SQL',
+  'Supabase',
+  'Vercel',
+  'Claude Code',
+]

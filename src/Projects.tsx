@@ -1,0 +1,118 @@
+import { useRef, useState } from 'react'
+import type { KeyboardEvent, TouchEvent } from 'react'
+import { projects } from './content'
+import { languageIcons } from './languages'
+
+const count = projects.length
+
+// Where a card sits: 0 is the front, -1 the left, 1 the right. The rest wait behind.
+function placeOf(index: number, current: number) {
+  const steps = (index - current + count) % count
+  if (steps === 0) return 'front'
+  if (steps === 1) return 'right'
+  if (steps === count - 1) return 'left'
+  return 'behind'
+}
+
+function Chevron({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export default function Projects() {
+  const [current, setCurrent] = useState(0)
+  const touchX = useRef<number | null>(null)
+
+  const move = (step: number) => setCurrent((now) => (now + step + count) % count)
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'ArrowRight') move(1)
+    if (event.key === 'ArrowLeft') move(-1)
+  }
+
+  function onTouchEnd(event: TouchEvent) {
+    if (touchX.current === null) return
+    const distance = event.changedTouches[0].clientX - touchX.current
+    touchX.current = null
+    if (Math.abs(distance) > 40) move(distance < 0 ? 1 : -1)
+  }
+
+  return (
+    <section id="projects">
+      <h2>Projects</h2>
+      <div
+        className="fan"
+        role="group"
+        aria-label="Project cards"
+        onKeyDown={onKeyDown}
+        onTouchStart={(event) => (touchX.current = event.touches[0].clientX)}
+        onTouchEnd={onTouchEnd}
+      >
+        <button type="button" className="circle" aria-label="Back" onClick={() => move(-1)}>
+          <Chevron d="m14.5 6-6 6 6 6" />
+        </button>
+
+        <ul>
+          {projects.map((project, index) => {
+            const place = placeOf(index, current)
+            const front = place === 'front'
+            return (
+              <li
+                key={project.name}
+                className="card"
+                data-place={place}
+                aria-hidden={!front}
+                onClick={front ? undefined : () => setCurrent(index)}
+              >
+                <p className="tag">{project.tag}</p>
+                <div className="heading">
+                  {project.logo ? (
+                    <img src={project.logo} alt="" width="60" height="60" />
+                  ) : (
+                    <span className="initial" aria-hidden="true">
+                      {project.name[0]}
+                    </span>
+                  )}
+                  <h3 className="title">{project.name}</h3>
+                </div>
+                <p className="summary">{project.summary}</p>
+                <ul className="languages" aria-label="Languages">
+                  {project.languages.map((language) => (
+                    <li key={language}>
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path d={languageIcons[language]} fill="currentColor" />
+                      </svg>
+                      {language}
+                    </li>
+                  ))}
+                </ul>
+                {project.site && (
+                  <a className="action" href={project.site} tabIndex={front ? undefined : -1}>
+                    Open site
+                  </a>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+
+        <button type="button" className="circle" aria-label="Next" onClick={() => move(1)}>
+          <Chevron d="m9.5 6 6 6-6 6" />
+        </button>
+      </div>
+      <p className="hidden" aria-live="polite">
+        {projects[current].name}, {current + 1} of {count}
+      </p>
+    </section>
+  )
+}
