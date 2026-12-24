@@ -15,13 +15,10 @@ export default function ThemeButton({ theme, onToggle }: Props) {
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={onToggle}
     >
-      <svg viewBox="0 0 22 22" shapeRendering="crispEdges" aria-hidden="true">
-        <path className="theme-edge" d={sky.edge} />
-        <path className="theme-fill" d={sky.fill} />
+      <svg viewBox="0 0 10 10" width="20" height="20" shapeRendering="crispEdges" aria-hidden="true">
         {theme === 'dark' ? (
           <g key="moon" className="theme-icon">
             <path d={sky.moon} />
-            <path className="theme-dim" d={sky.shade} />
             <path className="theme-stars" d={sky.stars} />
           </g>
         ) : (
