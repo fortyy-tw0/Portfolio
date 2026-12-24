@@ -46,12 +46,13 @@ export default function Contributions() {
   const offset = days.length ? new Date(`${days[0][0]}T00:00:00Z`).getUTCDay() : 0
   const column = (index: number) => Math.floor((index + offset) / 7) + 2
 
-  // A month is named above its first full week, unless the next name is too close.
+  // Like on GitHub, a month is named above the first week that starts in it.
   const months = days
     .map(([date], index) => ({ date, index }))
-    .filter(({ date, index }) => index === 0 || date.endsWith('-01'))
+    .filter(({ index }) => index === 0 || (index + offset) % 7 === 0)
+    .filter(({ date }, i, weeks) => date.slice(0, 7) !== weeks[i - 1]?.date.slice(0, 7))
     .map(({ date, index }) => ({ name: label(date, { month: 'short' }), column: column(index) }))
-    .filter((month, i, all) => !all[i + 1] || all[i + 1].column - month.column > 2)
+    .filter((month, i, all) => !all[i + 1] || all[i + 1].column - month.column > 1)
 
   return (
     <section id="contributions" hidden={!loaded}>

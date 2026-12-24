@@ -668,11 +668,12 @@ h2 {
 
 .calendar {
   display: grid;
-  grid-template-columns: 38px repeat(53, minmax(12px, 1fr));
-  grid-template-rows: 22px;
+  grid-template-columns: 30px repeat(53, 10px);
+  grid-template-rows: 16px;
+  width: max-content;
   gap: 3px;
   color: var(--soft);
-  font-size: var(--small);
+  font-size: 12px;
   line-height: 1;
 }
 
@@ -719,7 +720,8 @@ h2 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 20px;
-  margin-top: 14px;
+  max-width: 719px;
+  margin-top: 12px;
   color: var(--soft);
   font-size: var(--small);
 }
