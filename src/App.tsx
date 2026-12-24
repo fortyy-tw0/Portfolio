@@ -168,7 +168,17 @@ export default function App() {
           <h2>About Me</h2>
           <div className="about">
             {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                {paragraph.split(/(👋)/u).map((part) =>
+                  part === '👋' ? (
+                    <span key={part} className="hand">
+                      <span>{part}</span>
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
             ))}
           </div>
           <ul className="facts">

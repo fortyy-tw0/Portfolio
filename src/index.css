@@ -35,8 +35,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  /* Coolvetica needs a web license. Archivo shows until it is added. */
-  font-family: 'Coolvetica', 'Coolvetica Rg', 'Archivo Variable', system-ui, sans-serif;
+  font-family: 'Host Grotesk Variable', system-ui, sans-serif;
   font-size: var(--body);
   line-height: 1.6;
 }
@@ -274,7 +273,8 @@ h1 {
   font-size: var(--display);
   font-weight: 600;
   line-height: 0.98;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
+  word-spacing: -0.08em;
 }
 
 .lead {
@@ -366,6 +366,39 @@ h1 {
   display: grid;
   gap: 14px;
   margin-bottom: 32px;
+}
+
+/* The hand waves while the cursor is on it, or after a tap. */
+.hand,
+.hand span {
+  display: inline-block;
+}
+
+.hand span {
+  transform-origin: 70% 75%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hand:hover span {
+    animation: wave 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  20%,
+  60% {
+    rotate: 22deg;
+  }
+
+  40%,
+  80% {
+    rotate: -12deg;
+  }
 }
 
 /* On wide screens the lines end where the table below ends. */
@@ -660,6 +693,14 @@ h2 {
   .card {
     padding: 20px;
     gap: 16px;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+  }
+
+  .summary {
+    font-size: 0.9375rem;
   }
 
   .card::before {
