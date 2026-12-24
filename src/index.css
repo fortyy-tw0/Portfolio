@@ -35,7 +35,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Host Grotesk Variable', system-ui, sans-serif;
+  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
   font-size: var(--body);
   line-height: 1.6;
 }
@@ -133,8 +133,8 @@ header::after {
   position: relative;
   left: 50%;
   width: 100vw;
-  height: 90px;
-  margin-top: 40px;
+  height: 160px;
+  margin-top: 24px;
   translate: -50%;
   background: var(--dust);
   mask: url('./assets/fade/up.svg') repeat-x 50% 100%;
@@ -273,8 +273,7 @@ h1 {
   font-size: var(--display);
   font-weight: 600;
   line-height: 0.98;
-  letter-spacing: -0.035em;
-  word-spacing: -0.08em;
+  letter-spacing: -0.04em;
 }
 
 .lead {
@@ -648,7 +647,7 @@ h2 {
 .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stack li {

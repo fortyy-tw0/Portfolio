@@ -3,9 +3,6 @@
 const HALF = 520 // Milliseconds to cover the page, and again to clear it.
 const EDGE = 0.13 // How deep the sparkling front of the wave is.
 
-// An ordered 4 by 4 pattern, the same kind that fades out the portrait.
-const PATTERN = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-
 const COLORS = {
   light: { page: '#ffffff', sparks: ['#d6d6d9', '#a3a3a6', '#f0f0f2'] },
   dark: { page: '#000000', sparks: ['#2c2c2f', '#6f6f72', '#141416'] },
@@ -39,7 +36,7 @@ export function pixelWave(next: 'light' | 'dark', x: number, y: number, change: 
     const column = i % across
     const row = Math.floor(i / across)
     const distance = Math.hypot((column + 0.5) * size - x, (row + 0.5) * size - y) / reach
-    return distance * 0.7 + (PATTERN[(row % 4) * 4 + (column % 4)] / 16) * 0.17
+    return distance * 0.58 + Math.random() * 0.28
   })
 
   const { page, sparks } = COLORS[next]

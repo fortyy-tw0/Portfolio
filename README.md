@@ -98,7 +98,7 @@ Cloudflare Pages builds and publishes the site every time `main` changes.
 
 ## Credits
 
-- Typeface: [Host Grotesk](https://fonts.google.com/specimen/Host+Grotesk), under the SIL Open Font License
+- Typeface: [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), under the SIL Open Font License
 - Language icons: [Simple Icons](https://simpleicons.org), under CC0
 
 ## Contact
