@@ -243,6 +243,9 @@ export default function App() {
               <a className="email" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
+              <p className="links">
+                <a href={profile.facebook}>Facebook</a>
+              </p>
             </div>
             <a className="more up" href="#top">
               <Arrow />

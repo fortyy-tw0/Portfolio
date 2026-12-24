@@ -30,6 +30,7 @@ export const profile = {
     'driven by a love for art and music, i enjoy turning whimsical ideas into code.',
   ],
   contact: 'want to work with me? send me a message.',
+  facebook: 'https://www.facebook.com/fortytw0',
 }
 
 export const socials = [

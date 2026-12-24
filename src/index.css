@@ -342,6 +342,10 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.reach .links {
+  margin-top: 8px;
+}
+
 .more.up {
   margin-top: 0;
 }
