@@ -35,6 +35,33 @@ const back: Note[] = [
   [587, 0.045, 0.08],
 ]
 
+// A falling tone with a burst of noise, like losing a heart in an old game.
+export function playHurt() {
+  play([
+    [494, 0, 0.06],
+    [370, 0.05, 0.06],
+    [247, 0.1, 0.07],
+    [165, 0.16, 0.09],
+    [98, 0.24, 0.16],
+  ])
+  if (!audio) return
+  const length = Math.floor(audio.sampleRate * 0.22)
+  const buffer = audio.createBuffer(1, length, audio.sampleRate)
+  const wave = buffer.getChannelData(0)
+  // Each random value is held for a while, which makes the noise crunchy.
+  let value = 0
+  for (let i = 0; i < length; i++) {
+    if (i % 14 === 0) value = Math.random() < 0.5 ? -1 : 1
+    wave[i] = value * (1 - i / length) ** 2
+  }
+  const noise = audio.createBufferSource()
+  const gain = audio.createGain()
+  noise.buffer = buffer
+  gain.gain.value = VOLUME * 1.2
+  noise.connect(gain).connect(audio.destination)
+  noise.start()
+}
+
 // Rises for light mode and falls for dark mode, in step with the pixel wave.
 const steps = [262, 330, 392, 523, 659, 784, 1047]
 export const playTheme = (next: 'light' | 'dark') =>
@@ -66,7 +93,7 @@ export function playJingle() {
   busyUntil = performance.now() + beat * BEAT * 1000
 }
 
-const BUTTONS = 'button:not(.theme, .parol), nav a, .more, .action, .card:not([data-place="front"])'
+const BUTTONS = 'button:not(.theme, .parol, .face), nav a, .more, .action, .card:not([data-place="front"])'
 
 export function listenForPresses() {
   function onClick(event: MouseEvent) {

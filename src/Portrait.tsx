@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { playHurt } from './sound'
 
 // Shows the photo that looks toward the cursor.
 //
@@ -27,6 +28,21 @@ const has = (direction: string) => Boolean(photo(direction, 'dark') && photo(dir
 
 const canFollow = Object.keys(files).length > 2
 
+// A click on the face plays a hit: a jump, a shake and a moment of looking hurt.
+const HURT = 'down'
+const HURT_TIME = 1300
+
+const hit: Keyframe[] = [
+  { transform: 'none', opacity: 1 },
+  { transform: 'translate(0, -4%)', opacity: 0.25 },
+  { transform: 'translate(-3%, 0)', opacity: 1 },
+  { transform: 'translate(3%, 0)', opacity: 0.25 },
+  { transform: 'translate(-2%, 0)', opacity: 1 },
+  { transform: 'translate(2%, 0)', opacity: 0.25 },
+  { transform: 'translate(-1%, 0)', opacity: 1 },
+  { transform: 'none', opacity: 1 },
+]
+
 function directionTo(dx: number, dy: number, width: number) {
   const near = width * 0.22
   const across = dx < -near ? 'left' : dx > near ? 'right' : ''
@@ -39,6 +55,9 @@ function directionTo(dx: number, dy: number, width: number) {
 export default function Portrait({ theme, festive }: { theme: Theme; festive: boolean }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [direction, setDirection] = useState('center')
+  const [hurt, setHurt] = useState(false)
+  const healing = useRef(0)
+  const pose = hurt && has(HURT) ? HURT : direction
 
   useEffect(() => {
     if (!canFollow || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -67,17 +86,33 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
     }
   }, [theme, festive])
 
+  useEffect(() => () => clearTimeout(healing.current), [])
+
+  function startle() {
+    playHurt()
+    setHurt(true)
+    clearTimeout(healing.current)
+    healing.current = window.setTimeout(() => setHurt(false), HURT_TIME)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Holding each frame gives the choppy look of an old game.
+    boxRef.current!.animate(
+      hit.map((frame) => ({ ...frame, easing: 'steps(1, end)' })),
+      { duration: 480 },
+    )
+  }
+
   return (
     <div className="portrait" ref={boxRef}>
       <img
-        src={photo(direction, theme)}
+        src={photo(pose, theme)}
         width="832"
         height="816"
         alt="Pixel art portrait of Agatha in round glasses, a collared shirt and tie, and an academic gown"
       />
       {festive && (
-        <img className="hat" src={hats[`./assets/hats/${direction}.webp`]} width="832" height="1024" alt="" />
+        <img className="hat" src={hats[`./assets/hats/${pose}.webp`]} width="832" height="1024" alt="" />
       )}
+      <button type="button" className="face" aria-label="Poke the portrait" onClick={startle} />
     </div>
   )
 }

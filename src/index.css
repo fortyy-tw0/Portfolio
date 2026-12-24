@@ -367,6 +367,21 @@ h1 {
   height: auto;
 }
 
+/* The part of the portrait that can be poked. */
+.face {
+  position: absolute;
+  top: 4%;
+  left: 23%;
+  width: 53%;
+  height: 65%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* The hat picture is as wide as the portrait, with extra room above the head. */
 .portrait .hat {
   position: absolute;
