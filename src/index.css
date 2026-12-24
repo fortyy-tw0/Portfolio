@@ -656,6 +656,14 @@ h2 {
   border-radius: 4px;
 }
 
+/* On wide screens the stack is one row that ends at the same edge as the calendar. */
+@media (min-width: 1140px) {
+  .stack li {
+    flex-grow: 1;
+    text-align: center;
+  }
+}
+
 /* The GitHub calendar: one square per day, one column per week. */
 .calendar-box {
   overflow-x: auto;
@@ -668,9 +676,8 @@ h2 {
 
 .calendar {
   display: grid;
-  grid-template-columns: 30px repeat(53, 10px);
+  grid-template-columns: 30px repeat(53, minmax(10px, 1fr));
   grid-template-rows: 16px;
-  width: max-content;
   gap: 3px;
   color: var(--soft);
   font-size: 12px;
@@ -720,7 +727,6 @@ h2 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 20px;
-  max-width: 719px;
   margin-top: 12px;
   color: var(--soft);
   font-size: var(--small);
