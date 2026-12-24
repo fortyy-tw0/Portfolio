@@ -191,10 +191,12 @@ nav a:hover {
   transform: rotate(180deg);
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+.wave {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 10;
+  image-rendering: pixelated;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

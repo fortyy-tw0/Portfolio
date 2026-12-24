@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Lights, Parol, Snow } from './Christmas'
+import { pixelWave } from './pixelWave'
 import Portrait from './Portrait'
 import Projects from './Projects'
 import { isChristmas } from './season'
+import { listenForPresses, playTheme } from './sound'
 import { experience, facts, hackathons, profile, socials, stack } from './content'
 
 type Theme = 'light' | 'dark'
@@ -19,39 +21,19 @@ function useTheme() {
     const next = theme === 'dark' ? 'light' : 'dark'
     const box = event.currentTarget.getBoundingClientRect()
 
-    const apply = () => {
+    const change = () => {
       document.documentElement.dataset.theme = next
       flushSync(() => setTheme(next))
+      try {
+        localStorage.setItem('look', next)
+      } catch {
+        // Storage can be blocked. The switch still works for this visit.
+      }
     }
 
-    try {
-      localStorage.setItem('look', next)
-    } catch {
-      // Storage can be blocked. The switch still works for this visit.
-    }
-
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (still || !document.startViewTransition) {
-      apply()
-      return
-    }
-
-    // The new theme opens in a circle from the button.
-    const x = box.left + box.width / 2
-    const y = box.top + box.height / 2
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    document.startViewTransition(apply).ready.then(
-      () =>
-        document.documentElement.animate(
-          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          {
-            duration: 650,
-            easing: 'cubic-bezier(0.65, 0, 0.2, 1)',
-            pseudoElement: '::view-transition-new(root)',
-          },
-        ),
-      () => {}, // A skipped transition still changes the theme.
-    )
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) change()
+    else if (!pixelWave(next, box.left + box.width / 2, box.top + box.height / 2, change)) return
+    playTheme(next)
   }
 
   return { theme, toggle }
@@ -123,6 +105,7 @@ export default function App() {
   const { theme, toggle } = useTheme()
   const here = useHere()
   useEntrances()
+  useEffect(listenForPresses, [])
 
   return (
     <div className="page" id="top">
