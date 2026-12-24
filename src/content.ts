@@ -88,7 +88,7 @@ export const stack = [
   'Python',
   'Java',
   'C',
-  'SQL',
+  'MySQL',
   'Supabase',
   'Vercel',
   'Claude Code',
