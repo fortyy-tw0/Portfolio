@@ -68,7 +68,6 @@ export const projects: Project[] = [
     logo: sikloLogo,
     tag: 'AppBuildersPH 2026',
     languages: ['TypeScript', 'HTML', 'Python'],
-    site: 'https://siklo-ph.vercel.app',
   },
   {
     name: 'The Last Shift',
