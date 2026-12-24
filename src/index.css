@@ -692,53 +692,81 @@ h2 {
   }
 }
 
-/* The GitHub skyline: one column per week, built from square pixels. */
-.skyline {
-  display: flex;
-  align-items: flex-end;
-  margin-right: calc(var(--gap, 3px) * -1);
-  padding-bottom: 28px;
-  touch-action: pan-y;
-}
-
-.week {
-  position: relative;
-  flex: 1;
-  display: grid;
-  gap: var(--gap, 3px);
-  padding-right: var(--gap, 3px);
-}
-
-.week i {
-  aspect-ratio: 1;
-  background: var(--ink);
-}
-
-.week i[data-empty] {
-  background: var(--dust);
-}
-
-/* The other weeks step back while one is picked. */
-.skyline:has([data-picked]) .week:not([data-picked]) i:not([data-empty]) {
-  background: var(--soft);
-}
-
-.week[data-picked] i[data-empty] {
-  background: var(--soft);
-}
-
-.week span {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
+/* The GitHub calendar: one tile of 4 by 4 pixels per day, one column per week. */
+.calendar-note {
+  margin-bottom: 18px;
   color: var(--soft);
-  font-size: var(--small);
+}
+
+.calendar-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.calendar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  min-width: 670px;
+  color: var(--soft);
+  font-size: 0.8125rem;
   line-height: 1;
 }
 
-.skyline-note {
-  margin-bottom: 20px;
-  color: var(--soft);
+.months {
+  grid-column: 2;
+  position: relative;
+  height: 24px;
+}
+
+.months span {
+  position: absolute;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  align-items: center;
+}
+
+.weekdays span {
+  line-height: 0;
+}
+
+.calendar svg {
+  display: block;
+  width: 100%;
+}
+
+.calendar path {
+  fill: color-mix(in srgb, var(--ink) var(--tone, 100%), var(--bg));
+}
+
+/* With room beside the page, the day names hang outside it. The calendar then has the
+   full 1056 pixels, so each of its pixels is exactly four wide. */
+@media (min-width: 1240px) {
+  .calendar-grid {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .months {
+    grid-column: 1;
+  }
+
+  .calendar-scroll {
+    overflow: visible;
+  }
+
+  .weekdays {
+    position: absolute;
+    top: 24px;
+    bottom: 0;
+    right: calc(100% + 12px);
+  }
 }
 
 #contributions .facts {
@@ -775,17 +803,8 @@ h2 {
 }
 
 @media (max-width: 560px) {
-  .skyline {
-    --gap: 1px;
-  }
-
-  .skyline-note {
+  .calendar-note {
     font-size: var(--small);
-  }
-
-  /* Every second month, so the names don't touch. */
-  .week:nth-child(even of .week:has(span)) span {
-    display: none;
   }
 
   .fan {
@@ -892,7 +911,7 @@ h2 {
   .portrait,
   main h2,
   .about p,
-  .skyline-box,
+  .calendar,
   .facts li,
   .rows li,
   .stack li,
@@ -930,7 +949,7 @@ h2 {
     --step: 4;
   }
 
-  section:not([data-shown]) :is(h2, .about p, .skyline-box, .facts li, .rows li, .stack li, .reach > *),
+  section:not([data-shown]) :is(h2, .about p, .calendar, .facts li, .rows li, .stack li, .reach > *),
   section:not([data-shown]) .intro > * {
     opacity: 0;
     translate: 0 36px;
