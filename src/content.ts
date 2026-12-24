@@ -54,6 +54,7 @@ export const projects: Project[] = [
     logo: kahangkitaLogo,
     tag: 'Course project',
     languages: ['TypeScript', 'React', 'PostgreSQL'],
+    site: 'https://kahangkita.vercel.app',
   },
   {
     name: 'SikLo',
