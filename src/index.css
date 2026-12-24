@@ -684,7 +684,7 @@ h2 {
   border-radius: 4px;
 }
 
-/* On wide screens the stack is one row that ends at the same edge as the calendar. */
+/* On wide screens the stack is one row that ends at the same edge as the other sections. */
 @media (min-width: 1140px) {
   .stack li {
     flex-grow: 1;
@@ -692,72 +692,68 @@ h2 {
   }
 }
 
-/* The GitHub calendar: one square per day, one column per week. */
-.calendar-box {
-  overflow-x: auto;
-  scrollbar-width: none;
+/* The GitHub skyline: one column per week, built from square pixels. */
+.skyline {
+  display: flex;
+  align-items: flex-end;
+  margin-right: calc(var(--gap, 3px) * -1);
+  padding-bottom: 28px;
+  touch-action: pan-y;
 }
 
-.calendar-box::-webkit-scrollbar {
-  display: none;
-}
-
-.calendar {
+.week {
+  position: relative;
+  flex: 1;
   display: grid;
-  grid-template-columns: 30px repeat(53, minmax(10px, 1fr));
-  grid-template-rows: 16px;
-  gap: 3px;
+  gap: var(--gap, 3px);
+  padding-right: var(--gap, 3px);
+}
+
+.week i {
+  aspect-ratio: 1;
+  background: var(--ink);
+}
+
+.week i[data-empty] {
+  background: var(--dust);
+}
+
+/* The other weeks step back while one is picked. */
+.skyline:has([data-picked]) .week:not([data-picked]) i:not([data-empty]) {
+  background: var(--soft);
+}
+
+.week[data-picked] i[data-empty] {
+  background: var(--soft);
+}
+
+.week span {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
   color: var(--soft);
-  font-size: 12px;
+  font-size: var(--small);
   line-height: 1;
 }
 
-.calendar i {
-  aspect-ratio: 1;
-  background: color-mix(in srgb, var(--ink) var(--fill, 9%), var(--bg));
-}
-
-.calendar i:hover {
-  outline: 2px solid var(--ink);
-  outline-offset: -1px;
-}
-
-.calendar [data-level='1'] {
-  --fill: 32%;
-}
-
-.calendar [data-level='2'] {
-  --fill: 54%;
-}
-
-.calendar [data-level='3'] {
-  --fill: 76%;
-}
-
-.calendar [data-level='4'] {
-  --fill: 100%;
-}
-
-.month {
-  grid-row: 1;
-  width: 0;
-  white-space: nowrap;
-}
-
-.weekday {
-  grid-column: 1;
-  align-self: center;
-  line-height: 0;
-}
-
-.calendar-note {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 20px;
-  margin-top: 12px;
+.skyline-note {
+  margin-bottom: 20px;
   color: var(--soft);
-  font-size: var(--small);
+}
+
+#contributions .facts {
+  margin-top: 24px;
+}
+
+/* The line above the contact section closes this one. */
+#contributions .facts li:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 561px) {
+  #contributions .facts li {
+    border-bottom: 0;
+  }
 }
 
 @media (max-width: 760px) {
@@ -779,6 +775,19 @@ h2 {
 }
 
 @media (max-width: 560px) {
+  .skyline {
+    --gap: 1px;
+  }
+
+  .skyline-note {
+    font-size: var(--small);
+  }
+
+  /* Every second month, so the names don't touch. */
+  .week:nth-child(even of .week:has(span)) span {
+    display: none;
+  }
+
   .fan {
     width: calc(100vw - 24px);
     padding: 24px 0 32px;
@@ -883,8 +892,7 @@ h2 {
   .portrait,
   main h2,
   .about p,
-  .calendar-box,
-  .calendar-note,
+  .skyline-box,
   .facts li,
   .rows li,
   .stack li,
@@ -922,7 +930,7 @@ h2 {
     --step: 4;
   }
 
-  section:not([data-shown]) :is(h2, .about p, .calendar-box, .calendar-note, .facts li, .rows li, .stack li, .reach > *),
+  section:not([data-shown]) :is(h2, .about p, .skyline-box, .facts li, .rows li, .stack li, .reach > *),
   section:not([data-shown]) .intro > * {
     opacity: 0;
     translate: 0 36px;
