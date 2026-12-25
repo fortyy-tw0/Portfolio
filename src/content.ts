@@ -74,10 +74,10 @@ export const projects: Project[] = [
       { title: 'All of Metro Manila', note: 'Covers 16 cities and the municipality of Pateros, with their real city hall addresses.' },
     ],
     builtWith: [
-      { title: 'Framework', note: 'None. The server is plain Java 21, using the web server built into the JDK.' },
+      { title: 'Backend', note: 'Java 21, with its built-in web server' },
       { title: 'Frontend', note: 'HTML, CSS and JavaScript' },
       { title: 'Database', note: 'PostgreSQL on Supabase' },
-      { title: 'Hosting', note: 'Vercel' },
+      { title: 'Hosting', note: 'Vercel, as a web app that can be installed on a phone' },
     ],
   },
   {
@@ -127,7 +127,8 @@ export const projects: Project[] = [
       { title: 'Works offline', note: 'Keeps working without a signal once it has loaded.' },
     ],
     builtWith: [
-      { title: 'Framework', note: 'None. The app is written in TypeScript and bundled with esbuild.' },
+      { title: 'Framework', note: 'React Native with Expo, for the phone app' },
+      { title: 'Web app', note: 'TypeScript, bundled with esbuild' },
       { title: 'Health library', note: 'Python and SQLite' },
       { title: 'Hosting', note: 'Vercel' },
     ],
