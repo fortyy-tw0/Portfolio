@@ -51,7 +51,7 @@ export const projects: Project[] = [
     summary: 'Business permit appointments for Metro Manila.',
     logo: metromayaLogo,
     tag: 'Course project',
-    languages: ['Java', 'JavaScript', 'HTML', 'CSS'],
+    languages: ['Java', 'JavaScript', 'PostgreSQL'],
     site: 'https://metro-maya.vercel.app',
   },
   {
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     summary: 'A private menstrual cycle tracker that works offline.',
     logo: sikloLogo,
     tag: 'AppBuildersPH 2026',
-    languages: ['TypeScript', 'HTML', 'Python'],
+    languages: ['TypeScript', 'Python', 'SQLite'],
   },
   {
     name: 'The Last Shift',
