@@ -61,16 +61,16 @@ To add a project, put its logo in `src/assets/projects`, import it at the top of
   summary: 'What it does, in one short line.',
   logo: projectLogo,
   tag: 'Course project',
-  languages: ['TypeScript', 'React'],
+  languages: ['Next.js', 'TypeScript'],
   site: 'https://example.com', // Leave this out to hide the button on its page.
   siteNote: 'A short note under that button.', // Can be left out.
   about: ['One paragraph.', 'Another paragraph.'],
   features: [{ title: 'Feature', note: 'What it does.' }], // Can be left out.
-  builtWith: [{ title: 'Framework', note: 'React' }],
+  builtWith: [{ title: 'Framework', note: 'Next.js, with TypeScript' }],
 },
 ```
 
-The languages that have an icon are listed in [`src/languages.ts`](src/languages.ts).
+The frameworks, languages and databases that have an icon are listed in [`src/languages.ts`](src/languages.ts).
 
 To change when the Christmas theme shows, edit the dates in `christmas`. The snow above the contact section has its own dates in `snowPile`. Both repeat every year and use the visitor's own calendar.
 

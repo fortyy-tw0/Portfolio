@@ -132,7 +132,7 @@ export default function Projects({ onOpen }: { onOpen: (project: Project) => voi
                   <h3 className="title">{project.name}</h3>
                 </div>
                 <p className="summary">{project.summary}</p>
-                <ul className="languages" aria-label="Languages">
+                <ul className="languages" aria-label="Tech stack">
                   {project.languages.map((language) => (
                     <li key={language}>
                       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

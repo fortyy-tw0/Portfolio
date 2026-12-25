@@ -61,7 +61,7 @@ export const projects: Project[] = [
     summary: 'Business permit appointments for Metro Manila.',
     logo: metromayaLogo,
     tag: 'Course project',
-    languages: ['TypeScript', 'JavaScript', 'PostgreSQL'],
+    languages: ['Astro', 'TypeScript', 'PostgreSQL'],
     site: 'https://metro-maya.vercel.app',
     about: [
       'Most people find out what a business permit costs, and which documents to bring, only when they reach the counter. That often means more than one trip to city hall.',
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     summary: 'One stock count, synced to Shopee and TikTok Shop.',
     logo: kahangkitaLogo,
     tag: 'Course project',
-    languages: ['TypeScript', 'React', 'PostgreSQL'],
+    languages: ['Next.js', 'TypeScript', 'PostgreSQL'],
     site: 'https://kahangkita.vercel.app',
     about: [
       'A shop that sells the same items on Shopee and TikTok Shop has one shelf but two stock counts, and neither platform knows what the other has sold. Items run out unnoticed, and orders get cancelled.',
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     summary: 'A private menstrual cycle tracker that works offline.',
     logo: sikloLogo,
     tag: 'AppBuildersPH 2026',
-    languages: ['TypeScript', 'Python', 'SQLite'],
+    languages: ['React Native', 'TypeScript', 'SQLite'],
     site: 'https://siklo-ph.vercel.app',
     siteNote: 'This is the web app version. The full app is coming soon.',
     about: [
