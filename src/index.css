@@ -61,6 +61,7 @@
 
 html {
   scroll-padding-top: 120px;
+  background: var(--bg);
 }
 
 body {
@@ -70,6 +71,16 @@ body {
   font-family: 'Instrument Sans Variable', system-ui, sans-serif;
   font-size: var(--body);
   line-height: 1.6;
+}
+
+/* The color of the ground, stuck to the bottom of the screen behind the page. It
+   shows when a phone lets the visitor pull past the end of the page. */
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 50% 0 0;
+  background: var(--dust);
 }
 
 /* Keeps the tilted project cards from widening the page. */
@@ -116,7 +127,9 @@ button:focus-visible {
   color: var(--soft);
 }
 
+/* Its own layer, so the snow stays above the background of the page. */
 .page {
+  isolation: isolate;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 32px;
