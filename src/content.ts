@@ -132,8 +132,7 @@ export const projects: Project[] = [
     builtWith: [
       { title: 'Framework', note: 'React Native and Expo with TypeScript, for iPhone and Android' },
       { title: 'Styling', note: 'CSS' },
-      { title: 'Backend', note: 'Python' },
-      { title: 'Database', note: 'SQLite' },
+      { title: 'Database', note: 'SQLite, on the phone itself' },
       { title: 'Local AI', note: 'Qwen3.5 with llama.rn, in the full app' },
       { title: 'Hosting', note: 'Vercel, as a web app that can be installed on a phone' },
     ],
