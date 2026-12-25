@@ -390,6 +390,62 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+/* The page of one project. */
+.project {
+  padding-top: 56px;
+}
+
+.project img {
+  display: block;
+  margin-bottom: 24px;
+  border-radius: 17px;
+}
+
+.project .tag {
+  width: fit-content;
+  margin-top: 24px;
+}
+
+.project .about p {
+  text-wrap: pretty;
+}
+
+.project .about {
+  max-width: 44em;
+  margin-bottom: 0;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 40px;
+  padding: 8px 0;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.back span {
+  display: grid;
+  rotate: 90deg;
+}
+
+.project .more {
+  display: flex;
+  width: fit-content;
+  margin-inline: 0;
+  text-decoration: none;
+}
+
+.more.out:hover span {
+  translate: 2px -2px;
+}
+
 .more.up {
   margin-top: 0;
 }

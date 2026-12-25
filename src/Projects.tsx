@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, TouchEvent } from 'react'
 import { projects } from './content'
+import type { Project } from './content'
 import { bendMap, canBend } from './glass'
 import { languageIcons } from './languages'
+import { addressOf, follow } from './pages'
 
 const count = projects.length
 
@@ -51,8 +53,11 @@ function Bend({ size: [width, height] }: { size: [number, number] }) {
   )
 }
 
-export default function Projects() {
-  const [current, setCurrent] = useState(0)
+// Coming back from a project's page, its card is in front again.
+let last = 0
+
+export default function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
+  const [current, setCurrent] = useState(last)
   const touchX = useRef<number | null>(null)
   const list = useRef<HTMLUListElement>(null)
   const [size, setSize] = useState<[number, number]>()
@@ -137,11 +142,18 @@ export default function Projects() {
                     </li>
                   ))}
                 </ul>
-                {project.site && (
-                  <a className="action" href={project.site} tabIndex={front ? undefined : -1}>
-                    Open site
-                  </a>
-                )}
+                <a
+                  className="action"
+                  href={addressOf(project)}
+                  aria-label={`See more about ${project.name}`}
+                  tabIndex={front ? undefined : -1}
+                  onClick={follow(() => {
+                    last = index
+                    onOpen(project)
+                  })}
+                >
+                  See more
+                </a>
               </li>
             )
           })}

@@ -14,6 +14,7 @@ My personal portfolio. A single page with a pixel art portrait, project cards an
 - **A health bar.** Click the face to take a hit. After five, the portrait dissolves into pixels and respawns.
 - **Dark and light mode.** Press the pixel moon or sun in the corner and a wave of square pixels sweeps over the page when the mode changes. The choice is remembered for the next visit.
 - **Project cards.** Four cards in a fan. Browse them with the arrows, by clicking a card at the side, or by swiping on a phone.
+- **Project pages.** "See more" on a card opens a page about the project: what it does, what it is built with, and a link to it.
 - **Works on phones.** The layout adapts to small screens.
 
 ## Built with
@@ -56,11 +57,15 @@ To add a project, put its logo in `src/assets/projects`, import it at the top of
 ```ts
 {
   name: 'Project name',
+  slug: 'project-name', // Its page is at /projects/project-name.
   summary: 'What it does, in one short line.',
   logo: projectLogo,
   tag: 'Course project',
   languages: ['TypeScript', 'React'],
-  site: 'https://example.com', // Leave this out to hide the button.
+  site: 'https://example.com', // Leave this out to hide the button on its page.
+  about: ['One paragraph.', 'Another paragraph.'],
+  features: [{ title: 'Feature', note: 'What it does.' }], // Can be left out.
+  builtWith: [{ title: 'Framework', note: 'React' }],
 },
 ```
 
@@ -78,6 +83,9 @@ src/
   Portrait.tsx        The portrait that follows the cursor
   dissolve.ts         The effect that breaks the portrait into pixels
   Projects.tsx        The fan of project cards
+  ProjectPage.tsx     The page of one project
+  pages.ts            The addresses of the project pages
+  arrows.tsx          Arrow icons
   glass.ts            The bend at the edges of the glass cards
   Christmas.tsx       Lights, parol and snow
   snowPile.ts         The snow to roll, throw and stack

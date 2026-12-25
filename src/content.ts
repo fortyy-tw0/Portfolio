@@ -17,11 +17,16 @@ export type Item = { title: string; note: string }
 
 export type Project = {
   name: string
+  slug: string // The end of its page's address: /projects/slug.
   summary: string
   logo?: string
   tag: string
   languages: Language[]
   site?: string
+  // The rest is for its page.
+  about: string[]
+  features?: Item[]
+  builtWith: Item[]
 }
 
 export const profile = {
@@ -32,7 +37,7 @@ export const profile = {
     'hi! 👋 i’m sofia agatha atienza, a full-stack developer based in Manila. i build websites and games, and i’m aiming to explore machine learning down the line.',
     'driven by a love for art and music, i enjoy turning whimsical ideas into code.',
   ],
-  contact: 'want to work with me? send me a message.',
+  contact: 'have an idea? let’s make it happen.',
   facebook: 'https://www.facebook.com/fortytw0',
 }
 
@@ -51,33 +56,94 @@ export const facts: Item[] = [
 export const projects: Project[] = [
   {
     name: 'MetroMaya',
+    slug: 'metromaya',
     summary: 'Business permit appointments for Metro Manila.',
     logo: metromayaLogo,
     tag: 'Course project',
     languages: ['Java', 'JavaScript', 'PostgreSQL'],
     site: 'https://metro-maya.vercel.app',
+    about: [
+      'Most people find out what a business permit costs, and which documents to bring, only when they reach the counter. That often means more than one trip to city hall.',
+      'MetroMaya puts the fees, inspections and requirements up front, then books a time slot at the right office, so one prepared visit is enough. Maya, a tree sparrow dressed as a mail carrier, guides you along the way.',
+      'It was made for an Object-Oriented Programming course. It is not an official government site, and the fees are sample rates.',
+    ],
+    features: [
+      { title: 'Fee estimator', note: 'Shows the estimated cost, the inspections and the documents to bring for each type of business.' },
+      { title: 'Booking', note: 'Reserves an hourly slot on a weekday, up to three months ahead, with no account needed.' },
+      { title: 'Tracking', note: 'Moves or cancels a booking with its reference number and a private access code.' },
+      { title: 'All of Metro Manila', note: 'Covers 16 cities and the municipality of Pateros, with their real city hall addresses.' },
+    ],
+    builtWith: [
+      { title: 'Framework', note: 'None. The server is plain Java 21, using the web server built into the JDK.' },
+      { title: 'Frontend', note: 'HTML, CSS and JavaScript' },
+      { title: 'Database', note: 'PostgreSQL on Supabase' },
+      { title: 'Hosting', note: 'Vercel' },
+    ],
   },
   {
     name: 'KahangKita',
+    slug: 'kahangkita',
     summary: 'One stock count, synced to Shopee and TikTok Shop.',
     logo: kahangkitaLogo,
     tag: 'Course project',
     languages: ['TypeScript', 'React', 'PostgreSQL'],
     site: 'https://kahangkita.vercel.app',
+    about: [
+      'A shop that sells the same items on Shopee and TikTok Shop has one shelf but two stock counts, and neither platform knows what the other has sold. Items run out unnoticed, and orders get cancelled.',
+      'KahangKita keeps one count for every product and sends it to both shops. When an order, a delivery or a recount changes the stock, the new number goes out on its own.',
+    ],
+    features: [
+      { title: 'One stock count', note: 'Each product has a single balance that can never go below zero.' },
+      { title: 'Automatic sync', note: 'Sends every change to both shops, and tries again if a shop does not answer.' },
+      { title: 'Stock history', note: 'Records who changed what, and when.' },
+      { title: 'Roles', note: 'Owners, admins and staff each see and do only what their role allows.' },
+      { title: 'Alerts', note: 'Warns the team on their phones when an item is low, sold out or oversold.' },
+    ],
+    builtWith: [
+      { title: 'Framework', note: 'Next.js, with React and TypeScript' },
+      { title: 'Styling', note: 'Tailwind CSS' },
+      { title: 'Database', note: 'PostgreSQL on Supabase' },
+      { title: 'Hosting', note: 'Vercel, as a web app that can be installed on a phone' },
+    ],
   },
   {
     name: 'SikLo',
+    slug: 'siklo',
     summary: 'A private menstrual cycle tracker that works offline.',
     logo: sikloLogo,
     tag: 'AppBuildersPH 2026',
     languages: ['TypeScript', 'Python', 'SQLite'],
+    site: 'https://siklo-ph.vercel.app',
+    about: [
+      'Most cycle apps ask for an account, then keep your dates and symptoms on their servers. SikLo has no sign-up and no server holding your records. Everything you log stays on your own device.',
+      'It is also honest about what it knows. It shows a range instead of one confident date, and it makes no estimate until it has three complete cycles to work from.',
+      'SikLo is not a healthcare professional and does not diagnose anything.',
+    ],
+    features: [
+      { title: 'Private by design', note: 'No account, no email and no password. One button deletes everything.' },
+      { title: 'Daily log', note: 'Keeps periods, flow, mood, symptoms and temperature. Everything is optional.' },
+      { title: 'Honest estimates', note: 'Gives a range for the next period, and says how sure it is and why.' },
+      { title: 'Insights', note: 'Points out patterns worth bringing up at a check-up.' },
+      { title: 'Works offline', note: 'Keeps working without a signal once it has loaded.' },
+    ],
+    builtWith: [
+      { title: 'Framework', note: 'None. The app is written in TypeScript and bundled with esbuild.' },
+      { title: 'Health library', note: 'Python and SQLite' },
+      { title: 'Hosting', note: 'Vercel' },
+    ],
   },
   {
     name: 'The Last Shift',
+    slug: 'the-last-shift',
     summary: 'A Roblox game set in Manila.',
     logo: lastShiftLogo,
     tag: 'In development',
     languages: ['Luau'],
+    about: ['The Last Shift is a Roblox game set in Manila. It is still in development.'],
+    builtWith: [
+      { title: 'Platform', note: 'Roblox' },
+      { title: 'Language', note: 'Luau' },
+    ],
   },
 ]
 
