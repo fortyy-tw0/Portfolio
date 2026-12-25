@@ -849,7 +849,8 @@ h2 {
 }
 
 /* The rim of the glass: brightest where the light comes in and where it leaves. */
-.card::after {
+.card::after,
+.track li::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -977,16 +978,18 @@ h2 {
 
 /* Solid cards for browsers without the effect and for visitors who ask for less of it. */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .card.card {
+  .card.card,
+  .track li {
     background: var(--bg);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .card.card {
+  .card.card,
+  .track li {
     background: var(--bg);
     backdrop-filter: none;
-    }
+  }
 }
 
 .hidden {
@@ -1020,97 +1023,51 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
-/* Two rows of tools that glide past. Pixels scatter over both ends. */
+/* One row of tools, each in its own glass bar, that glides from edge to edge of the screen. */
 .stack {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  padding: 10px 0;
+  width: 100vw;
+  margin: -12px calc(50% - 50vw);
+  padding: 12px 0 24px;
   overflow: hidden;
+  background:
+    radial-gradient(closest-side, var(--glow), transparent) 20% 0 / 44% 100% no-repeat,
+    radial-gradient(closest-side, var(--glow), transparent) 84% 0 / 44% 100% no-repeat;
   font-size: var(--title);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.stack::before,
-.stack::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0 auto 0 0;
-  width: 48px;
-  background: var(--bg);
-  mask: url('./assets/fade/side.svg') repeat-y;
-  pointer-events: none;
+.stack:active {
+  cursor: grabbing;
 }
 
-.stack::after {
-  inset: 0 0 0 auto;
-  scale: -1 1;
+.stack:focus-visible {
+  outline-offset: -2px;
 }
 
 .track {
   display: flex;
   width: max-content;
-  min-width: 200%;
-  animation: glide 45s linear infinite;
-}
-
-.track:nth-child(even) {
-  animation-direction: reverse;
+  will-change: transform;
 }
 
 .track ul {
   display: flex;
-  flex: 1 0 50%;
-  justify-content: space-around;
 }
 
 .track li {
-  padding: 0 20px;
+  position: relative;
+  margin-right: 12px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background:
+    radial-gradient(90px circle at 18% 0%, rgb(255 255 255 / var(--shine)), transparent), var(--glass-side);
+  box-shadow:
+    inset 1px 1px 10px rgb(255 255 255 / 0.1),
+    0 6px 14px rgb(0 0 0 / 0.1);
   white-space: nowrap;
-}
-
-.stack[data-paused] .track {
-  animation-play-state: paused;
-}
-
-@media (hover: hover) {
-  .stack:hover .track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes glide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* With reduced motion the tools stay still, all of them in view. */
-@media (prefers-reduced-motion: reduce) {
-  .stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    cursor: auto;
-  }
-
-  .stack::before,
-  .stack::after,
-  .track ul[aria-hidden='true'] {
-    display: none;
-  }
-
-  .track,
-  .track ul {
-    display: contents;
-  }
-
-  .track li {
-    padding: 0;
-  }
 }
 
 /* The GitHub calendar: laid out like GitHub's own, in black, white
