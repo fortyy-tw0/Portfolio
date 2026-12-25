@@ -915,7 +915,8 @@ h2 {
   }
 }
 
-/* The GitHub calendar: one dot per day, one column per week. */
+/* The GitHub calendar: one square per day, one column per week,
+   in GitHub's own colors. */
 .calendar-note {
   margin-bottom: 18px;
   color: var(--soft);
@@ -964,15 +965,65 @@ h2 {
   width: 100%;
 }
 
-.calendar circle {
-  fill: color-mix(in srgb, var(--ink) var(--tone), var(--bg));
+.calendar {
+  --level-0: #151b23;
+  --level-1: #033a16;
+  --level-2: #196c2e;
+  --level-3: #2ea043;
+  --level-4: #56d364;
+}
+
+:root[data-theme='light'] .calendar {
+  --level-0: #eff2f5;
+  --level-1: #aceebb;
+  --level-2: #4ac26b;
+  --level-3: #2da44e;
+  --level-4: #116329;
+}
+
+.calendar rect {
+  fill: var(--level-0);
+}
+
+.calendar [data-level='1'] {
+  fill: var(--level-1);
+}
+
+.calendar [data-level='2'] {
+  fill: var(--level-2);
+}
+
+.calendar [data-level='3'] {
+  fill: var(--level-3);
+}
+
+.calendar [data-level='4'] {
+  fill: var(--level-4);
 }
 
 /* Marks the day under the cursor. */
 .calendar .ring {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 0.5;
+}
+
+.calendar-grid svg {
+  overflow: visible;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.legend svg {
+  width: 74px;
 }
 
 /* With room beside the page, the day names hang outside it. The calendar then
