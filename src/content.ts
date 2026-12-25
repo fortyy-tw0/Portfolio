@@ -61,7 +61,7 @@ export const projects: Project[] = [
     summary: 'Business permit appointments for Metro Manila.',
     logo: metromayaLogo,
     tag: 'Course project',
-    languages: ['Java', 'JavaScript', 'PostgreSQL'],
+    languages: ['TypeScript', 'JavaScript', 'PostgreSQL'],
     site: 'https://metro-maya.vercel.app',
     about: [
       'Most people find out what a business permit costs, and which documents to bring, only when they reach the counter. That often means more than one trip to city hall.',
@@ -75,8 +75,8 @@ export const projects: Project[] = [
       { title: 'All of Metro Manila', note: 'Covers 16 cities and the municipality of Pateros, with their real city hall addresses.' },
     ],
     builtWith: [
-      { title: 'Backend', note: 'Java 21, with its built-in web server' },
-      { title: 'Frontend', note: 'HTML, CSS and JavaScript' },
+      { title: 'Framework', note: 'Astro, with TypeScript' },
+      { title: 'Styling', note: 'CSS' },
       { title: 'Database', note: 'PostgreSQL on Supabase' },
       { title: 'Hosting', note: 'Vercel, as a web app that can be installed on a phone' },
     ],
