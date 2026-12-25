@@ -209,7 +209,14 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
           ))}
         </div>
       </div>
-      <button type="button" className="face" aria-label="Poke the portrait" onClick={startle} />
+      {/* A press doesn't take the focus, so no focus ring can appear on the picture later. */}
+      <button
+        type="button"
+        className="face"
+        aria-label="Poke the portrait"
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={startle}
+      />
     </div>
   )
 }

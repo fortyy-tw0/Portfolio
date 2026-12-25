@@ -136,8 +136,7 @@ header {
 /* Pixel fades. The masks in assets/fade match the pixels in the portrait. */
 header::before,
 header::after,
-.ground,
-.card::before {
+.ground {
   content: '';
   pointer-events: none;
 }
@@ -475,8 +474,14 @@ h1 {
   pointer-events: none;
 }
 
-.health[data-shown] {
+/* Reaching the face with the keyboard shows the bar, in place of an oval focus ring. */
+.health[data-shown],
+.portrait:has(.face:focus-visible) .health {
   visibility: visible;
+}
+
+.face:focus-visible {
+  outline: none;
 }
 
 .health svg {
@@ -711,18 +716,6 @@ h2 {
   transition:
     transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1),
     opacity 0.4s;
-}
-
-.card::before {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 0;
-  width: 200px;
-  height: 110px;
-  border-top-right-radius: 19px;
-  background: var(--dust);
-  mask: url('./assets/fade/corner.svg') no-repeat 100% 0;
 }
 
 /* The rim of the glass: brightest where the light comes in and where it leaves. */
@@ -1062,12 +1055,6 @@ h2 {
 
   .summary {
     font-size: 0.9375rem;
-  }
-
-  .card::before {
-    width: 120px;
-    height: 66px;
-    mask-size: 120px 66px;
   }
 
   .heading img,
