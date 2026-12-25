@@ -1032,15 +1032,15 @@ h2 {
   border-radius: 4px;
 }
 
-/* On wide screens the stack is one row that ends at the same edge as the other sections. */
+/* On wide screens the stack is two rows of nine that end at the same edge as the other sections. */
 @media (min-width: 1140px) {
   .stack {
-    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
   }
 
   .stack li {
-    flex-grow: 1;
-    padding-inline: 8px;
+    padding-inline: 4px;
     text-align: center;
   }
 }
