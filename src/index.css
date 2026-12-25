@@ -915,8 +915,8 @@ h2 {
   }
 }
 
-/* The GitHub calendar: one square per day, one column per week,
-   in GitHub's own colors. */
+/* The GitHub calendar: laid out like GitHub's own, in black, white
+   and gray. Busier days are closer to the text color. */
 .calendar-note {
   margin-bottom: 18px;
   color: var(--soft);
@@ -966,19 +966,11 @@ h2 {
 }
 
 .calendar {
-  --level-0: #151b23;
-  --level-1: #033a16;
-  --level-2: #196c2e;
-  --level-3: #2ea043;
-  --level-4: #56d364;
-}
-
-:root[data-theme='light'] .calendar {
-  --level-0: #eff2f5;
-  --level-1: #aceebb;
-  --level-2: #4ac26b;
-  --level-3: #2da44e;
-  --level-4: #116329;
+  --level-0: color-mix(in srgb, var(--ink) 10%, var(--bg));
+  --level-1: color-mix(in srgb, var(--ink) 32%, var(--bg));
+  --level-2: color-mix(in srgb, var(--ink) 54%, var(--bg));
+  --level-3: color-mix(in srgb, var(--ink) 77%, var(--bg));
+  --level-4: var(--ink);
 }
 
 .calendar rect {
