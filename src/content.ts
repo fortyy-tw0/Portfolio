@@ -26,7 +26,7 @@ export const profile = {
   bio: 'i build web apps and games for fun.',
   email: 'atienzasofiaagatha@gmail.com',
   about: [
-    'hi! 👋 i’m sofia agatha atienza, a full-stack developer based in manila. i build websites and games, and i’m aiming to explore machine learning down the line.',
+    'hi! 👋 i’m sofia agatha atienza, a full-stack developer based in Manila. i build websites and games, and i’m aiming to explore machine learning down the line.',
     'driven by a love for art and music, i enjoy turning whimsical ideas into code.',
   ],
   contact: 'want to work with me? send me a message.',

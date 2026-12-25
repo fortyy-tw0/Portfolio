@@ -143,6 +143,7 @@ header::after {
 nav {
   display: flex;
   gap: 32px;
+  font-size: 1.0625rem;
 }
 
 nav a {
@@ -402,8 +403,25 @@ h1 {
   color: var(--ink);
 }
 
+.links svg {
+  margin-left: 3px;
+  vertical-align: -2px;
+  transition: translate 0.25s;
+}
+
+.links a:hover svg {
+  translate: 2px -2px;
+}
+
 .hero .links {
   margin-top: 16px;
+}
+
+/* Keeps the three links on one line on the smallest phones. */
+@media (max-width: 360px) {
+  .links {
+    column-gap: 10px;
+  }
 }
 
 .about {
@@ -870,7 +888,7 @@ h2 {
 
   nav {
     gap: 12px;
-    font-size: var(--small);
+    font-size: 0.9375rem;
   }
 
   main {

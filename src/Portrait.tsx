@@ -73,7 +73,10 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
       const dy = event.clientY - (box.top + box.height * 0.36)
       setDirection(directionTo(dx, dy, box.width))
     }
-    const rest = () => setDirection('center')
+    // Lifting a finger also counts as leaving, so only a mouse sends the look back to the center.
+    const rest = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') setDirection('center')
+    }
 
     window.addEventListener('pointermove', follow)
     window.addEventListener('pointerdown', follow)
