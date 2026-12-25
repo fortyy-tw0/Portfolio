@@ -1071,6 +1071,46 @@ h2 {
 
 /* The GitHub calendar: laid out like GitHub's own, in black, white
    and gray. Busier days are closer to the text color. */
+.calendar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+
+.calendar-head h2 {
+  margin: 0;
+}
+
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.years button {
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.years button:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.years button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
 .calendar-note {
   margin-bottom: 18px;
   color: var(--soft);
@@ -1337,6 +1377,7 @@ h2 {
   .portrait,
   main h2,
   .about p,
+  .years,
   .calendar,
   .facts li,
   .rows li,
@@ -1375,7 +1416,7 @@ h2 {
     --step: 4;
   }
 
-  section:not([data-shown]) :is(h2, .about p, .calendar, .facts li, .rows li, .stack, .reach > *),
+  section:not([data-shown]) :is(h2, .about p, .years, .calendar, .facts li, .rows li, .stack, .reach > *),
   section:not([data-shown]) .intro > * {
     opacity: 0;
     translate: 0 36px;
