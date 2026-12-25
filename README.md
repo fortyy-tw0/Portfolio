@@ -78,6 +78,7 @@ src/
   Portrait.tsx        The portrait that follows the cursor
   dissolve.ts         The effect that breaks the portrait into pixels
   Projects.tsx        The fan of project cards
+  glass.ts            The bend at the edges of the glass cards
   Christmas.tsx       Lights, parol and snow
   snowPile.ts         The snow to roll, throw and stack
   snowman.ts          The face, hat, scarf and arms

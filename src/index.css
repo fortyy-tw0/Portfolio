@@ -11,6 +11,22 @@
   --soft: #a3a3a0;
   --line: #2b2b2a;
   --dust: #2c2c2f;
+  --glass: rgb(20 20 22 / 0.56);
+  --glass-side: rgb(18 18 20 / 0.55);
+  --glow: rgb(255 255 255 / 0.13);
+  --shine: 0.13;
+  --glass-line: rgb(255 255 255 / 0.18);
+  --glass-button: rgb(255 255 255 / 0.05);
+  --glass-rim: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.7),
+    rgb(255 255 255 / 0.12) 32%,
+    rgb(255 255 255 / 0.08) 65%,
+    rgb(255 255 255 / 0.45)
+  );
+  --glass-shadow:
+    inset 1px 1px 10px rgb(255 255 255 / 0.1), inset -1px -1px 14px rgb(255 255 255 / 0.05),
+    0 18px 40px rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }
 
@@ -20,6 +36,22 @@
   --soft: #5c5c5a;
   --line: #dededc;
   --dust: #dcdce0;
+  --glass: rgb(255 255 255 / 0.58);
+  --glass-side: rgb(255 255 255 / 0.5);
+  --glow: rgb(0 0 0 / 0.13);
+  --shine: 0.75;
+  --glass-line: rgb(0 0 0 / 0.16);
+  --glass-button: rgb(255 255 255 / 0.4);
+  --glass-rim: linear-gradient(
+    135deg,
+    rgb(0 0 0 / 0.1),
+    rgb(0 0 0 / 0.22) 35%,
+    rgb(0 0 0 / 0.14) 65%,
+    rgb(0 0 0 / 0.3)
+  );
+  --glass-shadow:
+    inset 2px 2px 6px rgb(255 255 255 / 0.95), inset -2px -2px 10px rgb(255 255 255 / 0.8),
+    0 14px 34px rgb(0 0 0 / 0.13);
   color-scheme: light;
 }
 
@@ -623,6 +655,18 @@ h2 {
   display: grid;
 }
 
+/* A soft light behind the cards, so the glass has something to show. */
+.fan::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -30px 0;
+  background:
+    radial-gradient(closest-side, var(--glow), transparent) 14% 20% / 46% 80% no-repeat,
+    radial-gradient(closest-side, var(--glow), transparent) 88% 90% / 48% 84% no-repeat;
+  pointer-events: none;
+}
+
 .circle {
   position: relative;
   z-index: 4;
@@ -660,9 +704,10 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 20px;
-  background: var(--bg);
+  background: var(--glass-side);
+  box-shadow: var(--glass-shadow);
   transition:
     transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1),
     opacity 0.4s;
@@ -680,6 +725,20 @@ h2 {
   mask: url('./assets/fade/corner.svg') no-repeat 100% 0;
 }
 
+/* The rim of the glass: brightest where the light comes in and where it leaves. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: var(--glass-rim) border-box;
+  mask:
+    linear-gradient(#000 0 0) padding-box exclude,
+    linear-gradient(#000 0 0) border-box;
+  pointer-events: none;
+}
+
 .card > * {
   transition: opacity 0.4s;
 }
@@ -695,6 +754,18 @@ h2 {
 
 .card[data-place='front'] {
   z-index: 3;
+  background:
+    radial-gradient(
+      260px circle at var(--light-x, 18%) var(--light-y, 0%),
+      rgb(255 255 255 / var(--shine)),
+      transparent
+    ),
+    var(--glass);
+  backdrop-filter: blur(7px);
+}
+
+[data-bends] > .card[data-place='front'] {
+  backdrop-filter: blur(5px) url('#bend');
 }
 
 .card[data-place='left'] {
@@ -711,6 +782,7 @@ h2 {
   z-index: 1;
   opacity: 0;
   transform: scale(0.8);
+  backdrop-filter: none;
 }
 
 .tag {
@@ -770,13 +842,28 @@ h2 {
   place-items: center;
   min-height: 48px;
   margin-top: auto;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
+  background: var(--glass-button);
   border-radius: 10px;
   text-decoration: none;
 }
 
 .action:hover {
   border-color: var(--ink);
+}
+
+/* Solid cards for browsers without the effect and for visitors who ask for less of it. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .card.card {
+    background: var(--bg);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card.card {
+    background: var(--bg);
+    backdrop-filter: none;
+    }
 }
 
 .hidden {
