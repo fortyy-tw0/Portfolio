@@ -385,7 +385,6 @@ h1 {
   display: block;
   width: fit-content;
   margin-top: 10px;
-  font-size: min(var(--title), 5.4vw);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
