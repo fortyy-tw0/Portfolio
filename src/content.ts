@@ -84,7 +84,7 @@ export const projects: Project[] = [
 export const hackathons: Item[] = [{ title: 'AppBuildersPH 2026', note: 'SikLo' }]
 
 export const experience = [
-  { year: '2025', role: 'Lead Software Engineer', place: 'Panyings and Girlies' },
+  { year: '2025', role: 'Lead Software Developer', place: 'Panyings and Girlies' },
 ]
 
 export const stack = [
