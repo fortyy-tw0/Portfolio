@@ -56,7 +56,7 @@ const menu = [
 // The height the menu and its lights take up, set as scroll-padding-top in index.css.
 const menuSpace = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
 
-// Makes links to a section stop with it centered below the menu.
+// Makes scrolling to a section stop with it centered below the menu.
 // A section taller than the screen starts at its top instead. So does the stack,
 // which leaves room for the GitHub calendar under it.
 function centerSection(id: string) {
@@ -70,26 +70,17 @@ function centerSection(id: string) {
   return section
 }
 
-// The page scrolls without adding the section to the address, so a refresh starts at home.
-function useCenteredLinks() {
-  useEffect(() => {
-    function onClick(event: globalThis.MouseEvent) {
-      const link = (event.target as Element).closest('a[href^="#"]')
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      event.preventDefault()
-      const section = centerSection(link.getAttribute('href')!.slice(1))
-      if (!section) {
-        scrollTo({ top: 0 })
-        return
-      }
-      section.scrollIntoView()
-      // The next Tab press continues from the section, as it does with a normal link.
-      section.tabIndex = -1
-      section.focus({ preventScroll: true })
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [])
+// Buttons use this instead of links, so the address never changes and a refresh starts at home.
+function goTo(id: string) {
+  const section = id === 'home' ? null : centerSection(id)
+  if (!section) {
+    scrollTo({ top: 0 })
+    return
+  }
+  section.scrollIntoView()
+  // The next Tab press continues from the section, as it does with a link.
+  section.tabIndex = -1
+  section.focus({ preventScroll: true })
 }
 
 // The menu item whose section is in view, for the dot under it.
@@ -101,7 +92,7 @@ function useHere() {
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
       const middle = (menuSpace() + innerHeight) / 2
       const passed = menu.filter(({ id }) => document.getElementById(id)!.getBoundingClientRect().top < middle)
-      // Right after a press, the section rests exactly where its link stops.
+      // Right after a press, the section rests exactly where its button stops.
       const resting = menu.find(({ id }) => {
         const section = document.getElementById(id)!
         const stop = menuSpace() + parseFloat(getComputedStyle(section).scrollMarginTop)
@@ -188,22 +179,22 @@ export default function App() {
   const { theme, toggle } = useTheme()
   const here = useHere()
   useEntrances()
-  useCenteredLinks()
   useEffect(listenForPresses, [])
 
   return (
-    <div className="page" id="top">
+    <div className="page">
       {festive && <Snow />}
       <header>
         <nav aria-label="Main">
           {menu.map((item) => (
-            <a
+            <button
               key={item.id}
-              href={item.id === 'home' ? '#top' : `#${item.id}`}
+              type="button"
+              onClick={() => goTo(item.id)}
               aria-current={item.id === here ? 'true' : undefined}
             >
               {item.label}
-            </a>
+            </button>
           ))}
         </nav>
         {festive && <Lights />}
@@ -224,10 +215,10 @@ export default function App() {
                 </a>
               ))}
             </p>
-            <a className="more" href="#projects">
+            <button type="button" className="more" onClick={() => goTo('projects')}>
               <Arrow />
               See my work
-            </a>
+            </button>
           </div>
           <Portrait theme={theme} festive={festive} />
         </section>
@@ -312,10 +303,10 @@ export default function App() {
                 Facebook
               </a>
             </div>
-            <a className="more up" href="#top">
+            <button type="button" className="more up" onClick={() => goTo('home')}>
               <Arrow />
               Back to top
-            </a>
+            </button>
           </div>
         </section>
       </main>

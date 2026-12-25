@@ -150,18 +150,28 @@ nav {
   font-size: 1.0625rem;
 }
 
-nav a {
+/* Plain text that can be pressed. */
+nav button,
+.more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+nav button {
   position: relative;
   padding: 10px 0;
   color: var(--soft);
-  text-decoration: none;
 }
 
-nav a[aria-current] {
+nav button[aria-current] {
   color: var(--ink);
 }
 
-nav a::after {
+nav button::after {
   content: '';
   position: absolute;
   bottom: 4px;
@@ -175,11 +185,11 @@ nav a::after {
   transition: scale 0.25s;
 }
 
-nav a[aria-current]::after {
+nav button[aria-current]::after {
   scale: 1;
 }
 
-nav a:hover {
+nav button:hover {
   color: var(--ink);
 }
 
@@ -303,7 +313,6 @@ h1 {
   gap: 14px;
   margin-top: 32px;
   font-weight: 500;
-  text-decoration: none;
 }
 
 .more span {
