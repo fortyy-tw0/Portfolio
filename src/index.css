@@ -1032,7 +1032,6 @@ h2 {
   background:
     radial-gradient(closest-side, var(--glow), transparent) 20% 0 / 44% 100% no-repeat,
     radial-gradient(closest-side, var(--glow), transparent) 84% 0 / 44% 100% no-repeat;
-  font-size: var(--title);
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -1059,8 +1058,8 @@ h2 {
 
 .track li {
   position: relative;
-  margin-right: 12px;
-  padding: 12px 24px;
+  margin-right: 10px;
+  padding: 9px 18px;
   border-radius: 999px;
   background:
     radial-gradient(90px circle at 18% 0%, rgb(255 255 255 / var(--shine)), transparent), var(--glass-side);
