@@ -52,6 +52,35 @@ const menu = [
   { id: 'contact', label: 'Contact' },
 ]
 
+// The height the menu and its lights take up, set as scroll-padding-top in index.css.
+const menuSpace = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+
+// Makes links to a section stop with it centered below the menu.
+// A section taller than the screen starts at its top instead.
+function centerSection(id: string) {
+  const section = document.getElementById(id)
+  if (!section?.matches('main > section')) return null
+  section.style.scrollMarginTop = ''
+  const least = parseFloat(getComputedStyle(section).scrollMarginTop)
+  const spare = innerHeight - menuSpace() - section.offsetHeight
+  section.style.scrollMarginTop = `${Math.max(least, spare / 2)}px`
+  return section
+}
+
+function useCenteredLinks() {
+  useEffect(() => {
+    function onClick(event: globalThis.MouseEvent) {
+      const link = (event.target as Element).closest('a[href^="#"]')
+      if (link) centerSection(link.getAttribute('href')!.slice(1))
+    }
+    // The page is drawn after it loads, so a link such as /#contact needs help the first time.
+    centerSection(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    // Runs before the browser follows the link.
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+}
+
 // The menu item whose section is in view, for the dot under it.
 function useHere() {
   const [here, setHere] = useState('home')
@@ -59,9 +88,8 @@ function useHere() {
   useEffect(() => {
     function update() {
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
-      const passed = menu.filter(
-        ({ id }) => document.getElementById(id)!.getBoundingClientRect().top < innerHeight * 0.4,
-      )
+      const middle = (menuSpace() + innerHeight) / 2
+      const passed = menu.filter(({ id }) => document.getElementById(id)!.getBoundingClientRect().top < middle)
       setHere(atEnd && scrollY > 0 ? menu[menu.length - 1].id : (passed.at(-1)?.id ?? 'home'))
     }
     update()
@@ -142,6 +170,7 @@ export default function App() {
   const { theme, toggle } = useTheme()
   const here = useHere()
   useEntrances()
+  useCenteredLinks()
   useEffect(listenForPresses, [])
 
   return (
