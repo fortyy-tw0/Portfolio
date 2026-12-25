@@ -450,7 +450,29 @@ h1 {
   margin-top: 16px;
 }
 
-/* The logo, the name and an arrow to the next project. */
+/* The previous project on the left and the next one on the right. */
+.others {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.others > :last-child .soft {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .others {
+    flex-direction: column;
+  }
+
+  .others > :last-child .soft {
+    text-align: left;
+  }
+}
+
+/* The logo, the name and an arrow to that project. */
 .project .next {
   align-items: center;
   gap: 16px;
@@ -476,6 +498,14 @@ h1 {
 
 .more.next:hover span {
   translate: 4px 0;
+}
+
+.previous svg {
+  rotate: 90deg;
+}
+
+.more.previous:hover span {
+  translate: -4px 0;
 }
 
 .more.up {

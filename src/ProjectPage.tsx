@@ -26,7 +26,9 @@ export default function ProjectPage({
   onOpen: (project: Project) => void
   onBack: () => void
 }) {
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
+  const index = projects.indexOf(project)
+  const previous = projects[(index - 1 + projects.length) % projects.length]
+  const next = projects[(index + 1) % projects.length]
 
   return (
     <main className="project">
@@ -73,13 +75,23 @@ export default function ProjectPage({
         <Rows items={project.builtWith} />
       </section>
 
-      <section>
-        <p className="soft">Next project</p>
-        <a className="more next" href={addressOf(next)} onClick={follow(() => onOpen(next))}>
-          {next.logo && <img src={next.logo} alt="" width="60" height="60" />}
-          <strong className="title">{next.name}</strong>
-          <Arrow />
-        </a>
+      <section className="others">
+        <div>
+          <p className="soft">Previous project</p>
+          <a className="more next previous" href={addressOf(previous)} onClick={follow(() => onOpen(previous))}>
+            <Arrow />
+            {previous.logo && <img src={previous.logo} alt="" width="60" height="60" />}
+            <strong className="title">{previous.name}</strong>
+          </a>
+        </div>
+        <div>
+          <p className="soft">Next project</p>
+          <a className="more next" href={addressOf(next)} onClick={follow(() => onOpen(next))}>
+            {next.logo && <img src={next.logo} alt="" width="60" height="60" />}
+            <strong className="title">{next.name}</strong>
+            <Arrow />
+          </a>
+        </div>
       </section>
     </main>
   )
