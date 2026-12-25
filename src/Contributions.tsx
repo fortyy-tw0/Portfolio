@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 
 type Day = [date: string, level: number, count: number]
-type Year = { year: number; total: number; days: Day[] }
+type Calendar = { year: number; total: number; days: Day[] }
 
 const REFRESH = 2 * 60 * 1000
 // The same sizes as on GitHub.
@@ -31,12 +31,10 @@ function layOut(year: number) {
   return { dates, before, columns: Math.ceil((before + length) / 7) }
 }
 
-// One year on GitHub, one square per day, with a button for each active year.
-// It updates itself while the page is open, and stays hidden if GitHub can't
-// be reached.
+// This year on GitHub, one square per day. It updates itself while the page is
+// open, and stays hidden if GitHub can't be reached.
 export default function Contributions() {
-  const [years, setYears] = useState<Year[]>()
-  const [chosen, setChosen] = useState<number>()
+  const [calendar, setCalendar] = useState<Calendar>()
   const [picked, setPicked] = useState<string>()
   const scroller = useRef<HTMLDivElement>(null)
 
@@ -45,7 +43,8 @@ export default function Contributions() {
       if (document.hidden) return
       try {
         const answer = await fetch('/api/activity')
-        if (answer.ok) setYears((await answer.json()).years)
+        const news = answer.ok ? await answer.json() : undefined
+        if (news?.days) setCalendar(news)
       } catch {
         // Keep what is already shown.
       }
@@ -59,7 +58,6 @@ export default function Contributions() {
     }
   }, [])
 
-  const calendar = years?.find(({ year }) => year === chosen) ?? years?.[0]
   const year = calendar?.year
   const days = calendar?.days ?? []
   const { dates, before, columns } = useMemo(() => layOut(year ?? 2026), [year])
@@ -99,24 +97,7 @@ export default function Contributions() {
 
   return (
     <section id="contributions" hidden={!calendar}>
-      <div className="calendar-head">
-        <h2>GitHub Contributions</h2>
-        <div className="years" role="group" aria-label="Year">
-          {years?.map((option) => (
-            <button
-              key={option.year}
-              type="button"
-              aria-pressed={option.year === year}
-              onClick={() => {
-                setChosen(option.year)
-                setPicked(undefined)
-              }}
-            >
-              {option.year}
-            </button>
-          ))}
-        </div>
-      </div>
+      <h2>GitHub Contributions</h2>
       {calendar && (
         <>
           <div className="calendar">

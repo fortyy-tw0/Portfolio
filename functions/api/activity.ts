@@ -1,9 +1,7 @@
 // Runs on Cloudflare at /api/activity.
-// Reads the public contribution calendars from GitHub, one for each active year,
-// and returns them as JSON, so the site needs no GitHub token. Answers are kept
-// for one minute.
+// Reads the public contribution calendar from GitHub and returns this year of it as
+// JSON, so the site needs no GitHub token. Answers are kept for one minute.
 const USER = 'fortyy-tw0'
-const FIRST_YEAR = 2026
 const KEEP = 60
 
 type Day = [date: string, level: number, count: number]
@@ -25,26 +23,20 @@ export function readCalendar(html: string) {
   return days.sort(([a], [b]) => a.localeCompare(b))
 }
 
-async function readYear(year: number, current: boolean) {
-  // Without dates GitHub answers with the last 12 months, which hold all of this year so far.
-  const dates = current ? '' : `?tab=overview&from=${year}-12-01&to=${year}-12-31`
-  const page = await fetch(`https://github.com/users/${USER}/contributions${dates}`, {
-    headers: { 'User-Agent': 'agathaatienza.com', 'Accept-Language': 'en' },
-    cf: { cacheTtl: KEEP, cacheEverything: true },
-  } as RequestInit)
-  if (!page.ok) throw new Error('No calendar')
-  const days = readCalendar(await page.text()).filter(([date]) => date.startsWith(`${year}-`))
-  return { year, total: days.reduce((sum, day) => sum + day[2], 0), days }
-}
-
 export async function onRequestGet() {
   try {
-    const now = new Date().getUTCFullYear()
-    const years = Array.from({ length: now - FIRST_YEAR + 1 }, (_, i) => now - i)
-    const calendars = await Promise.all(years.map((year) => readYear(year, year === now)))
-    const active = calendars.filter(({ total }) => total > 0)
-    if (!active.length) throw new Error('No calendar')
-    return Response.json({ years: active }, { headers: { 'Cache-Control': `public, max-age=${KEEP}` } })
+    const page = await fetch(`https://github.com/users/${USER}/contributions`, {
+      headers: { 'User-Agent': 'agathaatienza.com', 'Accept-Language': 'en' },
+      cf: { cacheTtl: KEEP, cacheEverything: true },
+    } as RequestInit)
+    const lastYear = page.ok ? readCalendar(await page.text()) : []
+    // GitHub answers with the last 12 months. Keep the year of the latest activity.
+    const latest = lastYear.findLast((day) => day[2] > 0)
+    if (!latest) throw new Error('No calendar')
+    const year = Number(latest[0].slice(0, 4))
+    const days = lastYear.filter(([date]) => date.startsWith(`${year}-`))
+    const total = days.reduce((sum, day) => sum + day[2], 0)
+    return Response.json({ year, total, days }, { headers: { 'Cache-Control': `public, max-age=${KEEP}` } })
   } catch {
     return Response.json(
       { error: 'GitHub is not available' },
