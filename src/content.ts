@@ -119,6 +119,7 @@ export const projects: Project[] = [
     about: [
       'Most cycle apps ask for an account, then keep your dates and symptoms on their servers. SikLo has no sign-up and no server holding your records. Everything you log stays on your own device.',
       'It is also honest about what it knows. It shows a range instead of one confident date, and it makes no estimate until it has three complete cycles to work from.',
+      'The full app also has a local AI that answers questions about periods and reproductive health. It runs on the phone itself, so questions stay as private as the rest of the log.',
       'SikLo is not a healthcare professional and does not diagnose anything.',
     ],
     features: [
