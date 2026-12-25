@@ -26,9 +26,7 @@ export default function ProjectPage({
   onOpen: (project: Project) => void
   onBack: () => void
 }) {
-  const index = projects.indexOf(project)
-  const previous = projects[(index - 1 + projects.length) % projects.length]
-  const next = projects[(index + 1) % projects.length]
+  const others = projects.filter((other) => other !== project)
 
   return (
     <main className="project">
@@ -76,22 +74,23 @@ export default function ProjectPage({
       </section>
 
       <section className="others">
-        <div>
-          <p className="soft">Previous project</p>
-          <a className="more next previous" href={addressOf(previous)} onClick={follow(() => onOpen(previous))}>
-            <Arrow />
-            {previous.logo && <img src={previous.logo} alt="" width="60" height="60" />}
-            <strong className="title">{previous.name}</strong>
-          </a>
-        </div>
-        <div>
-          <p className="soft">Next project</p>
-          <a className="more next" href={addressOf(next)} onClick={follow(() => onOpen(next))}>
-            {next.logo && <img src={next.logo} alt="" width="60" height="60" />}
-            <strong className="title">{next.name}</strong>
-            <Arrow />
-          </a>
-        </div>
+        <h2>Other Projects</h2>
+        <ul>
+          {others.map((other) => (
+            <li key={other.slug}>
+              <a href={addressOf(other)} onClick={follow(() => onOpen(other))}>
+                {other.logo ? (
+                  <img src={other.logo} alt="" width="72" height="72" />
+                ) : (
+                  <span className="initial" aria-hidden="true">
+                    {other.name[0]}
+                  </span>
+                )}
+                <strong>{other.name}</strong>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   )

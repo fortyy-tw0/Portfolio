@@ -450,62 +450,72 @@ h1 {
   margin-top: 16px;
 }
 
-/* The previous project on the left and the next one on the right. */
+/* The logos of the other projects, below a line. It replaces the last line of the list above. */
 .others {
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+}
+
+section:has(+ .others) .rows {
+  border-bottom: 0;
+}
+
+.others ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 32px;
+  gap: 28px;
+  margin-top: 20px;
 }
 
-.others > :last-child .soft {
-  text-align: right;
-}
-
-@media (max-width: 760px) {
-  .others {
-    flex-direction: column;
-  }
-
-  .others > :last-child .soft {
-    text-align: left;
-  }
-}
-
-/* The logo, the name and an arrow to that project. */
-.project .next {
-  align-items: center;
-  gap: 16px;
-  margin-top: 16px;
+.others a {
+  position: relative;
+  display: block;
+  padding-bottom: 32px;
   text-decoration: none;
 }
 
-/* Keeps the longest name on one line on the smallest phones. */
-@media (max-width: 360px) {
-  .project .next {
-    gap: 12px;
+.others :is(img, .initial) {
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  transition: translate 0.25s;
+}
+
+/* The name shows while the cursor or the keyboard is on the logo. */
+.others strong {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  font-size: var(--small);
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.others a:is(:hover, :focus-visible) {
+  strong {
+    opacity: 1;
+  }
+
+  img,
+  .initial {
+    translate: 0 -4px;
   }
 }
 
-.next img {
-  margin: 0;
-  border-radius: 14px;
+/* A touch screen has no cursor, so the names always show there. */
+@media (hover: none) {
+  .others strong {
+    opacity: 1;
+  }
 }
 
-.next svg {
-  rotate: -90deg;
-}
-
-.more.next:hover span {
-  translate: 4px 0;
-}
-
-.previous svg {
-  rotate: 90deg;
-}
-
-.more.previous:hover span {
-  translate: -4px 0;
+@media (prefers-reduced-motion: reduce) {
+  .others :is(img, .initial, strong) {
+    transition: none;
+  }
 }
 
 .more.up {
