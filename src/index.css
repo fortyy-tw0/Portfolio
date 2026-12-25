@@ -1227,7 +1227,14 @@ h2 {
 
 /* Leaves room for the parol beside the first line. */
 @media (min-width: 761px) {
-  [data-season='christmas'] #about {
+  [data-season='christmas'] :is(#about, #stack) {
     scroll-margin-top: 48px;
+  }
+}
+
+/* Lets the page scroll far enough to center the contact section, which is 217px tall here. */
+@media (min-width: 761px) {
+  .ground {
+    margin-top: max(24px, calc((100vh - 120px - 217px) / 2 - 160px));
   }
 }

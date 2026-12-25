@@ -56,11 +56,13 @@ const menu = [
 const menuSpace = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
 
 // Makes links to a section stop with it centered below the menu.
-// A section taller than the screen starts at its top instead.
+// A section taller than the screen starts at its top instead. So does the stack,
+// which leaves room for the GitHub calendar under it.
 function centerSection(id: string) {
   const section = document.getElementById(id)
   if (!section?.matches('main > section')) return null
   section.style.scrollMarginTop = ''
+  if (id === 'stack') return section
   const least = parseFloat(getComputedStyle(section).scrollMarginTop)
   const spare = innerHeight - menuSpace() - section.offsetHeight
   section.style.scrollMarginTop = `${Math.max(least, spare / 2)}px`
@@ -90,7 +92,14 @@ function useHere() {
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
       const middle = (menuSpace() + innerHeight) / 2
       const passed = menu.filter(({ id }) => document.getElementById(id)!.getBoundingClientRect().top < middle)
-      setHere(atEnd && scrollY > 0 ? menu[menu.length - 1].id : (passed.at(-1)?.id ?? 'home'))
+      // Right after a press, the section rests exactly where its link stops.
+      const resting = menu.find(({ id }) => {
+        const section = document.getElementById(id)!
+        const stop = menuSpace() + parseFloat(getComputedStyle(section).scrollMarginTop)
+        return Math.abs(section.getBoundingClientRect().top - stop) < 2
+      })
+      if (resting) setHere(resting.id)
+      else setHere(atEnd && scrollY > 0 ? menu[menu.length - 1].id : (passed.at(-1)?.id ?? 'home'))
     }
     update()
     addEventListener('scroll', update, { passive: true })
