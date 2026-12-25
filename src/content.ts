@@ -140,14 +140,25 @@ export const projects: Project[] = [
   {
     name: 'The Last Shift',
     slug: 'the-last-shift',
-    summary: 'A Roblox game set in Manila.',
+    summary: 'A solo Roblox horror game about the Manila Film Center.',
     logo: lastShiftLogo,
     tag: 'In development',
     languages: ['Luau'],
-    about: ['The Last Shift is a Roblox game set in Manila. It is still in development.'],
+    about: [
+      'Few buildings in the Philippines have as many ghost stories as the Manila Film Center. They began with a real accident. On November 17, 1981, scaffolding collapsed while construction was being rushed for a film festival, and workers were killed. How many died is still disputed.',
+      'You first play as a construction worker on the site. The second part moves to the present day, where you play as a paranormal investigator uncovering the famous rumors about the building.',
+      'The Last Shift is made by Panyings and Girlies to showcase famous Filipino horror stories. It is still in development.',
+    ],
+    features: [
+      { title: 'Two playable roles', note: 'Starts with a construction worker, then moves to a paranormal investigator.' },
+      { title: 'Two time periods', note: 'Shows the Manila Film Center during its construction and in the present day.' },
+      { title: 'Filipino horror', note: 'Draws on the well-known rumors about a real place in Manila.' },
+      { title: 'Solo play', note: 'Made to be played alone.' },
+    ],
     builtWith: [
       { title: 'Platform', note: 'Roblox' },
       { title: 'Language', note: 'Luau' },
+      { title: 'Team', note: 'Panyings and Girlies' },
     ],
   },
 ]
