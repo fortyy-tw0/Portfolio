@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { CSSProperties, MouseEvent } from 'react'
+import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Lights, Parol, Snow, SnowPile } from './Christmas'
 import { Arrow, OutArrow } from './arrows'
@@ -12,8 +12,9 @@ import Projects from './Projects'
 import { isSeason } from './season'
 import { listenForPresses, playTheme } from './sound'
 import ThemeButton from './ThemeButton'
-import { christmas, experience, facts, hackathons, profile, snowPile, socials, stack } from './content'
+import { christmas, experience, facts, hackathons, profile, snowPile, socials } from './content'
 import type { Project } from './content'
+import { Stack } from './Stack'
 
 type Theme = 'light' | 'dark'
 
@@ -257,13 +258,7 @@ function Home({ theme, onOpen }: { theme: Theme; onOpen: (project: Project) => v
 
       <section id="stack">
         <h2>Stack</h2>
-        <ul className="stack">
-          {stack.map((tool, index) => (
-            <li key={tool} style={{ '--step': index * 0.6 + 1 } as CSSProperties}>
-              {tool}
-            </li>
-          ))}
-        </ul>
+        <Stack />
       </section>
 
       <Contributions />

@@ -86,6 +86,7 @@ src/
   Projects.tsx        The fan of project cards
   ProjectPage.tsx     The page of one project
   pages.ts            The addresses of the project pages
+  Stack.tsx           The gliding rows of tools
   arrows.tsx          Arrow icons
   glass.ts            The bend at the edges of the glass cards
   Christmas.tsx       Lights, parol and snow

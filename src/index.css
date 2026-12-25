@@ -1020,28 +1020,96 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
+/* Two rows of tools that glide past. Pixels scatter over both ends. */
 .stack {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 10px 0;
+  overflow: hidden;
+  font-size: var(--title);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stack::before,
+.stack::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 48px;
+  background: var(--bg);
+  mask: url('./assets/fade/side.svg') repeat-y;
+  pointer-events: none;
+}
+
+.stack::after {
+  inset: 0 0 0 auto;
+  scale: -1 1;
+}
+
+.track {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  width: max-content;
+  min-width: 200%;
+  animation: glide 45s linear infinite;
 }
 
-.stack li {
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
+.track:nth-child(even) {
+  animation-direction: reverse;
 }
 
-/* On wide screens the stack is two rows of nine that end at the same edge as the other sections. */
-@media (min-width: 1140px) {
+.track ul {
+  display: flex;
+  flex: 1 0 50%;
+  justify-content: space-around;
+}
+
+.track li {
+  padding: 0 20px;
+  white-space: nowrap;
+}
+
+.stack[data-paused] .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .stack:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* With reduced motion the tools stay still, all of them in view. */
+@media (prefers-reduced-motion: reduce) {
   .stack {
-    display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    cursor: auto;
   }
 
-  .stack li {
-    padding-inline: 4px;
-    text-align: center;
+  .stack::before,
+  .stack::after,
+  .track ul[aria-hidden='true'] {
+    display: none;
+  }
+
+  .track,
+  .track ul {
+    display: contents;
+  }
+
+  .track li {
+    padding: 0;
   }
 }
 
@@ -1316,7 +1384,7 @@ h2 {
   .calendar,
   .facts li,
   .rows li,
-  .stack li,
+  .stack,
   .reach > *,
   .circle {
     transition:
@@ -1351,7 +1419,7 @@ h2 {
     --step: 4;
   }
 
-  section:not([data-shown]) :is(h2, .about p, .calendar, .facts li, .rows li, .stack li, .reach > *),
+  section:not([data-shown]) :is(h2, .about p, .calendar, .facts li, .rows li, .stack, .reach > *),
   section:not([data-shown]) .intro > * {
     opacity: 0;
     translate: 0 36px;
