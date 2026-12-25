@@ -824,8 +824,13 @@ h2 {
 
 /* On wide screens the stack is one row that ends at the same edge as the other sections. */
 @media (min-width: 1140px) {
+  .stack {
+    gap: 7px;
+  }
+
   .stack li {
     flex-grow: 1;
+    padding-inline: 8px;
     text-align: center;
   }
 }

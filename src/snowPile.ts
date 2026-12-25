@@ -1,8 +1,9 @@
 // Snow that settles on the line above the contact section. Press it to scoop up a
 // snowball and drag through the snow to grow it. The ball stays a ball: it can be
-// put down, thrown and picked up again. Balls stacked on each other make a snowman.
-import { playScoop, playSnowman, playSplat } from './sound'
-import { dressSnowman } from './snowman'
+// put down, thrown and picked up again. Balls stacked on each other make a snowman,
+// until a snowball hits it or one ball too many lands on it.
+import { playCrash, playScoop, playSnowman, playSplat } from './sound'
+import { dressSnowman, snowmanColors } from './snowman'
 
 const CELL = 3 // One pixel of snow, in screen pixels. The falling snow uses the same grid.
 const DEEP = 8 // Falling snow stops adding to a pile this high.
@@ -15,16 +16,19 @@ const MOST = 9 // The oldest ball melts when there are more.
 const STACK = 3 // Balls in the tallest snowman.
 const GRAVITY = 1700 // Screen pixels per second, per second.
 const FASTEST = 1900
-const KNOCK = 560 // A ball thrown sideways this fast topples a snowman.
+const KNOCK = 560 // A ball thrown sideways this fast sends a loose ball flying.
+const HIT = 150 // A snowman breaks when a ball strikes its side this fast.
+const HIT_ABOVE = 420 // Landing on top may be faster, so stacking in a hurry still works.
 
 // How many cells a pile can rise per step before it slides. Tops are rounder.
 const steep = (height: number) => (height > 11 ? 1 : 2)
 
 type Speck = { x: number; y: number; vx: number; vy: number }
+type Grain = Speck & { color?: string } // Colored ones are bits of a hat, scarf or carrot.
 type Ball = Speck & {
   grains: number
   size: number
-  state: 'held' | 'moving' | 'resting'
+  state: 'held' | 'moving' | 'resting' | 'gone'
   under?: Ball // The ball it sits on.
   moving: number // Seconds since it was let go.
   grip: HTMLElement // What the pointer takes hold of.
@@ -43,7 +47,7 @@ export function startSnowPile(canvas: HTMLCanvasElement, handles: HTMLElement) {
   let start = 0
   let pile: number[] = []
   let flakes: Speck[] = []
-  let grains: Speck[] = []
+  let grains: Grain[] = []
   let balls: Ball[] = [] // From the oldest to the newest.
   let held: Ball | undefined
   let trail: { x: number; y: number; time: number }[] = []
@@ -157,6 +161,7 @@ export function startSnowPile(canvas: HTMLCanvasElement, handles: HTMLElement) {
 
   function remove(ball: Ball) {
     free(ball)
+    ball.state = 'gone'
     ball.grip.remove()
     balls = balls.filter((other) => other !== ball)
   }
@@ -178,25 +183,55 @@ export function startSnowPile(canvas: HTMLCanvasElement, handles: HTMLElement) {
     ball.size = sizeOf(ball.grains)
   }
 
-  // Meets a resting ball: it lands on top, topples it, or is pushed to the side.
+  // The whole snowman bursts into loose snow, and its clothes fly off in bits.
+  function destroy(stack: Ball[], push: number) {
+    const head = stack[stack.length - 1]
+    const { coal, carrot, red, deep, trim } = snowmanColors
+    for (const color of [red, red, red, red, red, red, red, deep, deep, deep, trim, trim, trim, carrot, carrot, coal, coal]) {
+      grains.push({
+        x: head.x + (Math.random() - 0.5) * head.size * 2,
+        y: head.y - Math.random() * head.size * 1.6,
+        vx: push * 0.5 + (Math.random() - 0.5) * 130,
+        vy: -60 - Math.random() * 130,
+        color,
+      })
+    }
+    for (const ball of stack) {
+      const from = grains.length
+      crumble(ball)
+      for (const grain of grains.slice(from)) {
+        grain.vx = push * 0.45 * Math.random() + (Math.random() - 0.5) * 130
+        grain.vy = -20 - Math.random() * 130
+      }
+    }
+    playCrash()
+  }
+
+  // Meets a resting ball: it lands on top, breaks a snowman, or is pushed to the side.
   function meet(ball: Ball, other: Ball) {
     const reach = ball.size + other.size
     const dx = ball.x - other.x
     if (Math.hypot(dx, ball.y - other.y) > reach * 0.92) return
 
+    const stack = stackWith(other)
+    const onTop = ball.vy >= 0 && Math.abs(dx) < reach * 0.72
+    const full = onTop && stack.length === STACK
+    if (stack.length > 1 && (full || Math.abs(ball.vx) > (onTop ? HIT_ABOVE : HIT) / CELL)) {
+      destroy(stack, ball.vx)
+      ball.vx *= 0.35
+      ball.vy *= 0.35
+      return
+    }
     if (Math.abs(ball.vx) > KNOCK / CELL) {
-      for (const hit of stackOn(other)) {
-        loosen(hit)
-        hit.vx = ball.vx * (0.35 + Math.random() * 0.3)
-        hit.vy = -40 - Math.random() * 70
-      }
+      loosen(other)
+      other.vx = ball.vx * (0.35 + Math.random() * 0.3)
+      other.vy = -40 - Math.random() * 70
       ball.vx *= 0.3
       ball.vy *= 0.3
       playSplat(1)
       return
     }
-    const stack = stackWith(other)
-    if (ball.vy >= 0 && Math.abs(dx) < reach * 0.72 && stack.length < STACK) {
+    if (onTop) {
       ball.under = stack[stack.length - 1]
       ball.state = 'resting'
       ball.vx = 0
@@ -277,7 +312,7 @@ export function startSnowPile(canvas: HTMLCanvasElement, handles: HTMLElement) {
     grains = grains.filter((grain) => {
       move(grain, seconds)
       if (!landed(grain)) return !gone(grain)
-      pile[Math.round(grain.x) - start]++
+      if (!grain.color) pile[Math.round(grain.x) - start]++
       return false
     })
     settle()
@@ -309,7 +344,11 @@ export function startSnowPile(canvas: HTMLCanvasElement, handles: HTMLElement) {
       const low = Math.min(pile[i - 1] ?? 0, pile[i + 1] ?? 0)
       pen!.fillRect(start + i, line - snow, 1, Math.max(1, snow - low))
     })
-    for (const grain of grains) pen!.fillRect(Math.round(grain.x), Math.round(grain.y), 1, 1)
+    for (const grain of grains) {
+      pen!.fillStyle = grain.color ?? edge
+      const size = grain.color ? 2 : 1
+      pen!.fillRect(Math.round(grain.x), Math.round(grain.y), size, size)
+    }
 
     const inside = color('--ball')
     const paint = (ball: Ball) => {

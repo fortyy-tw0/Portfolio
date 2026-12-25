@@ -86,6 +86,17 @@ export function playSnowman(balls: number) {
   ])
 }
 
+// A snowman falling apart: a big crunch and a short tumble.
+export function playCrash() {
+  play([
+    [392, 0, 0.07],
+    [294, 0.07, 0.07],
+    [196, 0.14, 0.08],
+    [131, 0.22, 0.16],
+  ])
+  playNoise(0.45, 16, VOLUME * 1.3)
+}
+
 // A slow tumble down the scale while the portrait crumbles.
 export function playDefeat() {
   play([

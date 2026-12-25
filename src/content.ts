@@ -96,6 +96,7 @@ export const stack = [
   'Python',
   'Java',
   'C',
+  'C#',
   'MySQL',
   'Supabase',
   'Vercel',
