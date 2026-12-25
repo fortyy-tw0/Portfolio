@@ -446,6 +446,31 @@ h1 {
   translate: 2px -2px;
 }
 
+/* The logo, the name and an arrow to the next project. */
+.project .next {
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  text-decoration: none;
+}
+
+.next img {
+  margin: 0;
+  border-radius: 14px;
+}
+
+.next span {
+  margin-left: 8px;
+}
+
+.next svg {
+  rotate: -90deg;
+}
+
+.more.next:hover span {
+  translate: 4px 0;
+}
+
 .more.up {
   margin-top: 0;
 }

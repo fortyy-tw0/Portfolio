@@ -74,8 +74,10 @@ export default function ProjectPage({
 
       <section>
         <p className="soft">Next project</p>
-        <a className="way" href={addressOf(next)} onClick={follow(() => onOpen(next))}>
-          {next.name}
+        <a className="more next" href={addressOf(next)} onClick={follow(() => onOpen(next))}>
+          {next.logo && <img src={next.logo} alt="" width="60" height="60" />}
+          <strong className="title">{next.name}</strong>
+          <Arrow />
         </a>
       </section>
     </main>
