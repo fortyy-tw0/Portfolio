@@ -145,9 +145,9 @@ export const projects: Project[] = [
     tag: 'In development',
     languages: ['Luau'],
     about: [
-      'Few buildings in the Philippines have as many ghost stories as the Manila Film Center. They began with a real accident. On November 17, 1981, scaffolding collapsed while construction was being rushed for a film festival, and workers were killed. How many died is still disputed.',
-      'You first play as a construction worker on the site. The second part moves to the present day, where you play as a paranormal investigator uncovering the famous rumors about the building.',
-      'The Last Shift is made by Panyings and Girlies to showcase famous Filipino horror stories. It is still in development.',
+      'Based on a real accident, The Last Shift looks back to November 17, 1981, when scaffolding collapsed at the Manila Film Center while construction was being rushed for a film festival, and workers were killed. How many died is still disputed.',
+      'In this solo horror game, you begin as a construction worker racing to finish the building on time. You then come to the present day as a paranormal investigator, looking into the rumors that have followed it ever since.',
+      'My team, Panyings and Girlies, is making the game to showcase famous Filipino horror stories. It is still in development.',
     ],
     features: [
       { title: 'Two playable roles', note: 'Starts with a construction worker, then moves to a paranormal investigator.' },
