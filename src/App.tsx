@@ -301,6 +301,7 @@ export default function App() {
               </a>
               <a className="way" href={profile.facebook}>
                 Facebook
+                <OutArrow />
               </a>
             </div>
             <button type="button" className="more up" onClick={() => goTo('home')}>

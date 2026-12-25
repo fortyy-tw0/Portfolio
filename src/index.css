@@ -543,13 +543,15 @@ h1 {
   color: var(--ink);
 }
 
-.links svg {
+:is(.links, .way) svg {
+  width: 1em;
+  height: 1em;
   margin-left: 3px;
   vertical-align: -2px;
   transition: translate 0.25s;
 }
 
-.links a:hover svg {
+:is(.links a, .way):hover svg {
   translate: 2px -2px;
 }
 
