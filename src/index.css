@@ -1032,8 +1032,7 @@ h2 {
 
 /* One row of tools, each in its own glass bar, that glides from edge to edge of the screen. */
 .stack {
-  width: 100vw;
-  margin: -12px calc(50% - 50vw);
+  margin: -12px 0;
   padding: 12px 0 24px;
   overflow: hidden;
   background:
