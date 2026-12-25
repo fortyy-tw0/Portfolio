@@ -323,6 +323,7 @@ h1 {
 
 /* The line sets the contact section apart from the rest. */
 #contact {
+  position: relative;
   padding-top: 56px;
   border-top: 1px solid var(--line);
 }
@@ -1158,6 +1159,40 @@ h2 {
 
 [data-theme='light'] .snow {
   color: #ccd6de;
+}
+
+/* The canvas reaches past the section, so thrown snow can fly. snowPile.ts sets its size. */
+.pile {
+  --pile: #9a9da3;
+  --pile-edge: #e9eaec;
+  position: absolute;
+  color: #5a5d63;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+[data-theme='light'] .pile {
+  --pile: #dbe3e9;
+  --pile-edge: #a9b6c1;
+  color: #ccd6de;
+}
+
+/* Where the snow can be picked up. */
+.pile-handle {
+  position: absolute;
+  top: -42px;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pile-handle[data-holding] {
+  cursor: grabbing;
 }
 
 .parol {

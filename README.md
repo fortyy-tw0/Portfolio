@@ -66,7 +66,7 @@ To add a project, put its logo in `src/assets/projects`, import it at the top of
 
 The languages that have an icon are listed in [`src/languages.ts`](src/languages.ts).
 
-To change when the Christmas theme shows, edit the dates in `christmas`. They repeat every year and use the visitor's own calendar.
+To change when the Christmas theme shows, edit the dates in `christmas`. The snow above the contact section has its own dates in `snowPile`. Both repeat every year and use the visitor's own calendar.
 
 ## Project structure
 
@@ -79,7 +79,8 @@ src/
   dissolve.ts         The effect that breaks the portrait into pixels
   Projects.tsx        The fan of project cards
   Christmas.tsx       Lights, parol and snow
-  season.ts           Checks if the Christmas theme is on
+  snowPile.ts         The snow to pile up and throw
+  season.ts           Checks which seasonal effects are on
   ThemeButton.tsx     The pixel sun and moon button
   sky.ts              The sun and moon artwork
   pixelWave.ts        The effect that plays when the theme changes

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { parol } from './parol'
+import { startSnowPile } from './snowPile'
 import { playJingle } from './sound'
 
 const BULBS = ['red', 'green', 'gold'] as const
@@ -132,4 +133,19 @@ export function Snow() {
   }, [])
 
   return <canvas className="snow" ref={ref} aria-hidden="true" />
+}
+
+// Snow on the line above the contact section, to pile up and throw.
+export function SnowPile() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const handle = useRef<HTMLDivElement>(null)
+
+  useEffect(() => startSnowPile(canvas.current!, handle.current!), [])
+
+  return (
+    <>
+      <canvas className="pile" ref={canvas} aria-hidden="true" />
+      <div className="pile-handle" ref={handle} aria-hidden="true" />
+    </>
+  )
 }

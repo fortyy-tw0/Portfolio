@@ -10,6 +10,9 @@ import type { Language } from './languages'
 // The Christmas theme shows on these days, both included, every year (month, day).
 export const christmas = { from: [12, 1], until: [12, 30] }
 
+// The snow to play with, on the line above the contact section.
+export const snowPile = { from: [12, 1], until: [12, 31] }
+
 export type Item = { title: string; note: string }
 
 export type Project = {

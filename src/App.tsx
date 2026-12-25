@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { Lights, Parol, Snow } from './Christmas'
+import { Lights, Parol, Snow, SnowPile } from './Christmas'
 import { pixelWave } from './pixelWave'
 import Contributions from './Contributions'
 import Portrait from './Portrait'
 import Projects from './Projects'
-import { isChristmas } from './season'
+import { isSeason } from './season'
 import { listenForPresses, playTheme } from './sound'
 import ThemeButton from './ThemeButton'
-import { experience, facts, hackathons, profile, socials, stack } from './content'
+import { christmas, experience, facts, hackathons, profile, snowPile, socials, stack } from './content'
 
 type Theme = 'light' | 'dark'
 
@@ -41,7 +41,8 @@ function useTheme() {
   return { theme, toggle }
 }
 
-const festive = isChristmas()
+const festive = isSeason(christmas)
+const snowy = isSeason(snowPile)
 if (festive) document.documentElement.dataset.season = 'christmas'
 
 const menu = [
@@ -291,6 +292,7 @@ export default function App() {
         <Contributions />
 
         <section id="contact">
+          {snowy && <SnowPile />}
           <h2>Contact</h2>
           <div className="reach">
             <div>

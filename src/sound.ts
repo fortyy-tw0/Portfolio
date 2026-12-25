@@ -66,6 +66,17 @@ export function playHurt() {
   playNoise(0.22, 14, VOLUME * 1.2)
 }
 
+// Snow is soft, so these are quiet crunches without a tone.
+export function playScoop() {
+  play([])
+  playNoise(0.09, 5, VOLUME * 0.5)
+}
+
+export function playSplat(size: number) {
+  play([])
+  playNoise(0.12 + size * 0.14, 9, VOLUME * (0.4 + size * 0.7))
+}
+
 // A slow tumble down the scale while the portrait crumbles.
 export function playDefeat() {
   play([
