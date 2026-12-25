@@ -1,15 +1,15 @@
 // The portrait breaks into its own pixels and comes back together.
-// The grid matches the artwork: 104 blocks across, with room for the hat above.
-const ACROSS = 104
-const DOWN = 128
+// The grid matches the artwork: 156 blocks across, with room for the hat above.
+const ACROSS = 156
+const DOWN = 192
 const DRIFT = 0.26 // How long one loose pixel floats, as a part of the whole.
-const RISE = 16 // How far it floats, in blocks.
+const RISE = 24 // How far it floats, in blocks.
 
 export const DISSOLVE_TIME = 1200
 
 // Every pixel leaves at its own random moment and drifts its own way.
 const leaves = Array.from({ length: ACROSS * DOWN }, () => Math.random() * (1 - DRIFT))
-const sways = leaves.map(() => (Math.random() - 0.5) * 10)
+const sways = leaves.map(() => (Math.random() - 0.5) * 15)
 
 const source = document.createElement('canvas')
 source.width = ACROSS

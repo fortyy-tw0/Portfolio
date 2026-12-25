@@ -182,12 +182,12 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
     <div className="portrait" ref={boxRef} data-life={life}>
       <img
         src={photo(hurt ? 'sad' : direction, theme)}
-        width="832"
-        height="816"
+        width="780"
+        height="765"
         alt="Pixel art portrait of Agatha in round glasses, a collared shirt and tie, and an academic gown"
       />
       {festive && (
-        <img className="hat" src={hats[`./assets/hats/${hurt ? 'center' : direction}.webp`]} width="832" height="1024" alt="" />
+        <img className="hat" src={hats[`./assets/hats/${hurt ? 'center' : direction}.webp`]} width="780" height="960" alt="" />
       )}
       <canvas className="pixels" aria-hidden="true" />
       <div
