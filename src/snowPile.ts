@@ -174,6 +174,9 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
     pen!.fillStyle = style.color
     for (const flake of flakes) pen!.fillRect(Math.round(flake.x), Math.round(flake.y), 1, 1)
 
+    // The line becomes a ledge, one cell thick, so the snow has something to rest on.
+    pen!.fillStyle = style.getPropertyValue('--ledge')
+    pen!.fillRect(start, line, pile.length, 1)
     pen!.fillStyle = body
     pile.forEach((snow, i) => snow > 0 && pen!.fillRect(start + i, line - snow, 1, snow))
     pen!.fillStyle = edge

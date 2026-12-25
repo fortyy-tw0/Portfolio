@@ -1165,6 +1165,7 @@ h2 {
 .pile {
   --pile: #9a9da3;
   --pile-edge: #e9eaec;
+  --ledge: #5c5c5a;
   position: absolute;
   color: #5a5d63;
   image-rendering: pixelated;
@@ -1174,7 +1175,13 @@ h2 {
 [data-theme='light'] .pile {
   --pile: #dbe3e9;
   --pile-edge: #a9b6c1;
+  --ledge: #6f6f6d;
   color: #ccd6de;
+}
+
+/* The canvas draws a thicker line in its place. */
+#contact:has(.pile) {
+  border-top-color: transparent;
 }
 
 /* Where the snow can be picked up. */
