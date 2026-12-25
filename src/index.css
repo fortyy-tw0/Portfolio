@@ -385,6 +385,95 @@ h1 {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* While the portrait is in pieces, the canvas stands in for the pictures. */
+.pixels {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: none;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.portrait:is([data-life='away'], [data-life='back']) {
+  img {
+    visibility: hidden;
+  }
+
+  .pixels {
+    display: block;
+  }
+}
+
+.portrait:not([data-life='alive']) .face {
+  cursor: default;
+}
+
+/* The health bar, drawn with square corners like the pixels around it. */
+.health {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(190px, 56%);
+  padding: 7px 9px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  translate: -50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.health[data-shown] {
+  visibility: visible;
+}
+
+.health svg {
+  flex: none;
+  width: 18px;
+  height: 16px;
+}
+
+.blocks {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+}
+
+.blocks span {
+  flex: 1;
+  height: 12px;
+  background: var(--line);
+}
+
+.blocks span[data-full] {
+  background: var(--ink);
+}
+
+/* The block that was just lost flashes before it goes dark. */
+@media (prefers-reduced-motion: no-preference) {
+  .health[data-shown] span:not([data-full]) {
+    animation: lose 0.36s steps(1, end);
+  }
+}
+
+@keyframes lose {
+  0%,
+  50% {
+    background: var(--ink);
+  }
+
+  25%,
+  75% {
+    background: var(--line);
+  }
+}
+
 /* The hat picture is as wide as the portrait, with extra room above the head. */
 .portrait .hat {
   position: absolute;

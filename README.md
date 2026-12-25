@@ -11,6 +11,7 @@ My personal portfolio. A single page with a pixel art portrait, project cards an
 ## Features
 
 - **Portrait that follows the cursor.** Nine pixel art poses, one for each direction, in a dark and a light version.
+- **A health bar.** Click the face to take a hit. After five, the portrait dissolves into pixels and respawns.
 - **Dark and light mode.** Press the pixel moon or sun in the corner and a wave of square pixels sweeps over the page when the mode changes. The choice is remembered for the next visit.
 - **Project cards.** Four cards in a fan. Browse them with the arrows, by clicking a card at the side, or by swiping on a phone.
 - **Works on phones.** The layout adapts to small screens.
@@ -75,6 +76,7 @@ src/
   content.ts          All the text on the site
   App.tsx             Page layout, menu and theme switch
   Portrait.tsx        The portrait that follows the cursor
+  dissolve.ts         The effect that breaks the portrait into pixels
   Projects.tsx        The fan of project cards
   Christmas.tsx       Lights, parol and snow
   season.ts           Checks if the Christmas theme is on

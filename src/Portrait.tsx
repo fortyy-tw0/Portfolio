@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { playHurt } from './sound'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { dissolve, DISSOLVE_TIME } from './dissolve'
+import { playDefeat, playHurt, playRespawn } from './sound'
 
 // Shows the photo that looks toward the cursor.
 //
@@ -32,6 +33,15 @@ const canFollow = Object.keys(files).length > 2
 // The sad photo has the same pose as the center one, so it shares that hat.
 const HURT_TIME = 1600
 
+// Each click takes one block of health. With none left, the portrait dissolves and respawns.
+const FULL_HEALTH = 5
+const REST_TIME = 4000 // Left alone this long, the health comes back and the bar hides.
+const FALL_TIME = 550 // The last hit plays before the portrait falls apart.
+const EMPTY_TIME = 700
+
+// alive -> falling (the last hit) -> away (dissolving, then empty) -> back (respawning) -> alive
+type Life = 'alive' | 'falling' | 'away' | 'back'
+
 const hit: Keyframe[] = [
   { transform: 'none', opacity: 1 },
   { transform: 'translate(0, -4%)', opacity: 0.25 },
@@ -56,7 +66,11 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
   const boxRef = useRef<HTMLDivElement>(null)
   const [direction, setDirection] = useState('center')
   const [hurt, setHurt] = useState(false)
+  const [health, setHealth] = useState(FULL_HEALTH)
+  const [barShown, setBarShown] = useState(false)
+  const [life, setLife] = useState<Life>('alive')
   const healing = useRef(0)
+  const resting = useRef(0)
 
   useEffect(() => {
     if (!canFollow || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -88,13 +102,74 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
     }
   }, [theme, festive])
 
-  useEffect(() => () => clearTimeout(healing.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(healing.current)
+      clearTimeout(resting.current)
+    },
+    [],
+  )
+
+  // Runs before the paint, so the portrait never blinks between the picture and its pixels.
+  useLayoutEffect(() => {
+    if (life === 'alive') return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timers: number[] = []
+    const after = (time: number, next: () => void) => timers.push(window.setTimeout(next, time))
+    let stop = () => {}
+
+    if (life === 'falling') after(FALL_TIME, () => setLife('away'))
+
+    if (life === 'away') {
+      playDefeat()
+      const comeBack = () =>
+        after(EMPTY_TIME, () => {
+          setHurt(false)
+          setDirection('center')
+          setLife('back')
+        })
+      if (still) comeBack()
+      else stop = dissolve(boxRef.current!, 'away', comeBack)
+    }
+
+    if (life === 'back') {
+      playRespawn()
+      const recover = () => {
+        setHealth(FULL_HEALTH)
+        setLife('alive')
+        resting.current = window.setTimeout(() => setBarShown(false), 900)
+      }
+      if (still) recover()
+      else {
+        for (let block = 1; block < FULL_HEALTH; block++) {
+          after((block * DISSOLVE_TIME) / FULL_HEALTH, () => setHealth(block))
+        }
+        stop = dissolve(boxRef.current!, 'back', recover)
+      }
+    }
+
+    return () => {
+      timers.forEach(clearTimeout)
+      stop()
+    }
+  }, [life])
 
   function startle() {
+    if (life !== 'alive') return
+    const left = health - 1
     playHurt()
     setHurt(true)
+    setHealth(left)
+    setBarShown(true)
     clearTimeout(healing.current)
-    healing.current = window.setTimeout(() => setHurt(false), HURT_TIME)
+    clearTimeout(resting.current)
+    if (left > 0) {
+      healing.current = window.setTimeout(() => setHurt(false), HURT_TIME)
+      resting.current = window.setTimeout(() => {
+        setBarShown(false)
+        setHealth(FULL_HEALTH)
+      }, REST_TIME)
+    } else setLife('falling')
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     // Holding each frame gives the choppy look of an old game.
     boxRef.current!.animate(
@@ -104,7 +179,7 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
   }
 
   return (
-    <div className="portrait" ref={boxRef}>
+    <div className="portrait" ref={boxRef} data-life={life}>
       <img
         src={photo(hurt ? 'sad' : direction, theme)}
         width="832"
@@ -114,6 +189,26 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
       {festive && (
         <img className="hat" src={hats[`./assets/hats/${hurt ? 'center' : direction}.webp`]} width="832" height="1024" alt="" />
       )}
+      <canvas className="pixels" aria-hidden="true" />
+      <div
+        className="health"
+        data-shown={barShown || undefined}
+        role="meter"
+        aria-label="Health"
+        aria-valuemin={0}
+        aria-valuemax={FULL_HEALTH}
+        aria-valuenow={health}
+        aria-hidden={!barShown}
+      >
+        <svg viewBox="0 0 9 8" shapeRendering="crispEdges" aria-hidden="true">
+          <path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="currentColor" />
+        </svg>
+        <div className="blocks">
+          {Array.from({ length: FULL_HEALTH }, (_, block) => (
+            <span key={block} data-full={block < health || undefined} />
+          ))}
+        </div>
+      </div>
       <button type="button" className="face" aria-label="Poke the portrait" onClick={startle} />
     </div>
   )

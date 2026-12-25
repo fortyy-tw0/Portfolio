@@ -35,6 +35,25 @@ const back: Note[] = [
   [587, 0.045, 0.08],
 ]
 
+// Crunchy noise that fades out. Each random value is held for a few samples.
+function playNoise(seconds: number, hold: number, volume: number) {
+  if (!audio) return
+  const length = Math.floor(audio.sampleRate * seconds)
+  const buffer = audio.createBuffer(1, length, audio.sampleRate)
+  const wave = buffer.getChannelData(0)
+  let value = 0
+  for (let i = 0; i < length; i++) {
+    if (i % hold === 0) value = Math.random() < 0.5 ? -1 : 1
+    wave[i] = value * (1 - i / length) ** 2
+  }
+  const noise = audio.createBufferSource()
+  const gain = audio.createGain()
+  noise.buffer = buffer
+  gain.gain.value = volume
+  noise.connect(gain).connect(audio.destination)
+  noise.start()
+}
+
 // A falling tone with a burst of noise, like losing a heart in an old game.
 export function playHurt() {
   play([
@@ -44,22 +63,34 @@ export function playHurt() {
     [165, 0.16, 0.09],
     [98, 0.24, 0.16],
   ])
-  if (!audio) return
-  const length = Math.floor(audio.sampleRate * 0.22)
-  const buffer = audio.createBuffer(1, length, audio.sampleRate)
-  const wave = buffer.getChannelData(0)
-  // Each random value is held for a while, which makes the noise crunchy.
-  let value = 0
-  for (let i = 0; i < length; i++) {
-    if (i % 14 === 0) value = Math.random() < 0.5 ? -1 : 1
-    wave[i] = value * (1 - i / length) ** 2
-  }
-  const noise = audio.createBufferSource()
-  const gain = audio.createGain()
-  noise.buffer = buffer
-  gain.gain.value = VOLUME * 1.2
-  noise.connect(gain).connect(audio.destination)
-  noise.start()
+  playNoise(0.22, 14, VOLUME * 1.2)
+}
+
+// A slow tumble down the scale while the portrait crumbles.
+export function playDefeat() {
+  play([
+    [523, 0, 0.14],
+    [494, 0.14, 0.14],
+    [466, 0.28, 0.14],
+    [440, 0.42, 0.2],
+    [330, 0.64, 0.14],
+    [262, 0.78, 0.14],
+    [196, 0.92, 0.4],
+  ])
+  playNoise(1.1, 34, VOLUME * 0.7)
+}
+
+// One rising note for each block of health, then a bright finish.
+export function playRespawn() {
+  play([
+    [262, 0, 0.1],
+    [330, 0.24, 0.1],
+    [392, 0.48, 0.1],
+    [523, 0.72, 0.1],
+    [659, 0.96, 0.1],
+    [784, 1.2, 0.08],
+    [1047, 1.28, 0.3],
+  ])
 }
 
 // Rises for light mode and falls for dark mode, in step with the pixel wave.
