@@ -2,7 +2,7 @@
 
 import kahangkitaLogo from './assets/projects/kahangkita-logo.webp'
 import metromayaLogo from './assets/projects/metromaya-logo.webp'
-import lastShiftLogo from './assets/projects/last-shift-logo.svg'
+import lastShiftLogo from './assets/projects/last-shift-logo.webp'
 import sikloLogo from './assets/projects/siklo-logo.svg'
 
 import type { Language } from './languages'
