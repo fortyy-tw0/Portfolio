@@ -915,7 +915,7 @@ h2 {
   }
 }
 
-/* The GitHub calendar: one tile of 4 by 4 pixels per day, one column per week. */
+/* The GitHub calendar: one dot per day, one column per week. */
 .calendar-note {
   margin-bottom: 18px;
   color: var(--soft);
@@ -964,12 +964,19 @@ h2 {
   width: 100%;
 }
 
-.calendar path {
-  fill: color-mix(in srgb, var(--ink) var(--tone, 100%), var(--bg));
+.calendar circle {
+  fill: color-mix(in srgb, var(--ink) var(--tone), var(--bg));
 }
 
-/* With room beside the page, the day names hang outside it. The calendar then has the
-   full 1056 pixels, so each of its pixels is exactly four wide. */
+/* Marks the day under the cursor. */
+.calendar .ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.5;
+}
+
+/* With room beside the page, the day names hang outside it. The calendar then
+   has the full width. */
 @media (min-width: 1240px) {
   .calendar-grid {
     position: relative;

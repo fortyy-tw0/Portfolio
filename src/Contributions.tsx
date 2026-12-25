@@ -5,17 +5,15 @@ type Day = [date: string, level: number, count: number]
 type Calendar = { user: string; total: number; days: Day[] }
 
 const REFRESH = 2 * 60 * 1000
-const TILE = 4 // Pixels along one side of a day.
-const STEP = TILE + 1 // One more for the gap.
+const STEP = 10 // The space each day gets. Dots are measured in the same unit.
 
-// How strong the pixels of a day are, in percent, for GitHub's levels 0 to 4.
-// Each pixel gets one of the three, which gives the tiles their texture.
-const TONES = [
-  [7, 11, 15],
-  [27, 35, 44],
-  [46, 56, 67],
-  [68, 79, 90],
-  [88, 96, 100],
+// The dot of a day, for GitHub's levels 0 to 4: busier days are bigger and stronger.
+const DOTS = [
+  { radius: 0.9, tone: 26 },
+  { radius: 1.8, tone: 48 },
+  { radius: 2.6, tone: 66 },
+  { radius: 3.3, tone: 84 },
+  { radius: 4, tone: 100 },
 ]
 
 const label = (date: string, options: Intl.DateTimeFormatOptions) =>
@@ -25,27 +23,13 @@ const plural = (count: number) => `${count || 'No'} contribution${count === 1 ? 
 
 const long = (date: string) => label(date, { month: 'long', day: 'numeric' })
 
-const square = (x: number, y: number, size: number) => `M${x} ${y}h${size}v${size}h-${size}z`
-
 // GitHub starts its calendar on a Sunday, so every seven days are one column.
-const spot = (index: number) => ({ x: Math.floor(index / 7) * STEP, y: (index % 7) * STEP })
+const spot = (index: number) => ({
+  cx: (Math.floor(index / 7) + 0.5) * STEP,
+  cy: ((index % 7) + 0.5) * STEP,
+})
 
-// One path per tone. The texture is mixed from the position, so it never changes.
-function draw(days: Day[]) {
-  const paths = new Map<number, string>()
-  days.forEach(([, level], index) => {
-    const { x, y } = spot(index)
-    for (let at = 0; at < TILE * TILE; at++) {
-      const mix = Math.abs(Math.sin((index * 16 + at + 1) * 12.9898) * 43758.5453) % 1
-      const tone = TONES[level][Math.floor(mix * 3)]
-      const pixel = square(x + (at % TILE), y + Math.floor(at / TILE), 1)
-      paths.set(tone, (paths.get(tone) ?? '') + pixel)
-    }
-  })
-  return [...paths]
-}
-
-// The last year on GitHub in pixels, one tile per day. It updates itself while the
+// The last year on GitHub, one dot per day. It updates itself while the
 // page is open, and stays hidden if GitHub can't be reached.
 export default function Contributions() {
   const [calendar, setCalendar] = useState<Calendar>()
@@ -78,12 +62,20 @@ export default function Contributions() {
   }, [loaded])
 
   const days = calendar?.days ?? []
-  const paths = useMemo(() => draw(calendar?.days ?? []), [calendar])
+  const dots = useMemo(
+    () =>
+      calendar?.days.map(([date, level], index) => (
+        <circle
+          key={date}
+          {...spot(index)}
+          r={DOTS[level].radius}
+          style={{ '--tone': `${DOTS[level].tone}%` } as CSSProperties}
+        />
+      )),
+    [calendar],
+  )
   const columns = Math.ceil(days.length / 7)
-  const width = columns * STEP - 1
-  const height = 7 * STEP - 1
   const day = picked === undefined ? undefined : days[picked]
-  const mark = picked === undefined ? undefined : spot(picked)
 
   // Like on GitHub, a month is named above the first week that starts in it.
   const sundays = days.filter((_, index) => index % 7 === 0).map(([date]) => date)
@@ -111,13 +103,13 @@ export default function Contributions() {
             <p className="calendar-note">
               {day
                 ? `${plural(day[2])} on ${label(day[0], { month: 'long', day: 'numeric', year: 'numeric' })}`
-                : 'Each tile is one day.'}
+                : 'Each dot is one day. Bigger means busier.'}
             </p>
             <div className="calendar-scroll" ref={scroller}>
               <div className="calendar-grid">
                 <div className="months" aria-hidden="true">
                   {months.map(({ name, column }) => (
-                    <span key={column} style={{ left: `${((column * STEP) / width) * 100}%` }}>
+                    <span key={column} style={{ left: `${(column / columns) * 100}%` }}>
                       {name}
                     </span>
                   ))}
@@ -128,18 +120,15 @@ export default function Contributions() {
                   ))}
                 </div>
                 <svg
-                  viewBox={`0 0 ${width} ${height}`}
-                  shapeRendering="crispEdges"
+                  viewBox={`0 0 ${columns * STEP} ${7 * STEP}`}
                   role="img"
                   aria-label={`${plural(calendar.total)} on GitHub in the last year`}
                   onPointerMove={pick}
                   onPointerDown={pick}
                   onPointerLeave={() => setPicked(undefined)}
                 >
-                  {mark && <path d={square(mark.x - 1, mark.y - 1, TILE + 2)} />}
-                  {paths.map(([tone, d]) => (
-                    <path key={tone} d={d} style={{ '--tone': `${tone}%` } as CSSProperties} />
-                  ))}
+                  {dots}
+                  {picked !== undefined && <circle className="ring" {...spot(picked)} r={4.7} />}
                 </svg>
               </div>
             </div>
