@@ -16,6 +16,10 @@
         var saved = localStorage.getItem('look')
       } catch (e) {}
       document.documentElement.dataset.theme = saved || 'dark'
+
+      // Every visit and refresh starts at the top of the home section.
+      history.scrollRestoration = 'manual'
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search)
     </script>
   </head>
   <body>

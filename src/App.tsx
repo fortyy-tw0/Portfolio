@@ -70,15 +70,23 @@ function centerSection(id: string) {
   return section
 }
 
+// The page scrolls without adding the section to the address, so a refresh starts at home.
 function useCenteredLinks() {
   useEffect(() => {
     function onClick(event: globalThis.MouseEvent) {
       const link = (event.target as Element).closest('a[href^="#"]')
-      if (link) centerSection(link.getAttribute('href')!.slice(1))
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      const section = centerSection(link.getAttribute('href')!.slice(1))
+      if (!section) {
+        scrollTo({ top: 0 })
+        return
+      }
+      section.scrollIntoView()
+      // The next Tab press continues from the section, as it does with a normal link.
+      section.tabIndex = -1
+      section.focus({ preventScroll: true })
     }
-    // The page is drawn after it loads, so a link such as /#contact needs help the first time.
-    centerSection(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
-    // Runs before the browser follows the link.
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
   }, [])
