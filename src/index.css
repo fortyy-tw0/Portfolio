@@ -1178,6 +1178,7 @@ h2 {
 .pile {
   --pile: #9a9da3;
   --pile-edge: #e9eaec;
+  --ball: #c3c6cb;
   --ledge: #5c5c5a;
   position: absolute;
   color: #5a5d63;
@@ -1188,30 +1189,49 @@ h2 {
 [data-theme='light'] .pile {
   --pile: #dbe3e9;
   --pile-edge: #a9b6c1;
+  --ball: #e9eff3;
   --ledge: #6f6f6d;
   color: #ccd6de;
 }
 
-/* The canvas draws a thicker line in its place. */
+/* The canvas draws a thicker line in its place. The margin leaves room for a snowman. */
 #contact:has(.pile) {
+  margin-top: 56px;
   border-top-color: transparent;
 }
 
-/* Where the snow can be picked up. */
-.pile-handle {
+.pile-handles {
   position: absolute;
-  top: -42px;
+  top: 0;
   left: 0;
   width: 100%;
-  height: 48px;
-  cursor: grab;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
 
-.pile-handle[data-holding] {
+/* Where the snow and the snowballs can be picked up. */
+.pile-handle,
+.ball-handle {
+  position: absolute;
+  left: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pile-handle {
+  top: -42px;
+  width: 100%;
+  height: 48px;
+}
+
+.ball-handle {
+  top: 0;
+  border-radius: 50%;
+}
+
+.pile-handles[data-holding],
+.pile-handles[data-holding] > * {
   cursor: grabbing;
 }
 

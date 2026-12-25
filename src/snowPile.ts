@@ -1,21 +1,38 @@
 // Snow that settles on the line above the contact section. Press it to scoop up a
-// snowball, drag through the snow to grow it, then drop it to build a pile or
-// flick it to throw it.
-import { playScoop, playSplat } from './sound'
+// snowball and drag through the snow to grow it. The ball stays a ball: it can be
+// put down, thrown and picked up again. Balls stacked on each other make a snowman.
+import { playScoop, playSnowman, playSplat } from './sound'
+import { dressSnowman } from './snowman'
 
 const CELL = 3 // One pixel of snow, in screen pixels. The falling snow uses the same grid.
-// How many cells a pile can rise per step before it slides. Tops are rounder.
-const steep = (height: number) => (height > 11 ? 1 : 2)
 const DEEP = 8 // Falling snow stops adding to a pile this high.
 const TALLEST = 17 // Nothing piles higher, so it stays clear of the section above.
-const BIGGEST = 230 // Grains in the largest snowball.
+const BIGGEST = 95 // Grains in the largest snowball.
+const HANDFUL = 22 // Grains in a new snowball.
+const GROWTH = 1 // Grains it gains for each cell it is rolled.
+const SMALLEST = 14 // With less, it is only a pinch of loose snow.
+const MOST = 9 // The oldest ball melts when there are more.
+const STACK = 3 // Balls in the tallest snowman.
 const GRAVITY = 1700 // Screen pixels per second, per second.
 const FASTEST = 1900
+const KNOCK = 560 // A ball thrown sideways this fast topples a snowman.
+
+// How many cells a pile can rise per step before it slides. Tops are rounder.
+const steep = (height: number) => (height > 11 ? 1 : 2)
 
 type Speck = { x: number; y: number; vx: number; vy: number }
-type Ball = Speck & { grains: number }
+type Ball = Speck & {
+  grains: number
+  size: number
+  state: 'held' | 'moving' | 'resting'
+  under?: Ball // The ball it sits on.
+  moving: number // Seconds since it was let go.
+  grip: HTMLElement // What the pointer takes hold of.
+}
 
-export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
+const sizeOf = (grains: number) => Math.sqrt((grains * 1.8) / Math.PI)
+
+export function startSnowPile(canvas: HTMLCanvasElement, handles: HTMLElement) {
   const pen = canvas.getContext('2d')
   const section = canvas.parentElement
   if (!pen || !section) return () => {}
@@ -27,32 +44,42 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
   let pile: number[] = []
   let flakes: Speck[] = []
   let grains: Speck[] = []
-  let balls: Ball[] = []
+  let balls: Ball[] = [] // From the oldest to the newest.
   let held: Ball | undefined
   let trail: { x: number; y: number; time: number }[] = []
   let due = 0
+  let rolled = 0
 
   function fit() {
     const box = section!.getBoundingClientRect()
     const wide = document.documentElement.clientWidth
     const above = Math.ceil(innerHeight / CELL)
+    const from = Math.round(box.left / CELL)
     canvas.width = Math.ceil(wide / CELL)
     canvas.height = above + Math.ceil((box.height + 170) / CELL)
     canvas.style.width = `${canvas.width * CELL}px`
     canvas.style.height = `${canvas.height * CELL}px`
     canvas.style.left = `${-box.left}px`
     canvas.style.top = `${-above * CELL - 1}px`
+    // Everything keeps its place on the line when the window changes.
+    for (const speck of [...flakes, ...grains, ...balls]) {
+      speck.x += from - start
+      speck.y += above - line
+    }
     line = above
-    start = Math.round(box.left / CELL)
+    start = from
     const columns = Math.floor(box.width / CELL)
     if (columns === pile.length) return
+    for (const ball of balls) ball.x = Math.min(ball.x, start + columns - 1)
     // A little snow is already there, in soft drifts.
     const shift = Math.random() * 9
     pile = Array.from({ length: columns }, (_, i) => {
-      const drift = 3.2 + 1.6 * Math.sin(i / 17 + shift) + 1.1 * Math.sin(i / 7.3 + shift * 2)
+      const drift = 3.6 + 1.6 * Math.sin(i / 17 + shift) + 1.1 * Math.sin(i / 7.3 + shift * 2)
       return Math.round(Math.min(drift, i / 2, (columns - 1 - i) / 2))
     })
   }
+
+  // Loose snow -------------------------------------------------------------
 
   // Snow slides to the lower side until no step is too steep, and falls off the ends.
   function settle() {
@@ -77,7 +104,7 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
   // True once a speck has reached the snow or the line under it.
   const landed = (speck: Speck) => {
     const snow = depth(speck.x)
-    return snow !== undefined && speck.vy >= 0 && speck.y >= line - snow - 1 && speck.y < line + 10
+    return snow !== undefined && speck.vy >= 0 && speck.y >= line - snow - 1 && speck.y < line + 4
   }
 
   function move(speck: Speck, seconds: number) {
@@ -88,40 +115,143 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
 
   const gone = (speck: Speck) => speck.y > canvas.height + 20 || speck.x < -20 || speck.x > canvas.width + 20
 
-  const sizeOf = (ball: Ball) => Math.sqrt(ball.grains / Math.PI)
-
-  // Takes snow from around the pointer, a few grains from each column at a time.
-  function scoop(ball: Ball, bite: number) {
-    const reach = Math.round(sizeOf(ball)) + 4
-    const middle = Math.round(ball.x) - start
-    for (let i = middle - reach; i <= middle + reach; i++) {
-      const take = Math.min(bite, pile[i] ?? 0, BIGGEST - ball.grains)
-      if (take <= 0) continue
-      pile[i] -= take
-      ball.grains += take
-    }
-  }
-
-  // A gentle drop leaves a heap. A hard throw sprays.
-  function burst(ball: Ball) {
-    const force = Math.min(1, Math.hypot(ball.vx, ball.vy) / (FASTEST / CELL))
-    const size = sizeOf(ball)
+  function crumble(ball: Ball) {
     for (let i = 0; i < ball.grains; i++) {
       const angle = Math.random() * Math.PI * 2
-      const away = Math.sqrt(Math.random()) * size
+      const away = Math.sqrt(Math.random()) * ball.size
       grains.push({
         x: ball.x + Math.cos(angle) * away,
-        y: Math.min(ball.y, line - 1) - Math.abs(Math.sin(angle)) * away,
-        vx: ball.vx * 0.25 * Math.random() + (Math.random() - 0.5) * 190 * force,
-        vy: -Math.random() * 210 * force,
+        y: Math.min(ball.y + Math.sin(angle) * away, line - 1),
+        vx: 0,
+        vy: 0,
       })
     }
-    playSplat(ball.grains / BIGGEST)
+    remove(ball)
   }
+
+  // Snowballs --------------------------------------------------------------
+
+  const stackOn = (base: Ball) => {
+    const stack = [base]
+    for (let next; (next = balls.find((ball) => ball.under === stack[stack.length - 1])); ) stack.push(next)
+    return stack
+  }
+
+  const stackWith = (ball: Ball) => {
+    let base = ball
+    while (base.under) base = base.under
+    return stackOn(base)
+  }
+
+  function loosen(ball: Ball) {
+    ball.state = 'moving'
+    ball.under = undefined
+    ball.moving = 0
+  }
+
+  // Whatever sat on this ball starts to fall.
+  function free(ball: Ball) {
+    for (const upper of stackOn(ball).slice(1)) loosen(upper)
+    ball.under = undefined
+  }
+
+  function remove(ball: Ball) {
+    free(ball)
+    ball.grip.remove()
+    balls = balls.filter((other) => other !== ball)
+  }
+
+  // Takes up to this many grains from around the ball, the nearest columns first.
+  function scoop(ball: Ball, most: number) {
+    const reach = Math.round(ball.size) + 5
+    const middle = Math.round(ball.x) - start
+    let wanted = Math.min(most, BIGGEST - ball.grains)
+    for (let bite = 0; bite < 4; bite++) {
+      for (let away = 0; away <= reach * 2 && wanted > 0; away++) {
+        const i = middle + (away % 2 ? 1 : -1) * Math.ceil(away / 2)
+        if (!(pile[i] > 0)) continue
+        pile[i]--
+        ball.grains++
+        wanted--
+      }
+    }
+    ball.size = sizeOf(ball.grains)
+  }
+
+  // Meets a resting ball: it lands on top, topples it, or is pushed to the side.
+  function meet(ball: Ball, other: Ball) {
+    const reach = ball.size + other.size
+    const dx = ball.x - other.x
+    if (Math.hypot(dx, ball.y - other.y) > reach * 0.92) return
+
+    if (Math.abs(ball.vx) > KNOCK / CELL) {
+      for (const hit of stackOn(other)) {
+        loosen(hit)
+        hit.vx = ball.vx * (0.35 + Math.random() * 0.3)
+        hit.vy = -40 - Math.random() * 70
+      }
+      ball.vx *= 0.3
+      ball.vy *= 0.3
+      playSplat(1)
+      return
+    }
+    const stack = stackWith(other)
+    if (ball.vy >= 0 && Math.abs(dx) < reach * 0.72 && stack.length < STACK) {
+      ball.under = stack[stack.length - 1]
+      ball.state = 'resting'
+      ball.vx = 0
+      ball.vy = 0
+      playSplat(0.4)
+      playSnowman(stack.length + 1)
+      return
+    }
+    const side = Math.sign(dx) || (Math.random() < 0.5 ? -1 : 1)
+    ball.x += side * 0.5
+    ball.vx = side * Math.max(14, Math.abs(ball.vx) * 0.4)
+  }
+
+  function roll(ball: Ball, seconds: number) {
+    ball.moving += seconds
+    move(ball, seconds)
+    for (const other of balls) {
+      if (other !== ball && other.state === 'resting') meet(ball, other)
+      if (ball.state === 'resting') return
+    }
+    const bottom = ball.y + ball.size
+    const above = ball.x >= start - 1 && ball.x <= start + pile.length
+    if (!above || ball.vy < 0 || bottom < line || ball.y > line + 6) return
+    ball.y = line - ball.size
+    if (ball.vy > 90) {
+      playSplat(Math.min(1, ball.vy / 400))
+      ball.vy *= -0.2
+      ball.vx *= 0.7
+      return
+    }
+    ball.vy = 0
+    ball.vx *= 1 - 2.4 * seconds
+    const alone = balls.every(
+      (other) => other === ball || other.state !== 'resting' || Math.hypot(ball.x - other.x, ball.y - other.y) > (ball.size + other.size) * 0.92,
+    )
+    if (Math.abs(ball.vx) < 8 && (alone || ball.moving > 5)) {
+      ball.state = 'resting'
+      ball.vx = 0
+    }
+  }
+
+  function rest(ball: Ball, seconds: number) {
+    if (!ball.under) {
+      ball.y = line - ball.size
+      return
+    }
+    ball.x += (ball.under.x - ball.x) * Math.min(1, seconds * 16)
+    ball.y = ball.under.y - (ball.under.size + ball.size) * 0.84
+  }
+
+  // Each frame -------------------------------------------------------------
 
   function update(seconds: number) {
     if (!still) {
-      due += seconds * (pile.length / 40)
+      due += (seconds * Math.max(pile.length, 200)) / 36
       for (; due > 1; due--) {
         flakes.push({
           x: start + Math.random() * pile.length,
@@ -139,15 +269,11 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
       return false
     })
 
-    if (held && held.y >= line - (depth(held.x) ?? -99) - 1) scoop(held, 1)
-
-    balls = balls.filter((ball) => {
-      move(ball, seconds)
-      // The bottom of the ball touches first.
-      if (!landed({ ...ball, y: ball.y + sizeOf(ball) * 0.6 })) return !gone(ball)
-      burst(ball)
-      return false
-    })
+    for (const ball of [...balls]) {
+      if (ball.state === 'moving') roll(ball, seconds)
+      else if (ball.state === 'resting') rest(ball, seconds)
+      if (ball.state === 'moving' && gone(ball)) remove(ball)
+    }
     grains = grains.filter((grain) => {
       move(grain, seconds)
       if (!landed(grain)) return !gone(grain)
@@ -167,17 +293,14 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
 
   function draw() {
     const style = getComputedStyle(canvas)
-    const body = style.getPropertyValue('--pile')
-    const edge = style.getPropertyValue('--pile-edge')
+    const color = (name: string) => style.getPropertyValue(name)
+    const edge = color('--pile-edge')
     pen!.clearRect(0, 0, canvas.width, canvas.height)
 
     pen!.fillStyle = style.color
     for (const flake of flakes) pen!.fillRect(Math.round(flake.x), Math.round(flake.y), 1, 1)
 
-    // The line becomes a ledge, one cell thick, so the snow has something to rest on.
-    pen!.fillStyle = style.getPropertyValue('--ledge')
-    pen!.fillRect(start, line, pile.length, 1)
-    pen!.fillStyle = body
+    pen!.fillStyle = color('--pile')
     pile.forEach((snow, i) => snow > 0 && pen!.fillRect(start + i, line - snow, 1, snow))
     pen!.fillStyle = edge
     pile.forEach((snow, i) => {
@@ -188,11 +311,30 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
     })
     for (const grain of grains) pen!.fillRect(Math.round(grain.x), Math.round(grain.y), 1, 1)
 
-    for (const ball of held ? [...balls, held] : balls) {
+    const inside = color('--ball')
+    const paint = (ball: Ball) => {
       const x = Math.round(ball.x)
       const y = Math.round(ball.y)
-      disc(x, y, sizeOf(ball) + 0.5, edge)
-      disc(x, y, sizeOf(ball) - 0.7, body)
+      disc(x, y, ball.size, edge)
+      disc(x, y, ball.size - 1.1, inside)
+    }
+    for (const base of balls) {
+      if (base.under || base === held) continue
+      const stack = stackOn(base)
+      stack.forEach(paint)
+      if (stack.length > 1) {
+        dressSnowman(pen!, stack.map(({ x, y, size }) => ({ x: Math.round(x), y: Math.round(y), size: Math.round(size) })))
+      }
+    }
+    // The line becomes a ledge, one cell thick, so the snow has something to rest on.
+    pen!.fillStyle = color('--ledge')
+    pen!.fillRect(start, line, pile.length, 1)
+    if (held) paint(held)
+
+    for (const { grip, x, y, size } of balls) {
+      const reach = size * CELL + 5
+      grip.style.width = grip.style.height = `${reach * 2}px`
+      grip.style.translate = `${(x - start) * CELL - reach}px ${(y - line) * CELL - reach}px`
     }
   }
 
@@ -208,59 +350,95 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
     frame = requestAnimationFrame(run)
   }
 
+  // The pointer ------------------------------------------------------------
+
   const place = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect()
     return { x: (event.clientX - box.left) / CELL, y: (event.clientY - box.top) / CELL }
   }
 
+  function roller(at: { x: number; y: number }) {
+    const grip = document.createElement('div')
+    grip.className = 'ball-handle'
+    const ball: Ball = { ...at, vx: 0, vy: 0, grains: 0, size: 0, state: 'held', moving: 0, grip }
+    scoop(ball, HANDFUL)
+    if (!ball.grains) return
+    handles.append(grip)
+    balls.push(ball)
+    return ball
+  }
+
   function grab(event: PointerEvent) {
     if (held || event.button) return
-    const ball = { ...place(event), vx: 0, vy: 0, grains: 0 }
-    scoop(ball, 5)
-    if (!ball.grains) return
+    const at = place(event)
+    const ball = balls.find(({ grip }) => grip === event.target) ?? roller(at)
+    if (!ball) return
+    free(ball)
+    ball.state = 'held'
+    Object.assign(ball, at)
     held = ball
-    trail = [{ x: ball.x, y: ball.y, time: event.timeStamp }]
-    handle.setPointerCapture(event.pointerId)
-    handle.dataset.holding = ''
+    trail = [{ ...at, time: event.timeStamp }]
+    handles.setPointerCapture(event.pointerId)
+    handles.dataset.holding = ''
     playScoop()
   }
 
   function drag(event: PointerEvent) {
     if (!held) return
+    const before = held.x
     Object.assign(held, place(event))
+    // Rolling it through the snow makes it grow.
+    rolled += Math.abs(held.x - before) * GROWTH
+    const touching = held.y + held.size >= line - (depth(held.x) ?? -99)
+    if (touching) scoop(held, Math.floor(rolled))
+    rolled = touching ? rolled % 1 : 0
     trail.push({ x: held.x, y: held.y, time: event.timeStamp })
     trail = trail.filter(({ time }) => event.timeStamp - time < 90)
   }
 
   function release(event: PointerEvent) {
     if (!held) return
-    // The speed over the last moment, so stopping first means dropping it.
+    const ball = held
+    held = undefined
+    delete handles.dataset.holding
+    loosen(ball)
+    ball.vx = 0
+    ball.vy = 0
+    // It can't start below the line.
+    if (depth(ball.x) !== undefined) ball.y = Math.min(ball.y, line - ball.size)
+    if (ball.grains < SMALLEST) {
+      crumble(ball)
+      return
+    }
+    // The speed over the last moment, so stopping first means putting it down.
     const recent = trail.filter(({ time }) => event.timeStamp - time < 90)
     if (recent.length > 1) {
       const [first, end] = [recent[0], recent[recent.length - 1]]
       const seconds = Math.max(0.016, (end.time - first.time) / 1000)
-      held.vx = (end.x - first.x) / seconds
-      held.vy = (end.y - first.y) / seconds
-      const tooFast = Math.hypot(held.vx, held.vy) / (FASTEST / CELL)
+      ball.vx = (end.x - first.x) / seconds
+      ball.vy = (end.y - first.y) / seconds
+      const tooFast = Math.hypot(ball.vx, ball.vy) / (FASTEST / CELL)
       if (tooFast > 1) {
-        held.vx /= tooFast
-        held.vy /= tooFast
+        ball.vx /= tooFast
+        ball.vy /= tooFast
       }
     }
-    // It can't start below the line.
-    if (depth(held.x) !== undefined) held.y = Math.min(held.y, line - 1)
-    balls.push(held)
-    held = undefined
-    delete handle.dataset.holding
+    if (balls.length > MOST) {
+      const oldest = balls.find((other) => other !== ball && other.state === 'resting')
+      if (oldest) crumble(oldest)
+    }
   }
 
   // Runs only while it can be seen.
-  const watcher = new IntersectionObserver(([entry]) => {
-    cancelAnimationFrame(frame)
-    if (!entry.isIntersecting) return
-    last = performance.now()
-    frame = requestAnimationFrame(run)
-  })
+  const watcher = new IntersectionObserver(
+    ([entry]) => {
+      cancelAnimationFrame(frame)
+      if (!entry.isIntersecting) return
+      last = performance.now()
+      frame = requestAnimationFrame(run)
+    },
+    { rootMargin: '150px 0px' },
+  )
   const sizes = new ResizeObserver(fit)
 
   fit()
@@ -268,18 +446,19 @@ export function startSnowPile(canvas: HTMLCanvasElement, handle: HTMLElement) {
   watcher.observe(section)
   sizes.observe(section)
   addEventListener('resize', fit)
-  handle.addEventListener('pointerdown', grab)
-  handle.addEventListener('pointermove', drag)
-  handle.addEventListener('pointerup', release)
-  handle.addEventListener('pointercancel', release)
+  handles.addEventListener('pointerdown', grab)
+  handles.addEventListener('pointermove', drag)
+  handles.addEventListener('pointerup', release)
+  handles.addEventListener('pointercancel', release)
   return () => {
     cancelAnimationFrame(frame)
+    for (const { grip } of balls) grip.remove()
     watcher.disconnect()
     sizes.disconnect()
     removeEventListener('resize', fit)
-    handle.removeEventListener('pointerdown', grab)
-    handle.removeEventListener('pointermove', drag)
-    handle.removeEventListener('pointerup', release)
-    handle.removeEventListener('pointercancel', release)
+    handles.removeEventListener('pointerdown', grab)
+    handles.removeEventListener('pointermove', drag)
+    handles.removeEventListener('pointerup', release)
+    handles.removeEventListener('pointercancel', release)
   }
 }

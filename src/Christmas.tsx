@@ -135,17 +135,19 @@ export function Snow() {
   return <canvas className="snow" ref={ref} aria-hidden="true" />
 }
 
-// Snow on the line above the contact section, to pile up and throw.
+// Snow on the line above the contact section, to roll into balls, throw and stack into a snowman.
 export function SnowPile() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const handle = useRef<HTMLDivElement>(null)
+  const handles = useRef<HTMLDivElement>(null)
 
-  useEffect(() => startSnowPile(canvas.current!, handle.current!), [])
+  useEffect(() => startSnowPile(canvas.current!, handles.current!), [])
 
   return (
     <>
       <canvas className="pile" ref={canvas} aria-hidden="true" />
-      <div className="pile-handle" ref={handle} aria-hidden="true" />
+      <div className="pile-handles" ref={handles} aria-hidden="true">
+        <div className="pile-handle" />
+      </div>
     </>
   )
 }

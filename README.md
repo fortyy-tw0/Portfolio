@@ -79,7 +79,8 @@ src/
   dissolve.ts         The effect that breaks the portrait into pixels
   Projects.tsx        The fan of project cards
   Christmas.tsx       Lights, parol and snow
-  snowPile.ts         The snow to pile up and throw
+  snowPile.ts         The snow to roll, throw and stack
+  snowman.ts          The face, hat, scarf and arms
   season.ts           Checks which seasonal effects are on
   ThemeButton.tsx     The pixel sun and moon button
   sky.ts              The sun and moon artwork

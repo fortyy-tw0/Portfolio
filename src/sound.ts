@@ -77,6 +77,15 @@ export function playSplat(size: number) {
   playNoise(0.12 + size * 0.14, 9, VOLUME * (0.4 + size * 0.7))
 }
 
+// Two happy notes for a new snowman, one more when it gets its third ball.
+export function playSnowman(balls: number) {
+  play([
+    [784, 0.05, 0.08],
+    [1047, 0.13, balls > 2 ? 0.08 : 0.16],
+    ...(balls > 2 ? [[1319, 0.21, 0.2] satisfies Note] : []),
+  ])
+}
+
 // A slow tumble down the scale while the portrait crumbles.
 export function playDefeat() {
   play([
