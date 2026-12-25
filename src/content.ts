@@ -24,6 +24,7 @@ export type Project = {
   languages: Language[]
   site?: string
   // The rest is for its page.
+  siteNote?: string // Shown under the button to the site.
   about: string[]
   features?: Item[]
   builtWith: Item[]
@@ -114,6 +115,7 @@ export const projects: Project[] = [
     tag: 'AppBuildersPH 2026',
     languages: ['TypeScript', 'Python', 'SQLite'],
     site: 'https://siklo-ph.vercel.app',
+    siteNote: 'This is the web app version. The full app is coming soon.',
     about: [
       'Most cycle apps ask for an account, then keep your dates and symptoms on their servers. SikLo has no sign-up and no server holding your records. Everything you log stays on your own device.',
       'It is also honest about what it knows. It shows a range instead of one confident date, and it makes no estimate until it has three complete cycles to work from.',
@@ -129,8 +131,9 @@ export const projects: Project[] = [
     builtWith: [
       { title: 'Framework', note: 'React Native with Expo, for the phone app' },
       { title: 'Web app', note: 'TypeScript, bundled with esbuild' },
+      { title: 'Local AI', note: 'Qwen3.5 with llama.rn, running on the phone itself in the full app' },
       { title: 'Health library', note: 'Python and SQLite' },
-      { title: 'Hosting', note: 'Vercel' },
+      { title: 'Hosting', note: 'Vercel, as a web app that can be installed on a phone' },
     ],
   },
   {

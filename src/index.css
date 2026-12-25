@@ -446,12 +446,23 @@ h1 {
   translate: 2px -2px;
 }
 
+.site-note {
+  margin-top: 16px;
+}
+
 /* The logo, the name and an arrow to the next project. */
 .project .next {
   align-items: center;
   gap: 16px;
   margin-top: 16px;
   text-decoration: none;
+}
+
+/* Keeps the longest name on one line on the smallest phones. */
+@media (max-width: 360px) {
+  .project .next {
+    gap: 12px;
+  }
 }
 
 .next img {

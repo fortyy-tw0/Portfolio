@@ -63,6 +63,7 @@ To add a project, put its logo in `src/assets/projects`, import it at the top of
   tag: 'Course project',
   languages: ['TypeScript', 'React'],
   site: 'https://example.com', // Leave this out to hide the button on its page.
+  siteNote: 'A short note under that button.', // Can be left out.
   about: ['One paragraph.', 'Another paragraph.'],
   features: [{ title: 'Feature', note: 'What it does.' }], // Can be left out.
   builtWith: [{ title: 'Framework', note: 'React' }],

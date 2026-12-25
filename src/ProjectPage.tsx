@@ -48,6 +48,7 @@ export default function ProjectPage({
               Open site
             </a>
           )}
+          {project.siteNote && <p className="soft site-note">{project.siteNote}</p>}
         </div>
       </section>
 
