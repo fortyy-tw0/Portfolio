@@ -1206,6 +1206,11 @@ h2 {
 }
 
 @media (max-width: 560px) {
+  /* Shrinks with the screen, less the 24px on each side, so the full name fits on one line. */
+  .intro h1 {
+    font-size: min(var(--display), calc((100vw - 48px) / 9.05));
+  }
+
   .calendar-note {
     font-size: var(--small);
   }
