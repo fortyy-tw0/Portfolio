@@ -29,8 +29,8 @@ const has = (direction: string) => Boolean(photo(direction, 'dark') && photo(dir
 
 const canFollow = Object.keys(files).length > 2
 
-// A click on the face plays a hit: a jump, a shake and a moment of looking sad.
-// The sad photo has the same pose as the center one, so it shares that hat.
+// A click on the face plays a hit: a jump, a shake and a wince.
+// The hurt photo has the same pose as the center one, so it shares that hat.
 const HURT_TIME = 1600
 
 // Each click takes one block of health. With none left, the portrait dissolves and respawns.
@@ -181,7 +181,7 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
   return (
     <div className="portrait" ref={boxRef} data-life={life}>
       <img
-        src={photo(hurt ? 'sad' : direction, theme)}
+        src={photo(hurt ? 'hurt' : direction, theme)}
         width="780"
         height="765"
         alt="Pixel art portrait of Agatha in round glasses, a collared shirt and tie, and an academic gown"
