@@ -8,6 +8,8 @@ import { addressOf, follow } from './pages'
 const logo =
   'size-18 transition-[translate] group-hover:-translate-y-1 group-focus-visible:-translate-y-1 motion-reduce:transition-none'
 
+const oval = 'rounded-full bg-ink px-3 py-0.75 text-small text-page'
+
 // One project: what it is, what it does, what it is built with, and the link to it.
 export default function ProjectPage({
   project,
@@ -33,9 +35,9 @@ export default function ProjectPage({
           {project.logo && <img className="mb-6 rounded-[17px]" src={project.logo} alt="" width="72" height="72" />}
           <h1 className={name}>{project.name}</h1>
           <p className="mt-6 text-soft">{project.summary}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-3.5 gap-y-2">
-            <p className="rounded-full bg-ink px-3 py-0.75 text-small text-page">{project.tag}</p>
-            {project.madeBy && <p className="text-small text-soft">Made by {project.madeBy}</p>}
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <p className={oval}>{project.tag}</p>
+            {project.madeBy && <p className={oval}>Made by {project.madeBy}</p>}
           </div>
           {project.site && (
             <a className={`mt-8 ${more}`} href={project.site}>
