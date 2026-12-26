@@ -95,7 +95,7 @@ src/
   ThemeButton.tsx     The pixel sun and moon button
   sky.ts              The sun and moon artwork
   pixelWave.ts        The effect that plays when the theme changes
-  Minigame.tsx        The button at the end of the page and the game's window
+  Minigame.tsx        The button under the links and the game's window
   leaderboard.ts      Saves the player's name and scores
   playerName.ts       The rules for a name on the leaderboard
   rabbitGame.ts       The rules and drawing of the rabbit game

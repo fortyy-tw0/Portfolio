@@ -16,27 +16,6 @@ const SCROLL_KEYS = ['ArrowDown', 'PageUp', 'PageDown', 'Home', 'End']
 
 const readBest = () => Number(read('best')) || 0
 
-// True once the page is scrolled all the way down, until it is scrolled well away again.
-function useAtEnd() {
-  const [atEnd, setAtEnd] = useState(false)
-
-  useEffect(() => {
-    function update() {
-      const below = document.documentElement.scrollHeight - innerHeight - scrollY
-      setAtEnd((before) => scrollY > 0 && below < (before ? 80 : 6))
-    }
-    update()
-    addEventListener('scroll', update, { passive: true })
-    addEventListener('resize', update)
-    return () => {
-      removeEventListener('scroll', update)
-      removeEventListener('resize', update)
-    }
-  }, [])
-
-  return atEnd
-}
-
 function Picture({ art, paint }: { art: Art; paint: Paint }) {
   return (
     <svg viewBox={`0 0 ${art[0].length} ${art.length}`} width={art[0].length * 2} shapeRendering="crispEdges" aria-hidden="true">
@@ -331,7 +310,6 @@ function Game({ onClose }: { onClose: () => void }) {
 
 // The button waits at the very end of the page.
 export default function Minigame() {
-  const atEnd = useAtEnd()
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   const played = useRef(false)
@@ -348,7 +326,7 @@ export default function Minigame() {
     <>
       <button
         type="button"
-        className={`min-h-12 w-fit cursor-pointer font-medium max-md:mx-auto motion-safe:[transition:opacity_0.4s,translate_0.5s_cubic-bezier(0.2,0.8,0.2,1),visibility_0.4s] ${underlined} ${atEnd ? '' : 'invisible opacity-0 motion-safe:translate-y-4'} ${quiet ? 'outline-none' : ''}`}
+        className={`w-fit cursor-pointer py-2.25 ${underlined} ${quiet ? 'outline-none' : ''}`}
         ref={button}
         onClick={(event) => {
           setQuiet(event.detail > 0) // A key press counts as no clicks.

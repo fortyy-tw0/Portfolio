@@ -205,6 +205,9 @@ function Home({ theme, onOpen }: { theme: Theme; onOpen: (project: Project) => v
               </a>
             ))}
           </p>
+          <div>
+            <Minigame />
+          </div>
           <button type="button" className={`mt-8 max-md:mx-auto ${more}`} onClick={() => goTo('projects')}>
             <Round className="group-hover:translate-y-1">
               <Arrow />
@@ -273,15 +276,13 @@ function Home({ theme, onOpen }: { theme: Theme; onOpen: (project: Project) => v
               <LinkArrow />
             </a>
           </div>
-          {/* The game's button is first on the left, so the other one keeps its place while this one is hidden. */}
-          <div className="enter-up flex flex-row-reverse gap-8 max-md:w-full max-md:flex-col max-md:gap-5">
+          <div className="enter-up max-md:w-full">
             <button type="button" className={`max-md:mx-auto ${more}`} onClick={() => goTo('home')}>
               <Round className="group-hover:-translate-y-1">
                 <Arrow className="rotate-180" />
               </Round>
               Back to top
             </button>
-            <Minigame />
           </div>
         </div>
       </section>
