@@ -35,6 +35,7 @@ export function Rows({ items, open }: { items: Item[]; open?: boolean }) {
         <li key={item.title} className={`${row} grid-cols-[236px_minmax(0,1fr)_auto] max-sm:grid-cols-[minmax(0,1fr)_auto]`}>
           <h3 className={title}>{item.title}</h3>
           <p className="text-soft max-sm:col-span-2 max-sm:row-start-2">{item.note}</p>
+          {item.team && <p className="text-soft max-sm:col-span-2 max-sm:row-start-3">{item.team}</p>}
         </li>
       ))}
     </ul>

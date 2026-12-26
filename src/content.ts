@@ -13,7 +13,7 @@ export const christmas = { from: [12, 1], until: [12, 30] }
 // The snow to play with, on the line above the contact section.
 export const snowPile = { from: [12, 1], until: [12, 31] }
 
-export type Item = { title: string; note: string }
+export type Item = { title: string; note: string; team?: string }
 
 export type Project = {
   name: string
@@ -120,6 +120,7 @@ export const projects: Project[] = [
       'Most cycle apps ask for an account, then keep your dates and symptoms on their servers. SikLo has no sign-up and no server holding your records. Everything you log stays on your own device.',
       'It is also honest about what it knows. It shows a range instead of one confident date, and it makes no estimate until it has three complete cycles to work from.',
       'The full app also has a local AI that answers questions about periods and reproductive health. It runs on the phone itself, so questions stay as private as the rest of the log.',
+      'My team, Panyings and Girlies, made SikLo together and competed with it at the AppBuildersPH 2026 hackathon.',
       'SikLo is not a healthcare professional and does not diagnose anything.',
     ],
     features: [
@@ -135,6 +136,7 @@ export const projects: Project[] = [
       { title: 'Database', note: 'SQLite, on the phone itself' },
       { title: 'Local AI', note: 'Qwen3.5 with llama.rn, in the full app' },
       { title: 'Hosting', note: 'Vercel, as a web app that can be installed on a phone' },
+      { title: 'Team', note: 'Panyings and Girlies' },
     ],
   },
   {
@@ -163,7 +165,7 @@ export const projects: Project[] = [
   },
 ]
 
-export const hackathons: Item[] = [{ title: 'AppBuildersPH 2026', note: 'SikLo' }]
+export const hackathons: Item[] = [{ title: 'AppBuildersPH 2026', note: 'SikLo', team: 'Panyings and Girlies' }]
 
 export const experience = [
   { year: '2025', role: 'Lead Software Developer', place: 'Panyings and Girlies' },
