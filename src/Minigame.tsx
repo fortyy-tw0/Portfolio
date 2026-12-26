@@ -267,6 +267,8 @@ export default function Minigame() {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   const played = useRef(false)
+  // After a click or a tap, the button gets its focus back without the outline.
+  const [quiet, setQuiet] = useState(false)
 
   // Closing the game leads back to its button.
   useEffect(() => {
@@ -281,7 +283,12 @@ export default function Minigame() {
         className="more play"
         ref={button}
         data-ready={atEnd || undefined}
-        onClick={() => setOpen(true)}
+        data-quiet={quiet || undefined}
+        onClick={(event) => {
+          setQuiet(event.detail > 0) // A key press counts as no clicks.
+          setOpen(true)
+        }}
+        onBlur={() => open || setQuiet(false)}
       >
         Play minigame
       </button>

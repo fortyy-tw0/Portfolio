@@ -415,6 +415,7 @@ h1 {
 .more.play {
   visibility: hidden;
   min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
   margin-top: 0;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -424,6 +425,10 @@ h1 {
 .more.play[data-ready] {
   visibility: visible;
   opacity: 1;
+}
+
+.more.play[data-quiet] {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
