@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-pt-30 bg-page motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
@@ -22,8 +22,13 @@
       if (location.hash) history.replaceState(null, '', location.pathname + location.search)
     </script>
   </head>
-  <body>
-    <div id="root"></div>
+  <!-- The part after the page is the color of the ground, stuck to the bottom of the screen behind it.
+       It shows when a phone lets the visitor pull past the end of the page. -->
+  <body
+    class="bg-page text-body leading-[1.6] text-ink after:fixed after:inset-x-0 after:top-1/2 after:bottom-0 after:-z-1 after:bg-dust"
+  >
+    <!-- Clipped, so the tilted project cards don't widen the page. -->
+    <div id="root" class="overflow-x-clip"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -178,7 +178,7 @@ export function playJingle() {
   busyUntil = performance.now() + beat * BEAT * 1000
 }
 
-const BUTTONS = 'button:not(.theme, .parol, .face), .action, .card:not([data-place="front"])'
+const BUTTONS = 'button:not([data-own-sound]), [data-press-sound]'
 
 export function listenForPresses() {
   function onClick(event: MouseEvent) {

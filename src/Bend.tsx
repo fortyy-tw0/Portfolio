@@ -5,7 +5,7 @@ import { bendMap } from './glass'
 export default function Bend({ id, size: [width, height] }: { id: string; size: [number, number] }) {
   const map = useMemo(() => bendMap(width, height), [width, height])
   return (
-    <svg className="hidden" aria-hidden="true">
+    <svg className="sr-only" aria-hidden="true">
       <filter
         id={id}
         x="0"

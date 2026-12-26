@@ -398,7 +398,7 @@ export function startSnowPile(canvas: HTMLCanvasElement, handles: HTMLElement) {
 
   function roller(at: { x: number; y: number }) {
     const grip = document.createElement('div')
-    grip.className = 'ball-handle'
+    grip.className = 'absolute top-0 left-0 cursor-grab touch-none rounded-full'
     const ball: Ball = { ...at, vx: 0, vy: 0, grains: 0, size: 0, state: 'held', moving: 0, grip }
     scoop(ball, HANDFUL)
     if (!ball.grains) return

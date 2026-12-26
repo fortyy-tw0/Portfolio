@@ -11,7 +11,7 @@ const HEIGHT = 180
 const WIDEST = 270
 const GROUND = 16 // How deep the land at the bottom is.
 const TURF = 7 // How much of the land is grass, at most.
-const PHONE = '(max-width: 760px), (max-height: 520px) and (pointer: coarse)' // As in index.css.
+const PHONE = '(max-width: 760px), (max-height: 520px) and (pointer: coarse)' // As the phone variant in index.css.
 const TOP_BAR = 52 // The score and the close button on a phone, in pixels of the screen.
 const STEP = 1 / 120 // The game moves in equal steps, so it plays the same on every screen.
 

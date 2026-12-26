@@ -25,7 +25,7 @@ export function pixelWave(next: 'light' | 'dark', x: number, y: number, change: 
   const down = Math.ceil(innerHeight / size)
   canvas.width = across
   canvas.height = down
-  canvas.className = 'wave'
+  canvas.className = 'pointer-events-none fixed top-0 left-0 z-10 [image-rendering:pixelated]'
   canvas.style.width = `${across * size}px`
   canvas.style.height = `${down * size}px`
   canvas.setAttribute('aria-hidden', 'true')

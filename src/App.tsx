@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Lights, Parol, Snow, SnowPile } from './Christmas'
-import { Arrow, OutArrow } from './arrows'
+import { Arrow, LinkArrow, Round } from './arrows'
 import { pixelWave } from './pixelWave'
 import Contributions from './Contributions'
 import Portrait from './Portrait'
@@ -10,6 +10,8 @@ import { projectHere, addressOf } from './pages'
 import ProjectPage from './ProjectPage'
 import Projects from './Projects'
 import Minigame from './Minigame'
+import { Facts, Heading, Jobs, Rows } from './lists'
+import { intro, more, name, underlined } from './looks'
 import { isSeason } from './season'
 import { listenForPresses, playTheme } from './sound'
 import ThemeButton from './ThemeButton'
@@ -59,7 +61,7 @@ const menu = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// The height the menu and its lights take up, set as scroll-padding-top in index.css.
+// The height the menu and its lights take up, set as scroll-pt in index.html.
 const menuSpace = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
 
 // Makes scrolling to a section stop with it centered below the menu.
@@ -179,39 +181,52 @@ function usePage() {
   return { open, visit }
 }
 
+// A way to reach me: the email or a profile.
+const way = `group mt-2.5 block w-fit font-medium wrap-anywhere ${underlined}`
+
 function Home({ theme, onOpen }: { theme: Theme; onOpen: (project: Project) => void }) {
   return (
-    <main>
-      <section className="hero" id="home">
-        <div className="intro">
-          {festive && <p className="greeting">maligayang pasko!</p>}
-          <h1>{profile.name}</h1>
-          <p className="lead">{profile.bio}</p>
-          <p className="links">
+    <main className="flex flex-col gap-18 pt-10 *:outline-none max-sm:gap-14 max-sm:pt-4">
+      {/* On computers there is room above the portrait, and for its hat in December. */}
+      <section
+        className="relative isolate grid grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] items-center gap-8 max-md:grid-cols-1 max-md:gap-3 md:pt-12 md:christmas:pt-23"
+        id="home"
+      >
+        <div className={intro}>
+          {festive && <p className="mb-3.5 font-medium max-md:text-center">maligayang pasko!</p>}
+          <h1 className={name}>{profile.name}</h1>
+          <p className="mt-6 text-soft">{profile.bio}</p>
+          {/* The smaller gap keeps the three links on one line on the smallest phones. */}
+          <p className="mt-4 flex flex-wrap gap-x-5 max-md:mt-7 max-[361px]:gap-x-2.5">
             {socials.map((link) => (
-              <a key={link.label} href={link.url}>
+              <a key={link.label} className={`group py-2.25 ${underlined}`} href={link.url}>
                 {link.label}
-                <OutArrow />
+                <LinkArrow />
               </a>
             ))}
           </p>
-          <button type="button" className="more" onClick={() => goTo('projects')}>
-            <Arrow />
+          <button type="button" className={`mt-8 max-md:mx-auto ${more}`} onClick={() => goTo('projects')}>
+            <Round className="group-hover:translate-y-1">
+              <Arrow />
+            </Round>
             See my work
           </button>
         </div>
         <Portrait theme={theme} festive={festive} />
       </section>
 
-      <section id="about">
-        <h2>About Me</h2>
-        <div className="about">
+      {/* At Christmas there is room for the parol beside the first line. */}
+      <section className="md:christmas:scroll-mt-12" id="about">
+        <Heading>About Me</Heading>
+        {/* On wide screens the lines end where the table below ends. */}
+        <div className="mb-8 grid gap-3.5 md:text-justify">
           {profile.about.map((paragraph) => (
-            <p key={paragraph}>
+            <p key={paragraph} className="enter-up [--step:1]">
               {paragraph.split(/(👋)/u).map((part) =>
                 part === '👋' ? (
-                  <span key={part} className="hand">
-                    <span>{part}</span>
+                  // The hand waves while the cursor is on it, or after a tap.
+                  <span key={part} className="group inline-block">
+                    <span className="inline-block origin-[70%_75%] motion-safe:group-hover:animate-wave">{part}</span>
                   </span>
                 ) : (
                   part
@@ -220,67 +235,50 @@ function Home({ theme, onOpen }: { theme: Theme; onOpen: (project: Project) => v
             </p>
           ))}
         </div>
-        <ul className="facts">
-          {facts.map((fact) => (
-            <li key={fact.title}>
-              <span className="title">{fact.title}</span>
-              <span className="soft">{fact.note}</span>
-            </li>
-          ))}
-        </ul>
+        <Facts items={facts} />
       </section>
 
       <Projects onOpen={onOpen} />
 
       <section id="hackathons">
-        <h2>Hackathons</h2>
-        <ul className="rows">
-          {hackathons.map((hackathon) => (
-            <li key={hackathon.title}>
-              <h3 className="title">{hackathon.title}</h3>
-              <p className="soft">{hackathon.note}</p>
-            </li>
-          ))}
-        </ul>
+        <Heading>Hackathons</Heading>
+        <Rows items={hackathons} />
       </section>
 
       <section id="experience">
-        <h2>Experience</h2>
-        <ul className="rows experience">
-          {experience.map((job) => (
-            <li key={job.role + job.place}>
-              <span className="soft">{job.year}</span>
-              <h3 className="title">{job.role}</h3>
-              <p className="soft">{job.place}</p>
-            </li>
-          ))}
-        </ul>
+        <Heading>Experience</Heading>
+        <Jobs items={experience} />
       </section>
 
-      <section id="stack">
-        <h2>Stack</h2>
+      <section className="md:christmas:scroll-mt-12" id="stack">
+        <Heading>Stack</Heading>
         <Stack />
       </section>
 
       <Contributions />
 
-      <section id="contact">
+      {/* The line sets this section apart from the rest. The snow draws a thicker one in its place, and
+          the margin leaves room for a snowman. */}
+      <section className={`relative border-t pt-14 ${snowy ? 'mt-14 border-transparent' : 'border-line'}`} id="contact">
         {snowy && <SnowPile />}
-        <h2>Contact</h2>
-        <div className="reach">
-          <div>
-            <p className="soft">{profile.contact}</p>
-            <a className="way" href={`mailto:${profile.email}`}>
+        <Heading>Contact</Heading>
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div className="enter-up">
+            <p className="text-soft">{profile.contact}</p>
+            <a className={way} href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
-            <a className="way" href={profile.facebook}>
+            <a className={way} href={profile.facebook}>
               Facebook
-              <OutArrow />
+              <LinkArrow />
             </a>
           </div>
-          <div className="ends">
-            <button type="button" className="more up" onClick={() => goTo('home')}>
-              <Arrow />
+          {/* The game's button is first on the left, so the other one keeps its place while this one is hidden. */}
+          <div className="enter-up flex flex-row-reverse gap-8 max-md:w-full max-md:flex-col max-md:gap-5">
+            <button type="button" className={`max-md:mx-auto ${more}`} onClick={() => goTo('home')}>
+              <Round className="group-hover:-translate-y-1">
+                <Arrow className="rotate-180" />
+              </Round>
               Back to top
             </button>
             <Minigame />
@@ -299,14 +297,18 @@ export default function App() {
   useEffect(listenForPresses, [])
 
   return (
-    <div className="page">
+    // Its own layer, so the snow stays above the background of the page.
+    <div className="isolate mx-auto max-w-280 px-8 max-sm:px-6">
       {festive && <Snow />}
-      <header>
-        <nav aria-label="Main">
+      {/* The background covers the full width, so nothing shows beside the menu while scrolling.
+          The page breaks into pixels as it slides under it. */}
+      <header className="sticky top-0 z-1 flex min-h-18 items-center justify-center bg-page before:pointer-events-none before:absolute before:inset-y-0 before:left-1/2 before:-z-1 before:w-screen before:-translate-x-1/2 before:bg-page after:pointer-events-none after:absolute after:top-full after:left-1/2 after:-z-1 after:h-7.5 after:w-screen after:-translate-x-1/2 after:fade-down after:bg-page">
+        <nav className="flex gap-8 text-[1.0625rem] max-sm:gap-3 max-sm:text-[0.9375rem]" aria-label="Main">
           {menu.map((item) => (
             <button
               key={item.id}
               type="button"
+              className="relative cursor-pointer py-2.5 text-soft after:absolute after:bottom-1 after:left-1/2 after:size-1.25 after:-translate-x-1/2 after:scale-0 after:rounded-full after:bg-ink after:transition-[scale] hover:text-ink aria-[current]:text-ink aria-[current]:after:scale-100"
               onClick={() => (open ? visit(undefined, item.id) : goTo(item.id))}
               aria-current={item.id === here ? 'true' : undefined}
             >
@@ -323,7 +325,11 @@ export default function App() {
       ) : (
         <Home theme={theme} onOpen={visit} />
       )}
-      <div className="ground" aria-hidden="true" />
+      {/* On computers its margin lets the page scroll far enough to center the contact section, which is 217px tall. */}
+      <div
+        className="pointer-events-none relative left-1/2 mt-6 h-40 w-screen -translate-x-1/2 fade-up bg-dust md:mt-[max(24px,calc((100vh-120px-217px)/2-160px))]"
+        aria-hidden="true"
+      />
       <ThemeButton theme={theme} onToggle={toggle} />
     </div>
   )

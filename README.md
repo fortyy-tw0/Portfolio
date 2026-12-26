@@ -24,7 +24,7 @@ My personal portfolio. A single page with a pixel art portrait, project cards an
 | [React](https://react.dev) | The page and its components |
 | [TypeScript](https://www.typescriptlang.org) | Type checking |
 | [Vite](https://vite.dev) | Local development and builds |
-| Plain CSS | Layout, themes and animation |
+| Tailwind CSS | Layout, themes and animation |
 | [Oxlint](https://oxc.rs) | Linting |
 | [Cloudflare Pages](https://pages.cloudflare.com) | Hosting |
 
@@ -105,7 +105,9 @@ src/
   rabbitArt.ts        The rabbit, its ears and its food, pixel by pixel
   sound.ts            The 8-bit sounds
   languages.ts        Language icons
-  index.css           All the styles
+  lists.tsx           Section headings, facts and tables
+  looks.ts            Tailwind classes that components share
+  index.css           The Tailwind theme: colors, sizes, animations and effects
   assets/             Portraits, hats, project logos and pixel fades
 ```
 

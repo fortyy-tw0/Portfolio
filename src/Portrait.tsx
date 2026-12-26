@@ -154,6 +154,8 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
     }
   }, [life])
 
+  const gone = life === 'away' || life === 'back'
+
   function startle() {
     if (life !== 'alive') return
     const left = health - 1
@@ -179,20 +181,36 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
   }
 
   return (
-    <div className="portrait" ref={boxRef} data-life={life}>
+    <div
+      className="group relative w-full max-w-130 justify-self-center enter [--step:2] max-md:-order-1 max-md:w-[88%] max-md:max-w-100 max-md:christmas:mt-21 unseen:translate-x-12 unseen:opacity-0"
+      ref={boxRef}
+    >
       <img
+        className={`w-full ${gone ? 'invisible' : ''}`}
         src={photo(hurt ? 'hurt' : direction, theme)}
         width="780"
         height="765"
         alt="Pixel art portrait of Agatha in round glasses, a collared shirt and tie, and an academic gown"
       />
       {festive && (
-        <img className="hat" src={hats[`./assets/hats/${hurt ? 'center' : direction}.webp`]} width="780" height="960" alt="" />
+        // As wide as the portrait, with extra room above the head.
+        <img
+          className={`absolute bottom-0 left-0 w-full ${gone ? 'invisible' : ''}`}
+          src={hats[`./assets/hats/${hurt ? 'center' : direction}.webp`]}
+          width="780"
+          height="960"
+          alt=""
+        />
       )}
-      <canvas className="pixels" aria-hidden="true" />
+      {/* While the portrait is in pieces, the canvas stands in for the pictures. */}
+      <canvas
+        className={`pointer-events-none absolute bottom-0 left-0 h-auto w-full [image-rendering:pixelated] ${gone ? '' : 'hidden'}`}
+        aria-hidden="true"
+      />
+      {/* The health bar, drawn with square corners like the pixels around it. Reaching the
+          face with the keyboard also shows it, in place of an oval focus ring. */}
       <div
-        className="health"
-        data-shown={barShown || undefined}
+        className={`pointer-events-none absolute bottom-[5%] left-1/2 flex w-[min(190px,56%)] -translate-x-1/2 items-center gap-2 border-2 border-ink bg-page px-2.25 py-1.75 ${barShown ? '' : 'invisible group-has-focus-visible:visible'}`}
         role="meter"
         aria-label="Health"
         aria-valuemin={0}
@@ -200,19 +218,24 @@ export default function Portrait({ theme, festive }: { theme: Theme; festive: bo
         aria-valuenow={health}
         aria-hidden={!barShown}
       >
-        <svg viewBox="0 0 9 8" shapeRendering="crispEdges" aria-hidden="true">
+        <svg className="h-4 w-4.5 flex-none" viewBox="0 0 9 8" shapeRendering="crispEdges" aria-hidden="true">
           <path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="currentColor" />
         </svg>
-        <div className="blocks">
+        <div className="flex flex-1 gap-0.75">
           {Array.from({ length: FULL_HEALTH }, (_, block) => (
-            <span key={block} data-full={block < health || undefined} />
+            // The block that was just lost flashes before it goes dark.
+            <span
+              key={block}
+              className={`h-3 flex-1 ${block < health ? 'bg-ink' : `bg-line ${barShown ? 'motion-safe:animate-lose' : ''}`}`}
+            />
           ))}
         </div>
       </div>
       {/* A press doesn't take the focus, so no focus ring can appear on the picture later. */}
       <button
         type="button"
-        className="face"
+        className={`absolute top-[4%] left-[23%] h-[65%] w-[53%] rounded-[50%] outline-none ${life === 'alive' ? 'cursor-pointer' : 'cursor-default'}`}
+        data-own-sound
         aria-label="Poke the portrait"
         onMouseDown={(event) => event.preventDefault()}
         onClick={startle}

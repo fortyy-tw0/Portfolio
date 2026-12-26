@@ -121,12 +121,23 @@ export function Stack() {
   useEffect(() => glide(bar.current!), [])
 
   return (
-    <div className="stack" ref={bar} role="group" aria-label="Tools, move with the arrow keys" tabIndex={0}>
-      <div className="track">
+    <div
+      className="enter-up -my-3 cursor-grab touch-pan-y overflow-hidden pt-3 pb-6 select-none [background:radial-gradient(closest-side,var(--color-glow),transparent)_20%_0/44%_100%_no-repeat,radial-gradient(closest-side,var(--color-glow),transparent)_84%_0/44%_100%_no-repeat] focus-visible:-outline-offset-2 active:cursor-grabbing"
+      ref={bar}
+      role="group"
+      aria-label="Tools, move with the arrow keys"
+      tabIndex={0}
+    >
+      <div className="flex w-max will-change-transform">
         {COPIES.map((copy) => (
-          <ul key={copy} aria-hidden={copy > 0}>
+          <ul key={copy} className="flex" aria-hidden={copy > 0}>
             {stack.map((tool) => (
-              <li key={tool}>{tool}</li>
+              <li
+                key={tool}
+                className="relative mr-2.5 glass-rim rounded-full bg-glass-side bg-[radial-gradient(90px_circle_at_18%_0%,rgb(255_255_255/var(--shine)),transparent)] px-4.5 py-2.25 whitespace-nowrap shadow-[inset_1px_1px_10px_rgb(255_255_255/0.1),0_6px_14px_rgb(0_0_0/0.1)] solid:bg-page solid:bg-none"
+              >
+                {tool}
+              </li>
             ))}
           </ul>
         ))}

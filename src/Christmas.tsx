@@ -5,23 +5,35 @@ import { startSnowPile } from './snowPile'
 import { playJingle } from './sound'
 
 const BULBS = ['red', 'green', 'gold'] as const
+const PAINT = {
+  red: 'fill-red',
+  green: 'fill-green',
+  gold: 'fill-gold',
+  white: 'fill-white',
+  wire: 'fill-wire',
+}
 
 // One stretch of wire with three bulbs, repeated across the top of the page.
 export function Lights() {
   return (
-    <svg className="lights" height="30" aria-hidden="true" shapeRendering="crispEdges">
+    <svg
+      className="pointer-events-none absolute top-full left-1/2 w-screen -translate-x-1/2"
+      height="30"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+    >
       <defs>
         <pattern id="wire" width="144" height="30" patternUnits="userSpaceOnUse">
           <path
             d="M0 0h9v3h-9zM9 3h12v3h-12zM21 6h18v3h-18zM39 9h66v3h-66zM105 6h18v3h-18zM123 3h12v3h-12zM135 0h9v3h-9z"
-            className="wire"
+            className={PAINT.wire}
           />
         </pattern>
         {BULBS.map((color, i) => (
           <pattern key={color} id={color} width="144" height="30" patternUnits="userSpaceOnUse">
-            <path className="wire" d={['M27 9h6v3h-6z', 'M69 12h6v3h-6z', 'M111 9h6v3h-6z'][i]} />
+            <path className={PAINT.wire} d={['M27 9h6v3h-6z', 'M69 12h6v3h-6z', 'M111 9h6v3h-6z'][i]} />
             <path
-              className={color}
+              className={PAINT[color]}
               d={
                 [
                   'M27 12h6v3h3v6h-3v3h-6v-3h-3v-6h3z',
@@ -37,7 +49,7 @@ export function Lights() {
       {BULBS.map((color, i) => (
         <rect
           key={color}
-          className="blink"
+          className="animate-blink motion-reduce:animate-none"
           style={{ animationDelay: `${i * -0.7}s` }}
           width="100%"
           height="30"
@@ -68,10 +80,22 @@ export function Parol() {
   }
 
   return (
-    <button type="button" className="parol" aria-label="Swing the parol" onClick={push}>
-      <svg ref={star} viewBox="0 0 33 46" aria-hidden="true" shapeRendering="crispEdges">
+    <button
+      type="button"
+      className="absolute top-[calc(100%+10px)] -right-2 w-20.5 cursor-pointer max-md:right-1 max-md:w-13.5"
+      aria-label="Swing the parol"
+      data-own-sound
+      onClick={push}
+    >
+      <svg
+        className="w-full origin-top animate-swing overflow-visible motion-reduce:animate-none"
+        ref={star}
+        viewBox="0 0 33 46"
+        aria-hidden="true"
+        shapeRendering="crispEdges"
+      >
         {Object.entries(parol).map(([color, d]) => (
-          <path key={color} className={color} d={d} />
+          <path key={color} className={PAINT[color as keyof typeof PAINT]} d={d} />
         ))}
       </svg>
     </button>
@@ -132,7 +156,13 @@ export function Snow() {
     }
   }, [])
 
-  return <canvas className="snow" ref={ref} aria-hidden="true" />
+  return (
+    <canvas
+      className="pointer-events-none fixed inset-0 -z-1 size-full text-[#5a5d63] light:text-[#ccd6de]"
+      ref={ref}
+      aria-hidden="true"
+    />
+  )
 }
 
 // Snow on the line above the contact section, to roll into balls, throw and stack into a snowman.
@@ -144,9 +174,19 @@ export function SnowPile() {
 
   return (
     <>
-      <canvas className="pile" ref={canvas} aria-hidden="true" />
-      <div className="pile-handles" ref={handles} aria-hidden="true">
-        <div className="pile-handle" />
+      {/* The canvas reaches past the section, so thrown snow can fly. snowPile.ts sets its size and reads its colors. */}
+      <canvas
+        className="pointer-events-none absolute text-[#5a5d63] [image-rendering:pixelated] [--ball:#c3c6cb] [--ledge:#5c5c5a] [--pile-edge:#e9eaec] [--pile:#9a9da3] light:text-[#ccd6de] light:[--ball:#e9eff3] light:[--ledge:#6f6f6d] light:[--pile-edge:#a9b6c1] light:[--pile:#dbe3e9]"
+        ref={canvas}
+        aria-hidden="true"
+      />
+      {/* Where the snow and the snowballs can be picked up. */}
+      <div
+        className="absolute top-0 left-0 w-full select-none [-webkit-touch-callout:none] data-holding:cursor-grabbing data-holding:*:cursor-grabbing"
+        ref={handles}
+        aria-hidden="true"
+      >
+        <div className="absolute -top-10.5 left-0 h-12 w-full cursor-grab touch-none" />
       </div>
     </>
   )

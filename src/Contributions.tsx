@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
+import { Facts, Heading } from './lists'
 
 type Day = [date: string, level: number, count: number]
 type Calendar = { year: number; total: number; days: Day[] }
+
+const LEVELS = ['fill-level-0', 'fill-level-1', 'fill-level-2', 'fill-level-3', 'fill-level-4']
 
 const REFRESH = 2 * 60 * 1000
 // The same sizes as on GitHub.
@@ -67,7 +70,14 @@ export default function Contributions() {
   const tiles = useMemo(() => {
     const levels = new Map(calendar?.days.map(([date, level]) => [date, level]))
     return dates.map((date, i) => (
-      <rect key={date} {...spot(before + i)} width={TILE} height={TILE} rx="2" data-level={levels.get(date) ?? 0} />
+      <rect
+        key={date}
+        className={LEVELS[levels.get(date) ?? 0]}
+        {...spot(before + i)}
+        width={TILE}
+        height={TILE}
+        rx="2"
+      />
     ))
   }, [calendar, dates, before])
 
@@ -97,30 +107,40 @@ export default function Contributions() {
 
   return (
     <section id="contributions" hidden={!calendar}>
-      <h2>GitHub Contributions</h2>
+      <Heading>GitHub Contributions</Heading>
       {calendar && (
         <>
-          <div className="calendar">
-            <p className="calendar-note">
+          <div className="enter-up">
+            <p className="mb-4.5 text-soft max-sm:text-small">
               {day
                 ? `${plural(day[2])} on ${label(day[0], { month: 'long', day: 'numeric', year: 'numeric' })}`
                 : 'Each square is one day.'}
             </p>
-            <div className="calendar-scroll" ref={scroller}>
-              <div className="calendar-grid">
-                <div className="months" aria-hidden="true">
+            {/* With room beside the page, the day names hang outside it, and the calendar has the full width. */}
+            <div
+              className="overflow-x-auto [scrollbar-width:none] wide:overflow-visible [&::-webkit-scrollbar]:hidden"
+              ref={scroller}
+            >
+              <div className="grid min-w-167.5 grid-cols-[34px_minmax(0,1fr)] text-[0.8125rem] leading-none text-soft wide:relative wide:grid-cols-1">
+                <div className="relative col-start-2 h-6 wide:col-start-1" aria-hidden="true">
                   {months.map(({ name, left }) => (
-                    <span key={name} style={{ left: `${(left / width) * 100}%` }}>
+                    <span key={name} className="absolute" style={{ left: `${(left / width) * 100}%` }}>
                       {name}
                     </span>
                   ))}
                 </div>
-                <div className="weekdays" aria-hidden="true">
+                <div
+                  className="grid grid-rows-7 items-center wide:absolute wide:top-6 wide:right-[calc(100%+12px)] wide:bottom-0"
+                  aria-hidden="true"
+                >
                   {['', 'Mon', '', 'Wed', '', 'Fri', ''].map((name, i) => (
-                    <span key={i}>{name}</span>
+                    <span key={i} className="leading-0">
+                      {name}
+                    </span>
                   ))}
                 </div>
                 <svg
+                  className="w-full overflow-visible"
                   viewBox={`0 0 ${width} ${height}`}
                   role="img"
                   aria-label={`${plural(calendar.total)} on GitHub in ${year}`}
@@ -131,39 +151,43 @@ export default function Contributions() {
                 >
                   {tiles}
                   {day && (
-                    <rect className="ring" {...spot(before + dates.indexOf(day[0]))} width={TILE} height={TILE} rx="2" />
+                    <rect
+                      className="fill-none stroke-ink"
+                      {...spot(before + dates.indexOf(day[0]))}
+                      width={TILE}
+                      height={TILE}
+                      rx="2"
+                    />
                   )}
                 </svg>
               </div>
             </div>
-            <div className="legend" aria-hidden="true">
+            <div
+              className="mt-3 flex items-center justify-end gap-1.5 text-[0.8125rem] leading-none text-soft"
+              aria-hidden="true"
+            >
               Less
-              <svg viewBox={`0 0 ${5 * STEP - 3} ${TILE}`}>
-                {[0, 1, 2, 3, 4].map((level) => (
-                  <rect key={level} x={level * STEP} width={TILE} height={TILE} rx="2" data-level={level} />
+              <svg className="w-18.5" viewBox={`0 0 ${5 * STEP - 3} ${TILE}`}>
+                {LEVELS.map((level, i) => (
+                  <rect key={level} className={level} x={i * STEP} width={TILE} height={TILE} rx="2" />
                 ))}
               </svg>
               More
             </div>
           </div>
-          <ul className="facts">
-            <li>
-              <span className="title">{plural(calendar.total)}</span>
-              <span className="soft">In {year}</span>
-            </li>
-            {busiest && latest && (
-              <>
-                <li>
-                  <span className="title">{long(busiest[0])}</span>
-                  <span className="soft">Busiest day, {busiest[2]}</span>
-                </li>
-                <li>
-                  <span className="title">{long(latest[0])}</span>
-                  <span className="soft">Latest activity</span>
-                </li>
-              </>
-            )}
-          </ul>
+          {/* The line above the contact section closes this list. */}
+          <Facts
+            open
+            items={[
+              { title: plural(calendar.total), note: `In ${year}` },
+              ...(busiest && latest
+                ? [
+                    { title: long(busiest[0]), note: `Busiest day, ${busiest[2]}` },
+                    { title: long(latest[0]), note: 'Latest activity' },
+                  ]
+                : []),
+            ]}
+          />
         </>
       )}
     </section>

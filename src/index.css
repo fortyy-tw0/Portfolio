@@ -1,23 +1,134 @@
-/* One type scale: 14px for labels, 16px for text, 22px for headings, and the name above all. */
-:root {
-  --small: 0.875rem;
-  --body: 1rem;
-  --heading: 1.375rem;
-  --display: clamp(2.625rem, 6.2vw, 4.625rem);
+/* The look of the site is written with Tailwind classes in the components.
+   This file holds what they share: the theme, the variants and a few effects. */
+@import 'tailwindcss';
 
-  --bg: #000000;
-  --ink: #f5f5f3;
-  --soft: #a3a3a0;
-  --line: #2b2b2a;
-  --dust: #2c2c2f;
-  --glass: rgb(20 20 22 / 0.56);
-  --glass-side: rgb(18 18 20 / 0.55);
-  --glass-panel: rgb(20 20 22 / 0.66);
-  --soft-on-glass: #dcdcda;
-  --glow: rgb(255 255 255 / 0.13);
+@theme {
+  /* One step is always 4px: p-4 is 16px. */
+  --spacing: 4px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 561px;
+  --breakpoint-md: 761px;
+  --breakpoint-wide: 1240px;
+
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  /* One type scale: 14px for labels, 16px for text, 22px for headings, and the name above all. */
+  --text-*: initial;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-heading: 1.375rem;
+  --text-display: clamp(2.625rem, 6.2vw, 4.625rem);
+
+  /* The colors of dark mode. Light mode changes them below. */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-page: #000000;
+  --color-ink: #f5f5f3;
+  --color-soft: #a3a3a0;
+  --color-line: #2b2b2a;
+  --color-dust: #2c2c2f;
+  --color-glow: rgb(255 255 255 / 0.13);
+  --color-glass: rgb(20 20 22 / 0.56);
+  --color-glass-side: rgb(18 18 20 / 0.55);
+  --color-glass-panel: rgb(20 20 22 / 0.66);
+  --color-glass-line: rgb(255 255 255 / 0.18);
+  --color-glass-button: rgb(255 255 255 / 0.05);
+  --color-soft-on-glass: #dcdcda;
+
+  /* The GitHub calendar. Busier days are closer to the text color. */
+  --color-level-0: color-mix(in srgb, var(--color-ink) 10%, var(--color-page));
+  --color-level-1: color-mix(in srgb, var(--color-ink) 32%, var(--color-page));
+  --color-level-2: color-mix(in srgb, var(--color-ink) 54%, var(--color-page));
+  --color-level-3: color-mix(in srgb, var(--color-ink) 77%, var(--color-page));
+  --color-level-4: var(--color-ink);
+
+  /* Only for the Christmas decorations. */
+  --color-red: #c41e2e;
+  --color-green: #1f8a4c;
+  --color-gold: #f0b429;
+  --color-wire: #6f6f6d;
+
+  --default-transition-duration: 0.25s;
+  --default-transition-timing-function: ease;
+
+  --animate-rise: rise 0.6s steps(8) backwards;
+  --animate-twinkle: twinkle 2.4s steps(2, jump-none) infinite;
+  --animate-blink: blink 2.1s steps(2, jump-none) infinite;
+  --animate-swing: swing 4s ease-in-out infinite alternate;
+  --animate-wave: wave 0.9s ease-in-out infinite;
+  --animate-lose: lose 0.36s steps(1, end);
+
+  @keyframes rise {
+    from {
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    55% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    60% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes swing {
+    from {
+      rotate: -5deg;
+    }
+
+    to {
+      rotate: 5deg;
+    }
+  }
+
+  @keyframes wave {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+
+    20%,
+    60% {
+      rotate: 22deg;
+    }
+
+    40%,
+    80% {
+      rotate: -12deg;
+    }
+  }
+
+  @keyframes lose {
+    0%,
+    50% {
+      background: var(--color-ink);
+    }
+
+    25%,
+    75% {
+      background: var(--color-line);
+    }
+  }
+}
+
+:root {
   --shine: 0.13;
-  --glass-line: rgb(255 255 255 / 0.18);
-  --glass-button: rgb(255 255 255 / 0.05);
   --glass-rim: linear-gradient(
     135deg,
     rgb(255 255 255 / 0.7),
@@ -32,19 +143,19 @@
 }
 
 :root[data-theme='light'] {
-  --bg: #ffffff;
-  --ink: #131313;
-  --soft: #5c5c5a;
-  --line: #dededc;
-  --dust: #dcdce0;
-  --glass: rgb(255 255 255 / 0.58);
-  --glass-side: rgb(255 255 255 / 0.5);
-  --glass-panel: rgb(255 255 255 / 0.66);
-  --soft-on-glass: #3a3a39;
-  --glow: rgb(0 0 0 / 0.13);
+  --color-page: #ffffff;
+  --color-ink: #131313;
+  --color-soft: #5c5c5a;
+  --color-line: #dededc;
+  --color-dust: #dcdce0;
+  --color-glow: rgb(0 0 0 / 0.13);
+  --color-glass: rgb(255 255 255 / 0.58);
+  --color-glass-side: rgb(255 255 255 / 0.5);
+  --color-glass-panel: rgb(255 255 255 / 0.66);
+  --color-glass-line: rgb(0 0 0 / 0.16);
+  --color-glass-button: rgb(255 255 255 / 0.4);
+  --color-soft-on-glass: #3a3a39;
   --shine: 0.75;
-  --glass-line: rgb(0 0 0 / 0.16);
-  --glass-button: rgb(255 255 255 / 0.4);
   --glass-rim: linear-gradient(
     135deg,
     rgb(0 0 0 / 0.1),
@@ -58,1630 +169,53 @@
   color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-padding-top: 120px;
-  background: var(--bg);
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
-  font-size: var(--body);
-  line-height: 1.6;
-}
-
-/* The color of the ground, stuck to the bottom of the screen behind the page. It
-   shows when a phone lets the visitor pull past the end of the page. */
-body::after {
-  content: '';
-  position: fixed;
-  z-index: -1;
-  inset: 50% 0 0;
-  background: var(--dust);
-}
-
-/* Keeps the tilted project cards from widening the page. */
-#root {
-  overflow-x: clip;
-}
-
-h1,
-h2,
-h3,
-p,
-ul {
-  margin: 0;
-  padding: 0;
-  font-weight: 400;
-}
-
-ul {
-  list-style: none;
-}
-
-h1,
-h2,
-.title {
-  font-weight: 500;
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 4px;
-}
-
-main > section:focus {
-  outline: none;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.soft {
-  color: var(--soft);
-}
-
-/* Its own layer, so the snow stays above the background of the page. */
-.page {
-  isolation: isolate;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 32px;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 72px;
-  background: var(--bg);
-}
-
-/* Pixel fades. The masks in assets/fade match the pixels in the portrait. */
-header::before,
-header::after,
-.ground {
-  content: '';
-  pointer-events: none;
-}
-
-/* Covers the full width, so nothing shows beside the menu while scrolling. */
-header::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 50%;
-  width: 100vw;
-  translate: -50%;
-  background: var(--bg);
-}
-
-/* The page breaks into pixels as it slides under the menu. */
-header::after {
-  position: absolute;
-  z-index: -1;
-  top: 100%;
-  left: 50%;
-  width: 100vw;
-  height: 30px;
-  translate: -50%;
-  background: var(--bg);
-  mask: url('./assets/fade/down.svg') repeat-x 50% 0;
-}
-
-.ground {
-  position: relative;
-  left: 50%;
-  width: 100vw;
-  height: 160px;
-  margin-top: 24px;
-  translate: -50%;
-  background: var(--dust);
-  mask: url('./assets/fade/up.svg') repeat-x 50% 100%;
-}
-
-nav {
-  display: flex;
-  gap: 32px;
-  font-size: 1.0625rem;
-}
-
-/* Plain text that can be pressed. */
-nav button,
-.more {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-nav button {
-  position: relative;
-  padding: 10px 0;
-  color: var(--soft);
-}
-
-nav button[aria-current] {
-  color: var(--ink);
-}
-
-nav button::after {
-  content: '';
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--ink);
-  translate: -50%;
-  scale: 0;
-  transition: scale 0.25s;
-}
-
-nav button[aria-current]::after {
-  scale: 1;
-}
-
-nav button:hover {
-  color: var(--ink);
-}
-
-/* Stays in the bottom right corner while the page scrolls. */
-.theme {
-  position: fixed;
-  z-index: 5;
-  right: 16px;
-  bottom: 16px;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: none;
-  color: var(--soft);
-  cursor: pointer;
-}
-
-/* Makes the small button easier to tap. */
-.theme::before {
-  content: '';
-  position: absolute;
-  inset: -6px;
-}
-
-.theme:hover {
-  color: var(--ink);
-}
-
-.theme svg {
-  overflow: hidden;
-}
-
-.theme-icon {
-  fill: currentColor;
-  animation: rise 0.6s steps(8) backwards;
-}
-
-.theme-rays,
-.theme-stars {
-  animation: twinkle 2.4s steps(2, jump-none) infinite;
-}
-
-.theme:active svg {
-  translate: 0 2px;
-}
-
-@keyframes rise {
-  from {
-    transform: translateY(10px);
-  }
-}
-
-@keyframes twinkle {
-  0%,
-  55% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.45;
-  }
-}
-
-.wave {
-  position: fixed;
-  inset: 0 auto auto 0;
-  z-index: 10;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-icon,
-  .theme-rays,
-  .theme-stars {
-    animation: none;
-  }
-}
-
-main {
-  display: flex;
-  flex-direction: column;
-  gap: 72px;
-  padding-top: 40px;
-}
-
-.rows.experience li {
-  grid-template-columns: 72px minmax(0, 1fr) auto;
-}
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: 32px;
-}
-
-/* Room above the portrait, and for its hat in December. */
-@media (min-width: 761px) {
-  .hero {
-    padding-top: 48px;
-  }
-
-  [data-season='christmas'] .hero {
-    padding-top: 92px;
-  }
-}
-
-h1 {
-  font-size: var(--display);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-}
-
-.lead {
-  margin-top: 24px;
-  color: var(--soft);
-}
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 32px;
-  font-weight: 500;
-}
-
-.more span {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
-  transition: translate 0.25s;
-}
-
-.more:hover span {
-  translate: 0 4px;
-}
-
-.intro .links {
-  margin-top: 28px;
-}
-
-/* The line sets the contact section apart from the rest. */
-#contact {
-  position: relative;
-  padding-top: 56px;
-  border-top: 1px solid var(--line);
-}
-
-.reach {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-/* The buttons at the end. The game's button is first on the left, so the
-   other one keeps its place while this one is hidden. */
-.ends {
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 32px;
-}
-
-.more.play {
-  visibility: hidden;
-  min-height: 48px;
-  -webkit-tap-highlight-color: transparent;
-  margin-top: 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  opacity: 0;
-}
-
-.more.play[data-ready] {
-  visibility: visible;
-  opacity: 1;
-}
-
-.more.play[data-quiet] {
-  outline: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .more.play {
-    translate: 0 16px;
-    transition:
-      opacity 0.4s,
-      translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-      visibility 0.4s;
-  }
-
-  .more.play[data-ready] {
-    translate: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .ends {
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
-  }
-}
-
-/* The minigame. */
-.game {
-  width: min(810px, 100vw - 48px);
-  max-width: none;
-  height: min(620px, 100dvh - 32px);
-  max-height: none;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  background: none;
-  color: var(--ink);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.game[open] {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-}
-
-.game::backdrop {
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-}
-
-.game-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.game-top p {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.game-top strong {
-  font-size: var(--heading);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.game-close {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-/* As tall as the game at most, so the score sits right above it. */
-.game-field {
-  position: relative;
-  flex: 0 1 540px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  min-height: 0;
-  outline: none;
-  cursor: pointer;
-}
-
-.game canvas {
-  flex: none;
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
-  image-rendering: pixelated;
-}
-
-.game-note {
-  position: absolute;
-  top: 28px;
-  width: max-content;
-  max-width: calc(100% - 12px);
-  padding: 14px 18px 16px;
-  border-radius: 20px;
-  background: radial-gradient(260px circle at 18% 0%, rgb(255 255 255 / var(--shine)), transparent), var(--glass-panel);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(7px);
-  text-align: center;
-  pointer-events: none;
-}
-
-.game-note[data-bends] {
-  backdrop-filter: blur(5px) url('#bend-panel');
-}
-
-/* The bright scenery shines through, so the quiet text is stronger here. */
-.game-note .soft,
-.game-note .board li:not([data-you]) {
-  color: var(--soft-on-glass);
-}
-
-.game-note[data-stage='over'] {
-  top: var(--middle);
-  padding-block: 18px;
-  translate: 0 -50%;
-}
-
-.game-note h2 {
-  margin-bottom: 0;
-}
-
-.game-note :is(form, button) {
-  pointer-events: auto;
-}
-
-.game-note p > button {
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-.game-note form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  width: 230px;
-  cursor: auto;
-}
-
-.game-note form div {
-  display: flex;
-  gap: 8px;
-}
-
-.game-note input,
-.game-note form button {
-  min-height: 44px;
-  border: 1px solid var(--glass-line);
-  border-radius: 10px;
-  background: var(--glass-button);
-  color: inherit;
-  font: inherit;
-}
-
-.game-note input {
-  flex: 1;
-  min-width: 0;
-  padding: 0 12px;
-  user-select: text;
-  -webkit-user-select: text;
-}
-
-.game-note input:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -1px;
-}
-
-.game-note form button {
-  padding: 0 16px;
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.game-note .board {
-  display: block;
-  width: 230px;
-  margin: 8px auto;
-  padding: 6px 0;
-  border-block: 1px solid var(--glass-line);
-  list-style: none;
-}
-
-.game-note .board li {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  gap: 4px;
-  color: var(--soft);
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-.game-note .board li[data-you] {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.board span:nth-child(2) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* On a phone held sideways, the board keeps the first three places and the player's own. */
-@media (max-height: 520px) {
-  .game-note[data-stage='over'] {
-    padding-block: 8px;
-  }
-
-  .game-note .board {
-    margin-block: 4px;
-    padding-block: 2px;
-  }
-
-  .game-note .board li:nth-child(n + 4):not([data-you]) {
-    display: none;
-  }
-}
-
-/* On a phone the game takes the whole screen. The score sits on the land at the top.
-   rabbitGame.ts checks for the same sizes. */
-@media (max-width: 760px), (max-height: 520px) and (pointer: coarse) {
-  .game {
-    width: 100%;
-    height: 100dvh;
-    margin: 0;
-  }
-
-  .game[open] {
-    display: block;
-  }
-
-  .game::backdrop {
-    background: var(--bg);
-  }
-
-  .game-top {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 1;
-    padding: 4px 16px;
-    color: #fff;
-    pointer-events: none;
-  }
-
-  .game-top .soft {
-    color: inherit;
-  }
-
-  .game-close {
-    border-color: rgb(255 255 255 / 0.6);
-    pointer-events: auto;
-  }
-
-  .game-field {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .game canvas {
-    outline: none;
-  }
-
-  .game-note {
-    top: 84px;
-  }
-}
-
-.game-note ul {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 6px;
-}
-
-.game-note li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* A way to reach me: the email or a profile. */
-.way {
-  display: block;
-  width: fit-content;
-  margin-top: 10px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-/* The page of one project. */
-.project {
-  padding-top: 56px;
-}
-
-.project img {
-  display: block;
-  margin-bottom: 24px;
-  border-radius: 17px;
-}
-
-.project .tag {
-  width: fit-content;
-  margin-top: 24px;
-}
-
-.project .about p {
-  text-wrap: pretty;
-}
-
-.project .about {
-  max-width: 44em;
-  margin-bottom: 0;
-}
-
-.back {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  margin-bottom: 40px;
-  padding: 8px 0;
-  color: var(--soft);
-  text-decoration: none;
-}
-
-.back:hover {
-  color: var(--ink);
-}
-
-.back span {
-  display: grid;
-  rotate: 90deg;
-}
-
-.project .more {
-  display: flex;
-  width: fit-content;
-  margin-inline: 0;
-  text-decoration: none;
-}
-
-.more.out:hover span {
-  translate: 2px -2px;
-}
-
-.site-note {
-  margin-top: 16px;
-}
-
-/* The logos of the other projects, below a line. It replaces the last line of the list above. */
-.others {
-  padding-top: 56px;
-  border-top: 1px solid var(--line);
-}
-
-section:has(+ .others) .rows {
-  border-bottom: 0;
-}
-
-.others ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin-top: 20px;
-}
-
-.others a {
-  position: relative;
-  display: block;
-  padding-bottom: 32px;
-  text-decoration: none;
-}
-
-.others :is(img, .initial) {
-  width: 72px;
-  height: 72px;
-  margin: 0;
-  transition: translate 0.25s;
-}
-
-/* The name shows while the cursor or the keyboard is on the logo. */
-.others strong {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  translate: -50%;
-  font-size: var(--small);
-  font-weight: 500;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-.others a:is(:hover, :focus-visible) {
-  strong {
-    opacity: 1;
-  }
-
-  img,
-  .initial {
-    translate: 0 -4px;
-  }
-}
-
-/* A touch screen has no cursor, so the names always show there. */
-@media (hover: none) {
-  .others strong {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .others :is(img, .initial, strong) {
-    transition: none;
-  }
-}
+/* Also on touch screens, where a tap counts as a hover. The hand and the logos use it. */
+@custom-variant hover (&:hover);
 
-.more.up {
-  margin-top: 0;
-}
-
-.up svg {
-  rotate: 180deg;
-}
-
-.more.up:hover span {
-  translate: 0 -4px;
-}
-
-.portrait {
-  position: relative;
-  justify-self: center;
-  width: 100%;
-  max-width: 520px;
-}
-
-.portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* The part of the portrait that can be poked. */
-.face {
-  position: absolute;
-  top: 4%;
-  left: 23%;
-  width: 53%;
-  height: 65%;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* While the portrait is in pieces, the canvas stands in for the pictures. */
-.pixels {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  display: none;
-  width: 100%;
-  height: auto;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-
-.portrait:is([data-life='away'], [data-life='back']) {
-  img {
-    visibility: hidden;
-  }
-
-  .pixels {
-    display: block;
-  }
-}
-
-.portrait:not([data-life='alive']) .face {
-  cursor: default;
-}
-
-/* The health bar, drawn with square corners like the pixels around it. */
-.health {
-  position: absolute;
-  bottom: 5%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: min(190px, 56%);
-  padding: 7px 9px;
-  border: 2px solid var(--ink);
-  background: var(--bg);
-  color: var(--ink);
-  translate: -50%;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-/* Reaching the face with the keyboard shows the bar, in place of an oval focus ring. */
-.health[data-shown],
-.portrait:has(.face:focus-visible) .health {
-  visibility: visible;
-}
-
-.face:focus-visible {
-  outline: none;
-}
-
-.health svg {
-  flex: none;
-  width: 18px;
-  height: 16px;
-}
-
-.blocks {
-  flex: 1;
-  display: flex;
-  gap: 3px;
-}
-
-.blocks span {
-  flex: 1;
-  height: 12px;
-  background: var(--line);
-}
-
-.blocks span[data-full] {
-  background: var(--ink);
-}
-
-/* The block that was just lost flashes before it goes dark. */
-@media (prefers-reduced-motion: no-preference) {
-  .health[data-shown] span:not([data-full]) {
-    animation: lose 0.36s steps(1, end);
-  }
-}
-
-@keyframes lose {
-  0%,
-  50% {
-    background: var(--ink);
-  }
-
-  25%,
-  75% {
-    background: var(--line);
-  }
-}
-
-/* The hat picture is as wide as the portrait, with extra room above the head. */
-.portrait .hat {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-}
-
-.links a {
-  padding: 9px 0;
-  color: var(--ink);
-}
-
-:is(.links, .way) svg {
-  width: 1em;
-  height: 1em;
-  margin-left: 3px;
-  vertical-align: -2px;
-  transition: translate 0.25s;
-}
-
-:is(.links a, .way):hover svg {
-  translate: 2px -2px;
-}
-
-.hero .links {
-  margin-top: 16px;
-}
-
-/* Keeps the three links on one line on the smallest phones. */
-@media (max-width: 360px) {
-  .links {
-    column-gap: 10px;
-  }
-}
-
-.about {
-  display: grid;
-  gap: 14px;
-  margin-bottom: 32px;
-}
-
-/* The hand waves while the cursor is on it, or after a tap. */
-.hand,
-.hand span {
-  display: inline-block;
-}
-
-.hand span {
-  transform-origin: 70% 75%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hand:hover span {
-    animation: wave 0.9s ease-in-out infinite;
-  }
-}
-
-@keyframes wave {
-  0%,
-  100% {
-    rotate: 0deg;
-  }
-
-  20%,
-  60% {
-    rotate: 22deg;
-  }
-
-  40%,
-  80% {
-    rotate: -12deg;
-  }
-}
-
-/* On wide screens the lines end where the table below ends. */
-@media (min-width: 761px) {
-  .about {
-    text-align: justify;
-  }
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-}
-
-.facts li {
-  display: flex;
-  flex-direction: column;
-  padding: 18px 20px 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.facts li + li {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
-}
-
-.title {
-  font-size: var(--body);
-  line-height: 1.35;
-}
-
-h2 {
-  margin-bottom: 14px;
-  font-size: var(--heading);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.fan {
-  position: relative;
-  left: 50%;
-  width: min(1000px, 100vw - 48px);
-  translate: -50%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 36px 0 44px;
-  touch-action: pan-y;
-}
-
-.fan > ul {
-  flex: none;
-  width: 400px;
-  display: grid;
-}
-
-/* A soft light behind the cards, so the glass has something to show. */
-.fan::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -30px 0;
-  background:
-    radial-gradient(closest-side, var(--glow), transparent) 14% 20% / 46% 80% no-repeat,
-    radial-gradient(closest-side, var(--glow), transparent) 88% 90% / 48% 84% no-repeat;
-  pointer-events: none;
-}
-
-.circle {
-  position: relative;
-  z-index: 4;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--bg);
-  color: inherit;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    scale 0.2s;
-}
-
-.circle:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.circle:active {
-  scale: 0.92;
-}
-
-.card {
-  grid-area: 1 / 1;
-  position: relative;
-  isolation: isolate;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  border: 0;
-  border-radius: 20px;
-  background: var(--glass-side);
-  box-shadow: var(--glass-shadow);
-  transition:
-    transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1),
-    opacity 0.4s;
-}
-
-/* The rim of the glass: brightest where the light comes in and where it leaves. */
-.card::after,
-.game-note::after,
-.track li::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid transparent;
-  border-radius: inherit;
-  background: var(--glass-rim) border-box;
-  mask:
-    linear-gradient(#000 0 0) padding-box exclude,
-    linear-gradient(#000 0 0) border-box;
-  pointer-events: none;
-}
-
-.card > * {
-  transition: opacity 0.4s;
-}
-
-.card:not([data-place='front']) {
-  cursor: pointer;
-}
-
-.card:not([data-place='front']) > * {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.card[data-place='front'] {
-  z-index: 3;
-  background:
-    radial-gradient(
-      260px circle at var(--light-x, 18%) var(--light-y, 0%),
-      rgb(255 255 255 / var(--shine)),
-      transparent
-    ),
-    var(--glass);
-  backdrop-filter: blur(7px);
-}
-
-[data-bends] > .card[data-place='front'] {
-  backdrop-filter: blur(5px) url('#bend');
-}
-
-.card[data-place='left'] {
-  z-index: 2;
-  transform: translate(-46%, 14px) rotate(-14deg) scale(0.92);
-}
-
-.card[data-place='right'] {
-  z-index: 2;
-  transform: translate(46%, 14px) rotate(14deg) scale(0.92);
-}
-
-.card[data-place='behind'] {
-  z-index: 1;
-  opacity: 0;
-  transform: scale(0.8);
-  backdrop-filter: none;
-}
-
-.tag {
-  align-self: flex-start;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: var(--small);
-}
-
-.languages {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 8px 16px;
-}
-
-.languages li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--small);
-}
-
-.heading {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.summary {
-  max-width: 19em;
-  color: var(--soft);
-  text-wrap: balance;
-}
-
-.heading img,
-.initial {
-  flex: none;
-  width: 60px;
-  height: 60px;
-  border-radius: 14px;
-}
-
-.initial {
-  display: grid;
-  place-items: center;
-  background: #3f3f3f;
-  color: #fff;
-  font-size: var(--heading);
-  font-weight: 500;
-}
-
-.action {
-  display: grid;
-  place-items: center;
-  min-height: 48px;
-  margin-top: auto;
-  border: 1px solid var(--glass-line);
-  background: var(--glass-button);
-  border-radius: 10px;
-  text-decoration: none;
-}
-
-.action:hover {
-  border-color: var(--ink);
-}
-
-/* Solid cards for browsers without the effect and for visitors who ask for less of it. */
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .card.card,
-  .game-note.game-note,
-  .track li {
-    background: var(--bg);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .card.card,
-  .game-note.game-note,
-  .track li {
-    background: var(--bg);
-    backdrop-filter: none;
-  }
-}
-
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .card > *,
-  .circle {
-    transition: none;
-  }
-}
-
-.rows {
-  border-bottom: 1px solid var(--line);
-}
-
-.rows li {
-  display: grid;
-  grid-template-columns: 236px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0 24px;
-  padding: 11px 0;
-  min-height: 66px;
-  align-content: center;
-  border-top: 1px solid var(--line);
-}
-
-/* One row of tools, each in its own glass bar, that glides from edge to edge of the screen. */
-.stack {
-  margin: -12px 0;
-  padding: 12px 0 24px;
-  overflow: hidden;
-  background:
-    radial-gradient(closest-side, var(--glow), transparent) 20% 0 / 44% 100% no-repeat,
-    radial-gradient(closest-side, var(--glow), transparent) 84% 0 / 44% 100% no-repeat;
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.stack:active {
-  cursor: grabbing;
-}
-
-.stack:focus-visible {
-  outline-offset: -2px;
-}
-
-.track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-.track ul {
-  display: flex;
-}
-
-.track li {
-  position: relative;
-  margin-right: 10px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background:
-    radial-gradient(90px circle at 18% 0%, rgb(255 255 255 / var(--shine)), transparent), var(--glass-side);
-  box-shadow:
-    inset 1px 1px 10px rgb(255 255 255 / 0.1),
-    0 6px 14px rgb(0 0 0 / 0.1);
-  white-space: nowrap;
-}
-
-/* The GitHub calendar: laid out like GitHub's own, in black, white
-   and gray. Busier days are closer to the text color. */
-.calendar-note {
-  margin-bottom: 18px;
-  color: var(--soft);
-}
-
-.calendar-scroll {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.calendar-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  min-width: 670px;
-  color: var(--soft);
-  font-size: 0.8125rem;
-  line-height: 1;
-}
-
-.months {
-  grid-column: 2;
-  position: relative;
-  height: 24px;
-}
-
-.months span {
-  position: absolute;
-}
-
-.weekdays {
-  display: grid;
-  grid-template-rows: repeat(7, minmax(0, 1fr));
-  align-items: center;
-}
-
-.weekdays span {
-  line-height: 0;
-}
-
-.calendar svg {
-  display: block;
-  width: 100%;
-}
-
-.calendar {
-  --level-0: color-mix(in srgb, var(--ink) 10%, var(--bg));
-  --level-1: color-mix(in srgb, var(--ink) 32%, var(--bg));
-  --level-2: color-mix(in srgb, var(--ink) 54%, var(--bg));
-  --level-3: color-mix(in srgb, var(--ink) 77%, var(--bg));
-  --level-4: var(--ink);
-}
-
-.calendar rect {
-  fill: var(--level-0);
-}
+@custom-variant light (:root[data-theme='light'] &);
 
-.calendar [data-level='1'] {
-  fill: var(--level-1);
-}
-
-.calendar [data-level='2'] {
-  fill: var(--level-2);
-}
-
-.calendar [data-level='3'] {
-  fill: var(--level-3);
-}
-
-.calendar [data-level='4'] {
-  fill: var(--level-4);
-}
-
-/* Marks the day under the cursor. */
-.calendar .ring {
-  fill: none;
-  stroke: var(--ink);
-}
-
-.calendar-grid svg {
-  overflow: visible;
-}
-
-.legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-top: 12px;
-  color: var(--soft);
-  font-size: 0.8125rem;
-  line-height: 1;
-}
-
-.legend svg {
-  width: 74px;
-}
+/* App.tsx sets data-season only on the days listed in content.ts. */
+@custom-variant christmas (:root[data-season='christmas'] &);
 
-/* With room beside the page, the day names hang outside it. The calendar then
-   has the full width. */
-@media (min-width: 1240px) {
-  .calendar-grid {
-    position: relative;
-    grid-template-columns: minmax(0, 1fr);
+/* A section that is not in view yet. App.tsx sets data-shown while it is. */
+@custom-variant unseen {
+  @media (prefers-reduced-motion: no-preference) {
+    section:not([data-shown]) & {
+      @slot;
+    }
   }
-
-  .months {
-    grid-column: 1;
-  }
-
-  .calendar-scroll {
-    overflow: visible;
-  }
-
-  .weekdays {
-    position: absolute;
-    top: 24px;
-    bottom: 0;
-    right: calc(100% + 12px);
-  }
-}
-
-#contributions .facts {
-  margin-top: 24px;
 }
 
-/* The line above the contact section closes this one. */
-#contributions .facts li:last-child {
-  border-bottom: 0;
-}
-
-@media (min-width: 561px) {
-  #contributions .facts li {
-    border-bottom: 0;
+/* A phone, upright or held sideways. rabbitGame.ts checks for the same sizes. */
+@custom-variant phone {
+  @media (max-width: 760px), (max-height: 520px) and (pointer: coarse) {
+    @slot;
   }
 }
 
-@media (max-width: 760px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
+@custom-variant short (@media (max-height: 520px));
 
-  .portrait {
-    order: -1;
-    max-width: 400px;
-    width: 88%;
+/* Browsers without see-through glass, and visitors who ask for less of it. */
+@custom-variant solid {
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    @slot;
   }
 
-  .intro .links {
-    margin-top: 28px;
+  @media (prefers-reduced-transparency: reduce) {
+    @slot;
   }
 }
-
-@media (max-width: 560px) {
-  /* Shrinks with the screen, less the 24px on each side, so the full name fits on one line. */
-  .intro h1 {
-    font-size: min(var(--display), calc((100vw - 48px) / 9.05));
-  }
-
-  .calendar-note {
-    font-size: var(--small);
-  }
-
-  .fan {
-    width: calc(100vw - 24px);
-    padding: 24px 0 32px;
-  }
-
-  .fan > ul {
-    width: calc(100% - 104px);
-  }
-
-  .circle {
-    width: 44px;
-    height: 44px;
-  }
-
-  .card {
-    padding: 20px;
-    gap: 16px;
-  }
-
-  .heading img,
-  .initial {
-    width: 48px;
-    height: 48px;
-    border-radius: 11px;
-  }
-
-  .page {
-    padding: 0 24px;
-  }
-
-  nav {
-    gap: 12px;
-    font-size: 0.9375rem;
-  }
-
-  main {
-    gap: 56px;
-    padding-top: 16px;
-  }
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+@layer base {
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
-
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .facts li {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 0;
-  }
-
-  .facts li + li {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .rows li {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .rows.experience li {
-    grid-template-columns: 56px minmax(0, 1fr);
-  }
-
-  .rows.experience p {
-    grid-area: 2 / 2;
-  }
-
-  .rows:not(.experience) .soft {
-    grid-area: 2 / 1 / 3 / 3;
-  }
 }
-
-/* Section entrances. App.tsx sets data-shown while a section is in view. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
 
-  .intro > *,
-  .portrait,
-  main h2,
-  .about p,
-  .calendar,
-  .facts li,
-  .rows li,
-  .stack,
-  .reach > *,
-  .circle {
+/* The entrance of a section. --step sets how long an element waits for its turn. */
+@utility enter {
+  @media (prefers-reduced-motion: no-preference) {
     transition:
       opacity 0.7s calc(var(--step, 0) * 80ms),
       translate 0.8s calc(var(--step, 0) * 80ms) cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -1689,254 +223,33 @@ h2 {
       background 0.2s,
       color 0.2s;
   }
+}
 
-  .intro > :nth-child(2),
-  .about p,
-  .facts li:nth-child(1),
-  .rows li:nth-child(1) {
-    --step: 1;
-  }
+@utility enter-up {
+  @apply enter unseen:translate-y-9 unseen:opacity-0;
+}
 
-  .intro > :nth-child(3),
-  .portrait,
-  .facts li:nth-child(2),
-  .rows li:nth-child(2) {
-    --step: 2;
-  }
-
-  .intro > :nth-child(4),
-  .facts li:nth-child(3),
-  .rows li:nth-child(3) {
-    --step: 3;
-  }
-
-  .intro > :nth-child(n + 5) {
-    --step: 4;
-  }
-
-  section:not([data-shown]) :is(h2, .about p, .calendar, .facts li, .rows li, .stack, .reach > *),
-  section:not([data-shown]) .intro > * {
-    opacity: 0;
-    translate: 0 36px;
-  }
-
-  section:not([data-shown]) .portrait {
-    opacity: 0;
-    translate: 48px 0;
-  }
-
-  /* The project cards start as one pile and fan open. */
-  section:not([data-shown]) .circle {
-    opacity: 0;
-  }
-
-  section:not([data-shown]) .card {
-    opacity: 0;
-    transform: translateY(60px) scale(0.9);
+/* The rim of the glass: brightest where the light comes in and where it leaves. */
+@utility glass-rim {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: var(--glass-rim) border-box;
+    mask:
+      linear-gradient(#000 0 0) padding-box exclude,
+      linear-gradient(#000 0 0) border-box;
+    pointer-events: none;
   }
 }
 
-/* Christmas. App.tsx sets data-season only on the days listed in content.ts. */
-[data-season='christmas'] {
-  --red: #c41e2e;
-  --green: #1f8a4c;
-  --gold: #f0b429;
+/* Pixel fades. The masks in assets/fade match the pixels in the portrait. */
+@utility fade-down {
+  mask: url('./assets/fade/down.svg') repeat-x 50% 0;
 }
 
-.red {
-  fill: var(--red);
-}
-
-.green {
-  fill: var(--green);
-}
-
-.gold {
-  fill: var(--gold);
-}
-
-.white {
-  fill: #fff;
-}
-
-.wire {
-  fill: var(--dim, #6f6f6d);
-}
-
-.lights {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: 100vw;
-  translate: -50%;
-  pointer-events: none;
-}
-
-.blink {
-  animation: blink 2.1s steps(2, jump-none) infinite;
-}
-
-@keyframes blink {
-  0%,
-  60% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.35;
-  }
-}
-
-.snow {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  color: #5a5d63;
-  pointer-events: none;
-}
-
-[data-theme='light'] .snow {
-  color: #ccd6de;
-}
-
-/* The canvas reaches past the section, so thrown snow can fly. snowPile.ts sets its size. */
-.pile {
-  --pile: #9a9da3;
-  --pile-edge: #e9eaec;
-  --ball: #c3c6cb;
-  --ledge: #5c5c5a;
-  position: absolute;
-  color: #5a5d63;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-
-[data-theme='light'] .pile {
-  --pile: #dbe3e9;
-  --pile-edge: #a9b6c1;
-  --ball: #e9eff3;
-  --ledge: #6f6f6d;
-  color: #ccd6de;
-}
-
-/* The canvas draws a thicker line in its place. The margin leaves room for a snowman. */
-#contact:has(.pile) {
-  margin-top: 56px;
-  border-top-color: transparent;
-}
-
-.pile-handles {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-/* Where the snow and the snowballs can be picked up. */
-.pile-handle,
-.ball-handle {
-  position: absolute;
-  left: 0;
-  cursor: grab;
-  touch-action: none;
-}
-
-.pile-handle {
-  top: -42px;
-  width: 100%;
-  height: 48px;
-}
-
-.ball-handle {
-  top: 0;
-  border-radius: 50%;
-}
-
-.pile-handles[data-holding],
-.pile-handles[data-holding] > * {
-  cursor: grabbing;
-}
-
-.parol {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: -8px;
-  width: 82px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.parol svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  transform-origin: 50% 0;
-  animation: swing 4s ease-in-out infinite alternate;
-}
-
-@keyframes swing {
-  from {
-    rotate: -5deg;
-  }
-
-  to {
-    rotate: 5deg;
-  }
-}
-
-.greeting {
-  margin-bottom: 14px;
-  color: var(--ink);
-  font-weight: 500;
-}
-
-@media (max-width: 760px) {
-  [data-season='christmas'] .portrait {
-    margin-top: 84px;
-  }
-
-  .parol {
-    right: 4px;
-    width: 54px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blink,
-  .parol svg {
-    animation: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .greeting {
-    text-align: center;
-  }
-
-  .more {
-    display: flex;
-    width: fit-content;
-    margin-inline: auto;
-  }
-}
-
-/* Leaves room for the parol beside the first line. */
-@media (min-width: 761px) {
-  [data-season='christmas'] :is(#about, #stack) {
-    scroll-margin-top: 48px;
-  }
-}
-
-/* Lets the page scroll far enough to center the contact section, which is 217px tall here. */
-@media (min-width: 761px) {
-  .ground {
-    margin-top: max(24px, calc((100vh - 120px - 217px) / 2 - 160px));
-  }
+@utility fade-up {
+  mask: url('./assets/fade/up.svg') repeat-x 50% 100%;
 }

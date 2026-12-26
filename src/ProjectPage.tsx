@@ -1,20 +1,12 @@
-import { Arrow, OutArrow } from './arrows'
+import { Arrow, OutArrow, Round } from './arrows'
 import { projects } from './content'
-import type { Item, Project } from './content'
+import type { Project } from './content'
+import { Heading, Rows } from './lists'
+import { initial, intro, more, name } from './looks'
 import { addressOf, follow } from './pages'
 
-function Rows({ items }: { items: Item[] }) {
-  return (
-    <ul className="rows details">
-      {items.map((item) => (
-        <li key={item.title}>
-          <h3 className="title">{item.title}</h3>
-          <p className="soft">{item.note}</p>
-        </li>
-      ))}
-    </ul>
-  )
-}
+const logo =
+  'size-18 transition-[translate] group-hover:-translate-y-1 group-focus-visible:-translate-y-1 motion-reduce:transition-none'
 
 // One project: what it is, what it does, what it is built with, and the link to it.
 export default function ProjectPage({
@@ -29,64 +21,71 @@ export default function ProjectPage({
   const others = projects.filter((other) => other !== project)
 
   return (
-    <main className="project">
+    <main className="flex flex-col gap-18 pt-14 *:outline-none max-sm:gap-14">
       <section>
-        <div className="intro">
-          <a className="back" href="/" onClick={follow(onBack)}>
-            <Arrow />
+        <div className={intro}>
+          <a className="mb-10 flex w-fit items-center gap-2 py-2 text-soft hover:text-ink" href="/" onClick={follow(onBack)}>
+            <span className="grid rotate-90">
+              <Arrow />
+            </span>
             All projects
           </a>
-          {project.logo && <img src={project.logo} alt="" width="72" height="72" />}
-          <h1>{project.name}</h1>
-          <p className="lead">{project.summary}</p>
-          <p className="tag">{project.tag}</p>
+          {project.logo && <img className="mb-6 rounded-[17px]" src={project.logo} alt="" width="72" height="72" />}
+          <h1 className={name}>{project.name}</h1>
+          <p className="mt-6 text-soft">{project.summary}</p>
+          <p className="mt-6 w-fit rounded-full bg-ink px-3 py-0.75 text-small text-page">{project.tag}</p>
           {project.site && (
-            <a className="more out" href={project.site}>
-              <span>
+            <a className={`mt-8 ${more}`} href={project.site}>
+              <Round className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <OutArrow />
-              </span>
+              </Round>
               Open site
             </a>
           )}
-          {project.siteNote && <p className="soft site-note">{project.siteNote}</p>}
+          {project.siteNote && <p className="mt-4 text-soft">{project.siteNote}</p>}
         </div>
       </section>
 
       <section>
-        <h2>About the project</h2>
-        <div className="about">
+        <Heading>About the project</Heading>
+        <div className="grid max-w-[44em] gap-3.5 md:text-justify">
           {project.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} className="enter-up text-pretty [--step:1]">{paragraph}</p>
           ))}
         </div>
       </section>
 
       {project.features && (
         <section>
-          <h2>What it does</h2>
+          <Heading>What it does</Heading>
           <Rows items={project.features} />
         </section>
       )}
 
       <section>
-        <h2>Built with</h2>
-        <Rows items={project.builtWith} />
+        <Heading>Built with</Heading>
+        {/* The line above the other projects closes this list. */}
+        <Rows open items={project.builtWith} />
       </section>
 
-      <section className="others">
-        <h2>Other Projects</h2>
-        <ul>
+      <section className="border-t border-line pt-14">
+        <Heading>Other Projects</Heading>
+        <ul className="mt-5 flex flex-wrap gap-7">
           {others.map((other) => (
             <li key={other.slug}>
-              <a href={addressOf(other)} onClick={follow(() => onOpen(other))}>
+              <a className="group relative block pb-8" href={addressOf(other)} onClick={follow(() => onOpen(other))}>
                 {other.logo ? (
-                  <img src={other.logo} alt="" width="72" height="72" />
+                  <img className={`rounded-[17px] ${logo}`} src={other.logo} alt="" width="72" height="72" />
                 ) : (
-                  <span className="initial" aria-hidden="true">
+                  <span className={`rounded-[14px] max-sm:rounded-[11px] ${initial} ${logo}`} aria-hidden="true">
                     {other.name[0]}
                   </span>
                 )}
-                <strong>{other.name}</strong>
+                {/* The name shows while the cursor or the keyboard is on the logo. A touch screen has no
+                    cursor, so it always shows there. */}
+                <strong className="absolute bottom-0 left-1/2 -translate-x-1/2 text-small font-medium whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100">
+                  {other.name}
+                </strong>
               </a>
             </li>
           ))}
