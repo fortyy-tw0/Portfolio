@@ -5,7 +5,7 @@ export type Paint = Record<string, string>
 
 // The game has its own colors, the same in dark and light mode.
 export const fur: Paint = { '#': '#5e3c22', w: '#d9b083', s: '#b98a5c' }
-export const pelletPaint: Paint = { w: '#c99a5f', s: '#8f5f35', d: '#5f3b1e' }
+export const pelletPaint: Paint = { '#': '#3b3d20', w: '#c3bd80', s: '#8f8e4d', d: '#686a36' }
 export const hayPaint: Paint = { '#': '#7d5a1b', w: '#f7d873', s: '#deb040', d: '#b98724' }
 export const carrotPaint = { edge: '#94420f', main: '#f58b2b', shade: '#db6c18', crease: '#b9540f' }
 export const land = { tip: '#bbea89', grass: '#8bcf7c', soil: '#91603a', stone: '#744a2b' }
@@ -47,7 +47,16 @@ export const earsDown: Art = [
   '...##########.',
 ]
 
-export const pellet: Art = ['.sss.', 'swwss', 'swsss', 'ssssd', '.sdd.']
+// A short stick of pressed hay. The cut end on the left is lighter.
+export const pellet: Art = [
+  '......##..',
+  '....##ss#.',
+  '..##swsss#',
+  '.#wwsssdd#',
+  '#wwwssd##.',
+  '#wwwd##...',
+  '.####.....',
+]
 
 // A bale, tied twice, with loose straws on top.
 export const hay: Art = [
