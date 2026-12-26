@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode, SubmitEvent } from 'react'
 import Bend from './Bend'
 import { canBend } from './glass'
-import { endRound, keep, read, readName, startRound } from './leaderboard'
+import { endRound, isFree, keep, NameTaken, read, readName, startRound } from './leaderboard'
 import type { Place } from './leaderboard'
 import { underlined } from './looks'
 import { isGoodName, LONGEST_NAME, tidyName } from './playerName'
@@ -81,15 +81,26 @@ const soft = 'text-soft-on-glass'
 
 const box = 'min-h-11 rounded-[10px] border border-glass-line'
 
-// Asks for a name before the first round.
-function NameForm({ name, onName }: { name: string; onName: (name: string) => void }) {
-  const [problem, setProblem] = useState('')
+const TAKEN = 'That name is taken. Try another.'
 
-  function onSubmit(event: SubmitEvent<HTMLFormElement>) {
+// Asks for a name before the first round, and again if another player has it.
+function NameForm({ name, taken, onName }: { name: string; taken: boolean; onName: (name: string) => void }) {
+  const [problem, setProblem] = useState(taken ? TAKEN : '')
+  const [checking, setChecking] = useState(false)
+
+  async function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const typed = tidyName(String(new FormData(event.currentTarget).get('name')))
-    if (isGoodName(typed)) onName(typed)
-    else setProblem(typed ? 'Please pick another name.' : 'Type a name first.')
+    if (checking) return
+    if (!isGoodName(typed)) {
+      setProblem(typed ? 'Please pick another name.' : 'Type a name first.')
+      return
+    }
+    setChecking(true)
+    const free = await isFree(typed)
+    setChecking(false)
+    if (free) onName(typed)
+    else setProblem(TAKEN)
   }
 
   return (
@@ -113,8 +124,8 @@ function NameForm({ name, onName }: { name: string; onName: (name: string) => vo
           Next
         </button>
       </div>
-      <p className={soft} id="name-hint" role={problem ? 'alert' : undefined}>
-        {problem || 'Others see it on the leaderboard.'}
+      <p className={`text-balance ${soft}`} id="name-hint" role={problem ? 'alert' : undefined}>
+        {checking ? 'Checking the name…' : problem || 'Others see it on the leaderboard.'}
       </p>
     </form>
   )
@@ -159,6 +170,8 @@ function Game({ onClose }: { onClose: () => void }) {
   const [best, setBest] = useState(readBest)
   const [name, setName] = useState(readName)
   const [naming, setNaming] = useState(!name)
+  const [taken, setTaken] = useState(false)
+  const sendAgain = useRef<() => void>(null) // For a score whose name was taken.
   const [board, setBoard] = useState<Place[] | 'loading' | 'missing'>('loading')
 
   useEffect(() => {
@@ -182,8 +195,17 @@ function Game({ onClose }: { onClose: () => void }) {
         // The score is saved in the background. A late answer never shows in a newer round.
         const ended = rounds
         const show = (answer: Place[] | 'missing') => ended === rounds && setBoard(answer)
-        setBoard('loading')
-        endRound(round, readName(), points).then(show, () => show('missing'))
+        function send() {
+          setBoard('loading')
+          endRound(round, readName(), points).then(show, (error) => {
+            if (!(error instanceof NameTaken)) return show('missing')
+            if (ended !== rounds) return
+            sendAgain.current = send
+            setTaken(true)
+            setNaming(true)
+          })
+        }
+        send()
       },
       (next) => setScore((points = next)),
     )
@@ -208,6 +230,9 @@ function Game({ onClose }: { onClose: () => void }) {
     keep('player-name', next)
     setName(next)
     setNaming(false)
+    setTaken(false)
+    sendAgain.current?.()
+    sendAgain.current = null
   }
 
   function hop() {
@@ -261,7 +286,7 @@ function Game({ onClose }: { onClose: () => void }) {
         {stage !== 'playing' && (
           <Panel stage={stage} role={naming ? undefined : 'status'}>
             {naming ? (
-              <NameForm name={name} onName={saveName} />
+              <NameForm name={name} taken={taken} onName={saveName} />
             ) : stage === 'ready' ? (
               <>
                 <p>Tap or press space to hop.</p>

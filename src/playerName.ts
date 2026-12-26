@@ -18,6 +18,13 @@ export const tidyName = (name: string) =>
     .slice(0, LONGEST_NAME)
     .trim()
 
+// Two names with the same key count as the same name: "Agatha", "agatha" and "A. Gatha".
+export const nameKey = (name: string) =>
+  name
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]/gu, '')
+
 export function isGoodName(name: string) {
   if (!/[\p{L}\p{N}]/u.test(name)) return false
   const plain = name
