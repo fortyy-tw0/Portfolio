@@ -33,7 +33,10 @@ export default function ProjectPage({
           {project.logo && <img className="mb-6 rounded-[17px]" src={project.logo} alt="" width="72" height="72" />}
           <h1 className={name}>{project.name}</h1>
           <p className="mt-6 text-soft">{project.summary}</p>
-          <p className="mt-6 w-fit rounded-full bg-ink px-3 py-0.75 text-small text-page">{project.tag}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-3.5 gap-y-2">
+            <p className="rounded-full bg-ink px-3 py-0.75 text-small text-page">{project.tag}</p>
+            {project.madeBy && <p className="text-small text-soft">Made by {project.madeBy}</p>}
+          </div>
           {project.site && (
             <a className={`mt-8 ${more}`} href={project.site}>
               <Round className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

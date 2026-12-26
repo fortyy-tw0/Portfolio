@@ -24,6 +24,7 @@ export type Project = {
   languages: Language[]
   site?: string
   // The rest is for its page.
+  madeBy?: string // Shown beside the tag.
   siteNote?: string // Shown under the button to the site.
   about: string[]
   features?: Item[]
@@ -115,6 +116,7 @@ export const projects: Project[] = [
     tag: 'AppBuildersPH 2026',
     languages: ['React Native', 'TypeScript', 'SQLite'],
     site: 'https://siklo-ph.vercel.app',
+    madeBy: 'Panyings and Girlies',
     siteNote: 'This is the web app version. The full app is coming soon.',
     about: [
       'Most cycle apps ask for an account, then keep your dates and symptoms on their servers. SikLo has no sign-up and no server holding your records. Everything you log stays on your own device.',
