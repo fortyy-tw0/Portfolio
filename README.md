@@ -98,6 +98,7 @@ src/
   pixelWave.ts        The effect that plays when the theme changes
   Minigame.tsx        The button at the end of the page and the game's window
   rabbitGame.ts       The rules and drawing of the rabbit game
+  rabbitScene.ts      The sky, mountains and hills behind it
   rabbitArt.ts        The rabbit, its ears and its food, pixel by pixel
   sound.ts            The 8-bit sounds
   languages.ts        Language icons

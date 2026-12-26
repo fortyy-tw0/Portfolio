@@ -1,7 +1,8 @@
 // The minigame: hop through the gaps between carrots and pick up food.
 // It draws on a small canvas that the page shows larger, so every pixel is a square.
-import { body, carrotPaint, cloud, earsDown, earsUp, fur, hay, hayPaint, land, pellet, pelletPaint, sky } from './rabbitArt'
+import { body, carrotPaint, earsDown, earsUp, fur, hay, hayPaint, land, pellet, pelletPaint } from './rabbitArt'
 import type { Art, Paint } from './rabbitArt'
+import { makeScene } from './rabbitScene'
 import { playCrunch, playHop, playHurt, playPellet } from './sound'
 
 export type Stage = 'ready' | 'playing' | 'over'
@@ -34,6 +35,7 @@ function girth(fromTip: number, length: number) {
 
 export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => void, onScore: (score: number) => void) {
   const pen = canvas.getContext('2d')!
+  const drawScene = makeScene()
 
   let width = WIDEST
   let stage: Stage = 'ready'
@@ -182,47 +184,32 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
   function drawLand(edge: number, far: number) {
     const way = Math.sign(far - edge)
     const strip = (from: number, tall: number) => [way > 0 ? edge + from : edge - from - tall, tall] as const
-    const [soilY, soilTall] = strip(0, Math.abs(far - edge))
+    const deep = Math.abs(far - edge)
+    const turf = Math.round(deep * 0.45)
+    const [soilY, soilTall] = strip(0, deep)
     pen.fillStyle = land.soil
     pen.fillRect(0, soilY, width, soilTall)
-    const first = Math.floor(travelled / 3)
-    for (let i = first; i * 3 - travelled < width; i++) {
+    const first = Math.floor(travelled / 2)
+    for (let i = first; i * 2 - travelled < width; i++) {
       const luck = Math.abs(Math.sin(i * 127.1 + edge) * 43758.5) % 1
-      const x = Math.round(i * 3 - travelled)
-      if (luck > 0.86) {
-        const [y, tall] = strip(5 + Math.floor(luck * 700) % 8, 2)
-        pen.fillStyle = land.stone
-        pen.fillRect(x, y, 3, tall)
-      }
-      const [grassY, grassTall] = strip(0, luck < 0.5 ? 3 : 2)
+      const x = Math.round(i * 2 - travelled)
+      const blade = luck < 0.4 ? 2 + Math.round(luck * 5) : 0
+      const [grassY, grassTall] = strip(-blade, blade + turf + (luck > 0.6 ? 2 : 0))
       pen.fillStyle = land.grass
-      pen.fillRect(x, grassY, 3, grassTall)
-      if (luck < 0.45) {
-        const [bladeY, bladeTall] = strip(-2, 2)
-        pen.fillStyle = luck < 0.2 ? land.blade : land.grass
-        pen.fillRect(x, bladeY, 3, bladeTall)
+      pen.fillRect(x, grassY, 2, grassTall)
+      const [tipY, tipTall] = strip(-blade, 2)
+      pen.fillStyle = land.tip
+      pen.fillRect(x, tipY, 2, tipTall)
+      if (luck > 0.88) {
+        const [y, tall] = strip(turf + 4, 2)
+        pen.fillStyle = land.stone
+        pen.fillRect(x, y, 2, tall)
       }
-    }
-  }
-
-  function drawSky() {
-    pen.fillStyle = sky.top
-    pen.fillRect(0, 0, width, HEIGHT)
-    // The lower half is paler, and the two meet in a checkered band.
-    pen.fillStyle = sky.low
-    pen.fillRect(0, 100, width, HEIGHT - 100)
-    for (let row = 0; row < 4; row++) {
-      for (let x = (row % 2) * 2; x < width; x += 4) pen.fillRect(x, 92 + row * 2, 2, 2)
-    }
-    const paint = { w: sky.cloud, s: sky.mist }
-    const loop = WIDEST + 40
-    for (const [start, y, pace] of [[20, 34, 0.12], [150, 58, 0.2], [235, 26, 0.12], [80, 112, 0.28], [205, 126, 0.28]]) {
-      draw(cloud, paint, ((((start - travelled * pace) % loop) + loop) % loop) - 24, y)
     }
   }
 
   function paint(now: number) {
-    drawSky()
+    drawScene(pen, width, HEIGHT, travelled)
     drawLand(CEILING, 0)
     drawLand(FLOOR, HEIGHT)
     for (const { x, top, bottom } of carrots) {
