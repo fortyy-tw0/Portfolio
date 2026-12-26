@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import { hay, pellet } from './rabbitArt'
-import type { Art } from './rabbitArt'
+import { hay, hayPaint, pellet, pelletPaint } from './rabbitArt'
+import type { Art, Paint } from './rabbitArt'
 import { startGame } from './rabbitGame'
 import type { Stage } from './rabbitGame'
 
@@ -37,12 +37,12 @@ function useAtEnd() {
   return atEnd
 }
 
-function Picture({ art }: { art: Art }) {
+function Picture({ art, paint }: { art: Art; paint: Paint }) {
   return (
     <svg viewBox={`0 0 ${art[0].length} ${art.length}`} width={art[0].length * 2} shapeRendering="crispEdges" aria-hidden="true">
       {art.flatMap((row, y) =>
         [...row].map((pixel, x) =>
-          pixel === '.' ? null : <rect key={`${x} ${y}`} className={`px-${pixel}`} x={x} y={y} width="1" height="1" />,
+          pixel === '.' ? null : <rect key={`${x} ${y}`} fill={paint[pixel]} x={x} y={y} width="1" height="1" />,
         ),
       )}
     </svg>
@@ -126,10 +126,10 @@ function Game({ onClose }: { onClose: () => void }) {
                 <p className="soft">Eat the food. Mind the carrots.</p>
                 <ul>
                   <li>
-                    <Picture art={pellet} /> Pellet +1
+                    <Picture art={pellet} paint={pelletPaint} /> Pellet +1
                   </li>
                   <li>
-                    <Picture art={hay} /> Hay +3
+                    <Picture art={hay} paint={hayPaint} /> Hay +3
                   </li>
                 </ul>
               </>
