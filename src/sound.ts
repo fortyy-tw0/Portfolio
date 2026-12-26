@@ -97,6 +97,29 @@ export function playCrash() {
   playNoise(0.45, 16, VOLUME * 1.3)
 }
 
+// The minigame: a hop, a pellet, and a bite of hay.
+export const playHop = () =>
+  play([
+    [330, 0, 0.04],
+    [440, 0.03, 0.05],
+  ])
+
+export const playPellet = () =>
+  play([
+    [988, 0, 0.05],
+    [1319, 0.05, 0.1],
+  ])
+
+export function playCrunch() {
+  play([
+    [784, 0, 0.05],
+    [988, 0.05, 0.05],
+    [1319, 0.1, 0.05],
+    [1568, 0.15, 0.12],
+  ])
+  playNoise(0.1, 6, VOLUME * 0.6)
+}
+
 // A slow tumble down the scale while the portrait crumbles.
 export function playDefeat() {
   play([

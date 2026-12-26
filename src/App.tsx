@@ -9,6 +9,7 @@ import Portrait from './Portrait'
 import { projectHere, addressOf } from './pages'
 import ProjectPage from './ProjectPage'
 import Projects from './Projects'
+import Minigame from './Minigame'
 import { isSeason } from './season'
 import { listenForPresses, playTheme } from './sound'
 import ThemeButton from './ThemeButton'
@@ -277,10 +278,13 @@ function Home({ theme, onOpen }: { theme: Theme; onOpen: (project: Project) => v
               <OutArrow />
             </a>
           </div>
-          <button type="button" className="more up" onClick={() => goTo('home')}>
-            <Arrow />
-            Back to top
-          </button>
+          <div className="ends">
+            <button type="button" className="more up" onClick={() => goTo('home')}>
+              <Arrow />
+              Back to top
+            </button>
+            <Minigame />
+          </div>
         </div>
       </section>
     </main>

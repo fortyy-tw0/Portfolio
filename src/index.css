@@ -333,7 +333,17 @@ main {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   align-items: center;
   gap: 32px;
-  min-height: min(100svh - 72px, 760px);
+}
+
+/* Room above the portrait, and for its hat in December. */
+@media (min-width: 761px) {
+  .hero {
+    padding-top: 48px;
+  }
+
+  [data-season='christmas'] .hero {
+    padding-top: 92px;
+  }
 }
 
 h1 {
@@ -388,6 +398,194 @@ h1 {
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
+}
+
+/* The buttons at the end. The game's button is first on the left, so the
+   other one keeps its place while this one is hidden. */
+.ends {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 32px;
+}
+
+.more.play {
+  visibility: hidden;
+  margin-top: 0;
+  opacity: 0;
+}
+
+.more.play[data-ready] {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .more.play {
+    translate: 0 16px;
+    transition:
+      opacity 0.4s,
+      translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.4s;
+  }
+
+  .more.play[data-ready] {
+    translate: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ends {
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+}
+
+/* The minigame. */
+.game {
+  --game-outline: #55555a;
+  --game-fur: #f2f2f0;
+  --game-shade: #bdbdba;
+  --game-dark: #77777a;
+  --game-carrot: #9b9b99;
+  --game-carrot-shade: #737372;
+  --game-crease: #4b4b4d;
+  --game-leaf: #d2d2cf;
+  width: min(810px, 100vw - 48px);
+  max-width: none;
+  height: min(620px, 100dvh - 32px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-theme='light'] .game {
+  --game-outline: #1c1c1c;
+  --game-fur: #ffffff;
+  --game-shade: #c9c9c7;
+  --game-dark: #8b8b89;
+  --game-carrot: #bcbcba;
+  --game-carrot-shade: #979795;
+  --game-crease: #5f5f5e;
+  --game-leaf: #3d3d3d;
+}
+
+.game[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.game::backdrop {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+.game-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-top p {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.game-top strong {
+  font-size: var(--heading);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-close {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* As tall as the game at most, so the score sits right above it. */
+.game-field {
+  position: relative;
+  flex: 0 1 540px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.game canvas {
+  flex: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  image-rendering: pixelated;
+}
+
+.game-note {
+  position: absolute;
+  top: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.game-note[data-stage='over'] {
+  top: 50%;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  padding: 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  translate: 0 -50%;
+}
+
+.game-note h2 {
+  margin-bottom: 4px;
+}
+
+.game-note ul {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.game-note li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+rect[class='px-#'] {
+  fill: var(--game-outline);
+}
+
+.px-w {
+  fill: var(--game-fur);
+}
+
+.px-s {
+  fill: var(--game-shade);
+}
+
+.px-d {
+  fill: var(--game-dark);
 }
 
 /* A way to reach me: the email or a profile. */
@@ -1221,7 +1419,6 @@ h2 {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    min-height: 0;
   }
 
   .portrait {
@@ -1288,7 +1485,6 @@ h2 {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    min-height: 0;
   }
 
   .facts {
