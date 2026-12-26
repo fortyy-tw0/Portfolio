@@ -88,7 +88,8 @@ src/
   pages.ts            The addresses of the project pages
   Stack.tsx           The gliding row of tools
   arrows.tsx          Arrow icons
-  glass.ts            The bend at the edges of the glass cards
+  glass.ts            The bend at the edges of the glass
+  Bend.tsx            The filter that applies it
   Christmas.tsx       Lights, parol and snow
   snowPile.ts         The snow to roll, throw and stack
   snowman.ts          The face, hat, scarf and arms

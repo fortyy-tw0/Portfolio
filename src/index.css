@@ -12,6 +12,8 @@
   --dust: #2c2c2f;
   --glass: rgb(20 20 22 / 0.56);
   --glass-side: rgb(18 18 20 / 0.55);
+  --glass-panel: rgb(20 20 22 / 0.66);
+  --soft-on-glass: #dcdcda;
   --glow: rgb(255 255 255 / 0.13);
   --shine: 0.13;
   --glass-line: rgb(255 255 255 / 0.18);
@@ -37,6 +39,8 @@
   --dust: #dcdce0;
   --glass: rgb(255 255 255 / 0.58);
   --glass-side: rgb(255 255 255 / 0.5);
+  --glass-panel: rgb(255 255 255 / 0.66);
+  --soft-on-glass: #3a3a39;
   --glow: rgb(0 0 0 / 0.13);
   --shine: 0.75;
   --glass-line: rgb(0 0 0 / 0.16);
@@ -526,11 +530,23 @@ h1 {
   top: 28px;
   width: max-content;
   max-width: calc(100% - 12px);
-  padding: 10px 14px 12px;
-  border-radius: 10px;
-  background: var(--bg);
+  padding: 14px 18px 16px;
+  border-radius: 20px;
+  background: radial-gradient(260px circle at 18% 0%, rgb(255 255 255 / var(--shine)), transparent), var(--glass-panel);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(7px);
   text-align: center;
   pointer-events: none;
+}
+
+.game-note[data-bends] {
+  backdrop-filter: blur(5px) url('#bend-panel');
+}
+
+/* The bright scenery shines through, so the quiet text is stronger here. */
+.game-note .soft,
+.game-note .board li:not([data-you]) {
+  color: var(--soft-on-glass);
 }
 
 .game-note[data-stage='over'] {
@@ -574,9 +590,9 @@ h1 {
 .game-note input,
 .game-note form button {
   min-height: 44px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
   border-radius: 10px;
-  background: none;
+  background: var(--glass-button);
   color: inherit;
   font: inherit;
 }
@@ -607,7 +623,7 @@ h1 {
   width: 230px;
   margin: 8px auto;
   padding: 6px 0;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--glass-line);
   list-style: none;
 }
 
@@ -1176,6 +1192,7 @@ h2 {
 
 /* The rim of the glass: brightest where the light comes in and where it leaves. */
 .card::after,
+.game-note::after,
 .track li::after {
   content: '';
   position: absolute;
@@ -1305,6 +1322,7 @@ h2 {
 /* Solid cards for browsers without the effect and for visitors who ask for less of it. */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .card.card,
+  .game-note.game-note,
   .track li {
     background: var(--bg);
   }
@@ -1312,6 +1330,7 @@ h2 {
 
 @media (prefers-reduced-transparency: reduce) {
   .card.card,
+  .game-note.game-note,
   .track li {
     background: var(--bg);
     backdrop-filter: none;

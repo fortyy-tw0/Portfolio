@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, TouchEvent } from 'react'
 import { projects } from './content'
 import type { Project } from './content'
-import { bendMap, canBend } from './glass'
+import Bend from './Bend'
+import { canBend } from './glass'
 import { languageIcons } from './languages'
 import { addressOf, follow } from './pages'
 
@@ -28,27 +29,6 @@ function Chevron({ d }: { d: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </svg>
-  )
-}
-
-// The filter that bends what is behind the front card. All cards share one size.
-function Bend({ size: [width, height] }: { size: [number, number] }) {
-  const map = useMemo(() => bendMap(width, height), [width, height])
-  return (
-    <svg className="hidden" aria-hidden="true">
-      <filter
-        id="bend"
-        x="0"
-        y="0"
-        width={width}
-        height={height}
-        filterUnits="userSpaceOnUse"
-        colorInterpolationFilters="sRGB"
-      >
-        <feImage href={map} x="0" y="0" width={width} height={height} result="map" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="130" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
     </svg>
   )
 }
@@ -107,7 +87,7 @@ export default function Projects({ onOpen }: { onOpen: (project: Project) => voi
           <Chevron d="m14.5 6-6 6 6 6" />
         </button>
 
-        {size && <Bend size={size} />}
+        {size && <Bend id="bend" size={size} />}
         <ul ref={list} data-bends={size ? '' : undefined}>
           {projects.map((project, index) => {
             const place = placeOf(index, current)

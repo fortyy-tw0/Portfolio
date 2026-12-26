@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent, SubmitEvent } from 'react'
+import type { KeyboardEvent, ReactNode, SubmitEvent } from 'react'
+import Bend from './Bend'
+import { canBend } from './glass'
 import { endRound, keep, read, readName, startRound } from './leaderboard'
 import type { Place } from './leaderboard'
 import { isGoodName, LONGEST_NAME, tidyName } from './playerName'
@@ -43,6 +45,29 @@ function Picture({ art, paint }: { art: Art; paint: Paint }) {
         ),
       )}
     </svg>
+  )
+}
+
+// The panel over the game, made of the same glass as the project cards.
+function Panel({ stage, role, children }: { stage: Stage; role?: string; children: ReactNode }) {
+  const panel = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState<[number, number]>()
+
+  useEffect(() => {
+    if (!canBend) return
+    const box = panel.current!
+    const sizes = new ResizeObserver(() => setSize([box.offsetWidth, box.offsetHeight]))
+    sizes.observe(box)
+    return () => sizes.disconnect()
+  }, [])
+
+  return (
+    <>
+      {size && <Bend id="bend-panel" size={size} />}
+      <div className="game-note" ref={panel} data-stage={stage} data-bends={size ? '' : undefined} role={role}>
+        {children}
+      </div>
+    </>
   )
 }
 
@@ -196,7 +221,7 @@ function Game({ onClose }: { onClose: () => void }) {
       >
         <canvas ref={canvas} aria-hidden="true" />
         {stage !== 'playing' && (
-          <div className="game-note" data-stage={stage} role={naming ? undefined : 'status'}>
+          <Panel stage={stage} role={naming ? undefined : 'status'}>
             {naming ? (
               <NameForm name={name} onName={saveName} />
             ) : stage === 'ready' ? (
@@ -229,7 +254,7 @@ function Game({ onClose }: { onClose: () => void }) {
                 <p className="soft">Tap or press space to retry.</p>
               </>
             )}
-          </div>
+          </Panel>
         )}
       </div>
     </dialog>
