@@ -114,7 +114,9 @@ function makeLayers() {
 export function makeScene() {
   const layers = makeLayers()
 
-  return function draw(pen: CanvasRenderingContext2D, width: number, height: number, travelled: number) {
+  // The land stays at the bottom. A taller picture shows more sky, which starts below `skyTop`.
+  return function draw(pen: CanvasRenderingContext2D, width: number, height: number, skyTop: number, travelled: number) {
+    const lower = height - TALL * BLOCK
     pen.fillStyle = SKY
     pen.fillRect(0, 0, width, height)
 
@@ -122,7 +124,7 @@ export function makeScene() {
     const sunX = Math.round(width * 0.1) + 2
     const rows = [2, 3, 4, 4, 4, 4, 3, 2] // Half the width of each row, in blocks.
     rows.forEach((half, row) => {
-      const y = 20 + row * BLOCK
+      const y = skyTop + 11 + row * BLOCK
       if (half < 4) {
         pen.fillStyle = SUN.glow
         pen.fillRect(sunX - (half + 1) * BLOCK, y, (half + 1) * BLOCK * 2, BLOCK)
@@ -134,8 +136,11 @@ export function makeScene() {
       pen.fillRect(sunX - (half - 1) * BLOCK, y, (half - 1) * BLOCK * 2, BLOCK)
     })
 
-    for (const { picture, pace } of layers) {
-      for (let x = -Math.round((travelled * pace) % LOOP); x < width; x += LOOP) pen.drawImage(picture, x, 0)
+    const glide = ({ picture, pace }: Layer, y: number, ahead = 0) => {
+      for (let x = -Math.round((travelled * pace + ahead) % LOOP); x < width; x += LOOP) pen.drawImage(picture, x, y)
     }
+    // A tall sky has room for a second row of clouds.
+    if (lower - skyTop > 40) glide(layers[0], skyTop - 9, LOOP / 2)
+    for (const one of layers) glide(one, lower)
   }
 }

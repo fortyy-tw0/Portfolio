@@ -9,8 +9,10 @@ export type Stage = 'ready' | 'playing' | 'over'
 
 const HEIGHT = 180
 const WIDEST = 270
-const FLOOR = 164 // Where the ground starts.
-const CEILING = 9 // Where the land at the top ends.
+const GROUND = 16 // How deep the land at the bottom is.
+const TURF = 7 // How much of the land is grass, at most.
+const PHONE = '(max-width: 760px), (max-height: 520px) and (pointer: coarse)' // As in index.css.
+const TOP_BAR = 52 // The score and the close button on a phone, in pixels of the screen.
 const STEP = 1 / 120 // The game moves in equal steps, so it plays the same on every screen.
 
 const PULL = 480 // Gravity, in pixels a second, each second.
@@ -38,6 +40,9 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
   const drawScene = makeScene()
 
   let width = WIDEST
+  let height = HEIGHT
+  let floor = HEIGHT - GROUND // Where the ground starts.
+  let ceiling = 9 // Where the land at the top ends.
   let stage: Stage = 'ready'
   let y = 0
   let speed = 0
@@ -50,10 +55,11 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
   let left = 0 // Time that is not played yet.
   let last = performance.now()
 
+  const center = () => (ceiling + floor) / 2
   const rabbitX = () => Math.round(width * 0.27)
 
   function reset() {
-    y = 112
+    y = center() + 25
     speed = 0
     travelled = 0
     score = 0
@@ -63,24 +69,42 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
   }
 
   // Fits the game to the space it gets, in steps of half a pixel so the squares stay even.
+  // On a phone it covers the whole screen, with more sky or a wider view.
   function fit() {
     const box = canvas.parentElement!.getBoundingClientRect()
-    const scale = [3, 2.5, 2, 1.5, 1].find((size) => HEIGHT * size <= box.height && 112 * size <= box.width) ?? 1
-    width = Math.min(WIDEST, Math.floor(box.width / scale))
+    const whole = matchMedia(PHONE).matches
+    const across = whole ? 125 : 112
+    const scale = [3, 2.5, 2, 1.5, 1].find((size) => HEIGHT * size <= box.height && across * size <= box.width) ?? 1
+    const before = center()
+    width = whole ? Math.ceil(box.width / scale) : Math.min(WIDEST, Math.floor(box.width / scale))
+    height = whole ? Math.max(HEIGHT, Math.ceil(box.height / scale)) : HEIGHT
+    floor = height - GROUND
+    ceiling = whole ? Math.ceil(TOP_BAR / scale) + TURF : 9
     canvas.width = width
-    canvas.height = HEIGHT
+    canvas.height = height
     canvas.style.width = `${width * scale}px`
-    canvas.style.height = `${HEIGHT * scale}px`
+    canvas.style.height = `${height * scale}px`
     // The message at the end is centered on the game, not on the space around it.
-    canvas.parentElement!.style.setProperty('--middle', `${(HEIGHT * scale) / 2}px`)
+    canvas.parentElement!.style.setProperty('--middle', `${(height * scale) / 2}px`)
+
+    // Turning the phone moves everything to the new middle. The gaps stay as wide as they were.
+    const moved = center() - before
+    y += moved
+    for (const food of foods) food.y = Math.min(floor - 12, Math.max(ceiling + 12, food.y + moved))
+    for (const pair of carrots) {
+      const half = (pair.bottom - pair.top) / 2
+      const middle = Math.min(floor - 8 - half, Math.max(ceiling + 8 + half, pair.top + half + moved))
+      pair.top = middle - half
+      pair.bottom = middle + half
+    }
   }
 
   function addCarrots(x: number) {
     const before = carrots.at(-1)
     const gap = Math.max(48, 62 - travelled / 260)
-    const from = before ? (before.top + before.bottom) / 2 : 88
-    const low = Math.max(CEILING + 20 + gap / 2, from - 52)
-    const high = Math.min(FLOOR - 20 - gap / 2, from + 52)
+    const from = before ? (before.top + before.bottom) / 2 : center()
+    const low = Math.max(ceiling + 20 + gap / 2, from - 52)
+    const high = Math.min(floor - 20 - gap / 2, from + 52)
     const middle = mix(low, high, Math.random())
     carrots.push({ x, top: middle - gap / 2, bottom: middle + gap / 2 })
 
@@ -94,13 +118,13 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
   }
 
   function crashed() {
-    if (y + RADIUS >= FLOOR) return true
+    if (y + RADIUS >= floor) return true
     for (const { x, top, bottom } of carrots) {
       if (Math.abs(x - rabbitX()) > CARROT + RADIUS) continue
       for (let dy = -RADIUS; dy <= RADIUS; dy++) {
         const reach = Math.sqrt(RADIUS ** 2 - dy ** 2)
         const at = y + dy
-        const half = Math.max(girth(top - at, top - CEILING), girth(at - bottom, FLOOR - bottom))
+        const half = Math.max(girth(top - at, top - ceiling), girth(at - bottom, floor - bottom))
         if (half && Math.abs(x - rabbitX()) < half + reach - 1) return true
       }
     }
@@ -114,7 +138,7 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
       return
     }
     speed = Math.min(FASTEST_FALL, speed + PULL * STEP)
-    y = Math.min(FLOOR - RADIUS, Math.max(CEILING + RADIUS + 2, y + speed * STEP))
+    y = Math.min(floor - RADIUS, Math.max(ceiling + RADIUS + 2, y + speed * STEP))
     if (stage === 'over') return
 
     const moved = Math.min(96, 64 + travelled / 120) * STEP
@@ -187,7 +211,7 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
     const way = Math.sign(far - edge)
     const strip = (from: number, tall: number) => [way > 0 ? edge + from : edge - from - tall, tall] as const
     const deep = Math.abs(far - edge)
-    const turf = Math.round(deep * 0.45)
+    const turf = Math.min(TURF, Math.round(deep * 0.45))
     const [soilY, soilTall] = strip(0, deep)
     pen.fillStyle = land.soil
     pen.fillRect(0, soilY, width, soilTall)
@@ -211,12 +235,12 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
   }
 
   function paint(now: number) {
-    drawScene(pen, width, HEIGHT, travelled)
-    drawLand(CEILING, 0)
-    drawLand(FLOOR, HEIGHT)
+    drawScene(pen, width, height, ceiling, travelled)
+    drawLand(ceiling, 0)
+    drawLand(floor, height)
     for (const { x, top, bottom } of carrots) {
-      drawCarrot(x, top, CEILING)
-      drawCarrot(x, bottom, FLOOR)
+      drawCarrot(x, top, ceiling)
+      drawCarrot(x, bottom, floor)
     }
 
     for (const { x, y: foodY, kind } of foods) {

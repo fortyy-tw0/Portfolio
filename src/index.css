@@ -410,7 +410,10 @@ h1 {
 
 .more.play {
   visibility: hidden;
+  min-height: 48px;
   margin-top: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   opacity: 0;
 }
 
@@ -641,6 +644,55 @@ h1 {
 
   .game-note .board li:nth-child(n + 4):not([data-you]) {
     display: none;
+  }
+}
+
+/* On a phone the game takes the whole screen. The score sits on the land at the top.
+   rabbitGame.ts checks for the same sizes. */
+@media (max-width: 760px), (max-height: 520px) and (pointer: coarse) {
+  .game {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  .game[open] {
+    display: block;
+  }
+
+  .game::backdrop {
+    background: var(--bg);
+  }
+
+  .game-top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    padding: 4px 16px;
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .game-top .soft {
+    color: inherit;
+  }
+
+  .game-close {
+    border-color: rgb(255 255 255 / 0.6);
+    pointer-events: auto;
+  }
+
+  .game-field {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .game canvas {
+    outline: none;
+  }
+
+  .game-note {
+    top: 84px;
   }
 }
 

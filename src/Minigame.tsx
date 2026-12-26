@@ -258,11 +258,6 @@ export default function Minigame() {
         data-ready={atEnd || undefined}
         onClick={() => setOpen(true)}
       >
-        <span>
-          <svg viewBox="0 0 8 8" width="16" height="16" shapeRendering="crispEdges" aria-hidden="true">
-            <path d="M1 0h2v1h1v1h1v1h1v2H5v1H4v1H3v1H1z" fill="currentColor" />
-          </svg>
-        </span>
         Play minigame
       </button>
       {open && <Game onClose={() => setOpen(false)} />}
