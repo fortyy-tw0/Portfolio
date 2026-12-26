@@ -1,7 +1,5 @@
 # Website Portfolio
 
-My personal portfolio. A single page with a pixel art portrait, project cards and a few playful details.
-
 **Live site: [agathaatienza.com](https://agathaatienza.com)**
 
 | Dark | Light |
