@@ -71,6 +71,8 @@ export function startGame(canvas: HTMLCanvasElement, onStage: (stage: Stage) => 
     canvas.height = HEIGHT
     canvas.style.width = `${width * scale}px`
     canvas.style.height = `${HEIGHT * scale}px`
+    // The message at the end is centered on the game, not on the space around it.
+    canvas.parentElement!.style.setProperty('--middle', `${(HEIGHT * scale) / 2}px`)
   }
 
   function addCarrots(x: number) {

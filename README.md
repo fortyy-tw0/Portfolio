@@ -97,6 +97,8 @@ src/
   sky.ts              The sun and moon artwork
   pixelWave.ts        The effect that plays when the theme changes
   Minigame.tsx        The button at the end of the page and the game's window
+  leaderboard.ts      Saves the player's name and scores
+  playerName.ts       The rules for a name on the leaderboard
   rabbitGame.ts       The rules and drawing of the rabbit game
   rabbitScene.ts      The sky, mountains and hills behind it
   rabbitArt.ts        The rabbit, its ears and its food, pixel by pixel
@@ -114,6 +116,9 @@ Cloudflare Pages builds and publishes the site every time `main` changes.
 | --- | --- |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
+| D1 database | `rabbit-game`, bound as `DB` |
+
+The minigame keeps its leaderboard in that database through [`functions/api/scores.ts`](functions/api/scores.ts). Without it, the game still plays but shows no leaderboard.
 
 ## Credits
 

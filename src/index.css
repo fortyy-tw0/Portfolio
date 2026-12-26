@@ -531,13 +531,117 @@ h1 {
 }
 
 .game-note[data-stage='over'] {
-  top: 50%;
+  top: var(--middle);
   padding-block: 18px;
   translate: 0 -50%;
 }
 
 .game-note h2 {
-  margin-bottom: 4px;
+  margin-bottom: 0;
+}
+
+.game-note :is(form, button) {
+  pointer-events: auto;
+}
+
+.game-note p > button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.game-note form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 230px;
+  cursor: auto;
+}
+
+.game-note form div {
+  display: flex;
+  gap: 8px;
+}
+
+.game-note input,
+.game-note form button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.game-note input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.game-note input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+}
+
+.game-note form button {
+  padding: 0 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.game-note .board {
+  display: block;
+  width: 230px;
+  margin: 8px auto;
+  padding: 6px 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+
+.game-note .board li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 4px;
+  color: var(--soft);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-note .board li[data-you] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.board span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* On a phone held sideways, the board keeps the first three places and the player's own. */
+@media (max-height: 520px) {
+  .game-note[data-stage='over'] {
+    padding-block: 8px;
+  }
+
+  .game-note .board {
+    margin-block: 4px;
+    padding-block: 2px;
+  }
+
+  .game-note .board li:nth-child(n + 4):not([data-you]) {
+    display: none;
+  }
 }
 
 .game-note ul {
